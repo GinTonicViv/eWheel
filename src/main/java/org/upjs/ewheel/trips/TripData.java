@@ -15,7 +15,6 @@ public record TripData(
         UUID startAddress,
         UUID destinationAddress,
         String userFullName,
-        Integer count_pages,
         String vehicleName
 ) {
 }

@@ -22,7 +22,6 @@ public class TripDataRowMapper implements RowMapper<TripData> {
                 UuidUtil.toUuid(rs.getBytes("start_address")),
                 UuidUtil.toUuid(rs.getBytes("destination_address")),
                 rs.getString("user_full_name"),
-                rs.getInt("count_pages"),
                 rs.getString("vehicle_name")
         );
     }

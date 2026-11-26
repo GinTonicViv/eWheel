@@ -1,93 +1,206 @@
 package org.upjs.ewheel.controllers.dashboard;
 
-import java.net.URL;
-import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.chart.ScatterChart;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.util.StringConverter;
+import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.trips.Trip;
+import org.upjs.ewheel.trips.TripData;
+import org.upjs.ewheel.trips.TripStatus;
+import org.upjs.ewheel.trips.TripsDao;
+import org.upjs.ewheel.vehicles.VehicleData;
+import org.upjs.ewheel.vehicles.VehiclesDao;
 
-/// UPDATED, AND FINAL, VERSION OF DASHBOARD CONTROLLER
-/// dashboard.fxml is connected with old dashboard controller
-/// controller IN dashboard.fxml FILE NEEDS TO BE UPDATED TOO
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
 
 public class DashboardController {
-        @FXML
-        private ResourceBundle resources;
 
-        @FXML
-        private URL location;
+    private static final int RECENT_TRIPS_LIMIT = 5;
+    private static final int CHART_TRIPS_LIMIT = 500;
+    private static final int CHART_MONTHS = 12;
 
-        @FXML
-        private Text categoryData;
+    private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
+    private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
 
-        @FXML
-        private Text categoryLabel;
+    private final ObservableList<VehicleData> vehicles = FXCollections.observableArrayList();
+    private final ObservableList<TripData> recentTrips = FXCollections.observableArrayList();
+    private final FilteredList<TripData> filteredTrips = new FilteredList<>(recentTrips, t -> true);
+    private UUID selectedVehicle = null;
 
-        @FXML
-        private Text isActiveData;
+    @FXML
+    private Button addRequestButton;
 
-        @FXML
-        private Text isActiveLabel;
+    @FXML
+    private Text categoryData;
 
-        @FXML
-        private Text kilometersData;
+    @FXML
+    private Text categoryLabel;
 
-        @FXML
-        private Text kilometersLabel;
+    @FXML
+    private BarChart<String, Number> chartTrips;
 
-        @FXML
-        private Text numberTripsData;
+    @FXML
+    private TextField fulltextInput;
 
-        @FXML
-        private Text numberTripsLabel;
+    @FXML
+    private Text isActiveData;
 
-        @FXML
-        private ListView<?> recentTripsListView;
+    @FXML
+    private Text isActiveLabel;
 
-        @FXML
-        private SVGPath searchButton;
+    @FXML
+    private Text kilometersData;
 
-        @FXML
-        private ScatterChart<?, ?> tripsScatterChart;
+    @FXML
+    private Text kilometersLabel;
 
-        @FXML
-        private TextField userSearchTextField;
+    @FXML
+    private ListView<TripData> listViewRecent;
 
-        @FXML
-        private ChoiceBox<?> vehicleModelChoiceBox;
+    @FXML
+    private Text numberTripsData;
 
-        @FXML
-        void addNewTrip(ActionEvent event) {
+    @FXML
+    private Text numberTripsLabel;
 
+    @FXML
+    private SVGPath searchButton;
+
+    @FXML
+    private ChoiceBox<VehicleData> selectCar;
+
+    @FXML
+    void initialize() {
+        kilometersLabel.setText("Kilometre");
+        categoryLabel.setText("Kategória");
+        isActiveLabel.setText("Je aktívne?");
+        numberTripsLabel.setText("Celkový počet výjazdov");
+
+        //choicebox
+        selectCar.setConverter(new StringConverter<VehicleData>() {
+            @Override
+            public String toString(VehicleData v) {
+                return v == null ? "" : v.name() + " (" + v.licencePlate() + ")";
+            }
+
+            @Override
+            public VehicleData fromString(String s) {
+                return null;
+            }
+        });
+        vehicles.setAll(vehiclesDao.findAll());
+        selectCar.setItems(vehicles);
+        selectCar.getSelectionModel().selectedItemProperty().addListener((obs, old, v) -> showVehicle(v));
+
+        //listview
+        listViewRecent.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(TripData t, boolean empty) {
+                super.updateItem(t, empty);
+                setText(empty || t == null ? null
+                        : t.startDate().toLocalDate() + "  " + t.userFullName() + "  (" + t.status() + ")");
+            }
+        });
+        listViewRecent.setItems(filteredTrips);
+
+        //vyhladavanie zamestnanca (zivy filter nad poslednymi vyjazdami)
+        fulltextInput.textProperty().addListener((obs, old, text) -> applySearch(text));
+
+        chartTrips.setAnimated(false);
+        chartTrips.setLegendVisible(false);
+
+        if (!vehicles.isEmpty()) {
+            selectCar.getSelectionModel().selectFirst();
         }
+    }
 
-        @FXML
-        void onSearchUser(MouseEvent event) {
-
+    private void showVehicle(VehicleData v) {
+        if (v == null) {
+            return;
         }
+        selectedVehicle = v.uuid();
 
-        @FXML
-        void initialize() {
-            assert categoryData != null : "fx:id=\"categoryData\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert categoryLabel != null : "fx:id=\"categoryLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert isActiveData != null : "fx:id=\"isActiveData\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert isActiveLabel != null : "fx:id=\"isActiveLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert kilometersData != null : "fx:id=\"kilometersData\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert kilometersLabel != null : "fx:id=\"kilometersLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert numberTripsData != null : "fx:id=\"numberTripsData\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert numberTripsLabel != null : "fx:id=\"numberTripsLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert recentTripsListView != null : "fx:id=\"recentTripsListView\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert searchButton != null : "fx:id=\"searchButton\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert tripsScatterChart != null : "fx:id=\"tripsScatterChart\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert userSearchTextField != null : "fx:id=\"userSearchTextField\" was not injected: check your FXML file 'dashboard.fxml'.";
-            assert vehicleModelChoiceBox != null : "fx:id=\"vehicleModelChoiceBox\" was not injected: check your FXML file 'dashboard.fxml'.";
+        kilometersData.setText(v.kilometers() == null ? "N/A" : v.kilometers().stripTrailingZeros().toPlainString());
+        categoryData.setText(v.category() == null ? "N/A" : v.category().name());
+        isActiveData.setText(v.active() ? "Áno" : "Nie");
+        numberTripsData.setText(v.trips_count() == null ? "0" : v.trips_count().toString());
 
+        recentTrips.setAll(tripsDao.listTripsOfVehicleAnalytics(selectedVehicle, RECENT_TRIPS_LIMIT));
+        applySearch(fulltextInput.getText());
+        updateChart();
+    }
+
+    private void applySearch(String text) {
+        String q = text == null ? "" : text.trim().toLowerCase();
+        filteredTrips.setPredicate(t -> q.isEmpty()
+                || (t.userFullName() != null && t.userFullName().toLowerCase().contains(q)));
+    }
+
+    // pocet schvalenych vyjazdov vozidla za poslednych 12 mesiacov
+    private void updateChart() {
+        chartTrips.getData().clear();
+        if (selectedVehicle == null) {
+            return;
         }
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MM/yyyy", Locale.ROOT);
+        Map<YearMonth, Integer> counts = new LinkedHashMap<>();
+        YearMonth now = YearMonth.now();
+        for (int i = CHART_MONTHS - 1; i >= 0; i--) {
+            counts.put(now.minusMonths(i), 0);
+        }
+        List<Trip> trips = tripsDao.listCarTrips(CHART_TRIPS_LIMIT, selectedVehicle);
+        for (Trip t : trips) {
+            if (t.status() != TripStatus.approved || t.start_date() == null) {
+                continue;
+            }
+            counts.computeIfPresent(YearMonth.from(t.start_date()), (k, c) -> c + 1);
+        }
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        counts.forEach((ym, c) -> series.getData().add(new XYChart.Data<>(ym.format(fmt), c)));
+        chartTrips.getData().add(series);
+    }
 
+    @FXML
+    void onSearchUser(MouseEvent event) {
+        applySearch(fulltextInput.getText());
+    }
+
+    @FXML
+    void addNewTrip(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
+            Stage dialog = new Stage();
+            dialog.initOwner(addRequestButton.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setTitle("Nový výjazd");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+            // po zavreti dialogu obnov data vybraneho vozidla
+            showVehicle(selectCar.getValue());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
 }

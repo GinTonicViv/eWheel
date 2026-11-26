@@ -4,7 +4,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.ScatterChart?>
+<?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
@@ -21,13 +21,13 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" spacing="10.0" stylesheets="@css/dashboardMain.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.dashboard.DashboardControllerOLD">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" spacing="10.0" stylesheets="@css/dashboardMain.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.dashboard.DashboardController">
    <children>
       <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="35.0" prefHeight="35.0" spacing="10.0" VBox.vgrow="NEVER">
          <children>
             <Label prefHeight="17.0" text="Model Auta:" />
-            <ChoiceBox fx:id="vehicleModelChoiceBox" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="70.0" HBox.hgrow="ALWAYS" />
-            <TextField fx:id="userSearchTextField" promptText="vyhľadajte zamestnanca" HBox.hgrow="ALWAYS">
+            <ChoiceBox fx:id="selectCar" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="70.0" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="fulltextInput" promptText="vyhľadajte zamestnanca" HBox.hgrow="ALWAYS">
                <font>
                   <Font size="14.0" />
                </font></TextField>
@@ -126,7 +126,7 @@
             </VBox>
          </children>
       </GridPane>
-      <ScatterChart fx:id="tripsScatterChart" maxHeight="1.7976931348623157E308" minHeight="0.0" prefHeight="300.0" VBox.vgrow="ALWAYS">
+      <BarChart fx:id="chartTrips" legendVisible="false" animated="false" maxHeight="1.7976931348623157E308" minHeight="0.0" prefHeight="300.0" VBox.vgrow="ALWAYS">
         <xAxis>
           <CategoryAxis side="BOTTOM" />
         </xAxis>
@@ -136,7 +136,7 @@
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </padding>
-      </ScatterChart>
+      </BarChart>
       <HBox maxWidth="1.7976931348623157E308" VBox.vgrow="SOMETIMES">
          <children>
             <Label text="Posledných 5 výjazdov:">
@@ -145,7 +145,7 @@
                </font>
             </Label>
             <Pane HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#addNewTrip" styleClass="okButton" text="Nový výjazd">
+            <Button fx:id="addRequestButton" mnemonicParsing="false" onAction="#addNewTrip" styleClass="okButton" text="Nový výjazd">
                <padding>
                   <Insets bottom="3.0" left="20.0" right="20.0" top="3.0" />
                </padding>
@@ -155,7 +155,7 @@
             </Button>
          </children>
       </HBox>
-      <ListView fx:id="recentTripsListView" maxHeight="1.7976931348623157E308" minHeight="100.0" prefHeight="200.0">
+      <ListView fx:id="listViewRecent" maxHeight="1.7976931348623157E308" minHeight="100.0" prefHeight="200.0">
          <VBox.margin>
             <Insets />
          </VBox.margin>

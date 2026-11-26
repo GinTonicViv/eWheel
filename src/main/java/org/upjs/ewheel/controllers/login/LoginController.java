@@ -7,7 +7,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import org.upjs.ewheel.controllers.mainPage.MainPageController;
+import org.upjs.ewheel.controllers.mainPage.MainPageControllerOLD;
 
 import java.io.IOException;
 
@@ -24,7 +24,7 @@ public class LoginController {
 
         var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/mainPage.fxml"));
         Parent rootPane = loader.load();
-        MainPageController mainController = loader.getController(); // hlavny kontroler appky
+        MainPageControllerOLD mainController = loader.getController(); // hlavny kontroler appky
         mainController.showDashboard();
 
         stage.setScene(new Scene(rootPane));

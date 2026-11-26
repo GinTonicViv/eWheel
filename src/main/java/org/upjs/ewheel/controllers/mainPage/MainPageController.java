@@ -1,26 +1,33 @@
 package org.upjs.ewheel.controllers.mainPage;
 
+import java.net.URL;
+import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
-import org.upjs.ewheel.DaoFactory;
-import org.upjs.ewheel.trips.TripsDao;
-
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.util.Objects;
-
+/// new and final version of main page controller, functionality form old
+/// controller is not implemented
+/// mainpage.fxml controller need to be changed to this one (currently linked to old version)
 public class MainPageController {
 
     @FXML
-    private StackPane contentPane;
-    private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
+    private ResourceBundle resources;
+
+    @FXML
+    private URL location;
+
+    @FXML
+    private StackPane contentStackPane;
+
+    @FXML
+    private Label currentSceneLabel;
+
+    @FXML
+    private StackPane dashboardButton;
 
     @FXML
     private HBox dashboardNavButton;
@@ -29,73 +36,98 @@ public class MainPageController {
     private Label fullNameLabel;
 
     @FXML
-    private Label sceneNameTitle;
-
-    @FXML
     private HBox menuBar;
 
     @FXML
     private HBox tripAprovalNavButton;
 
     @FXML
+    private StackPane tripsApprovalsButton;
+
+    @FXML
+    private StackPane tripsBookButton;
+
+    @FXML
     private HBox tripsBookNavButton;
+
+    @FXML
+    private StackPane userAdministrationButton;
 
     @FXML
     private ImageView userAvatarImage;
 
     @FXML
+    private StackPane userIcon;
+
+    @FXML
+    private StackPane vehicleAdministrationButton;
+
+    @FXML
     private HBox vehicleAdministrationNavButton;
 
-    public void showDashboard() {
-        setContent("dashboard.fxml");
-        sceneNameTitle.setText("Prehľad");
+    @FXML
+    void onDashBoard(MouseEvent event) {
+
     }
 
-    public void showVehicleAdministration() {
-        setContent("vehicle-administration.fxml");
-        sceneNameTitle.setText("Administrácia vozidiel");
+    @FXML
+    void onTripApprovals(MouseEvent event) {
+
     }
 
-    public void showTripsBook() {
-        setContent("tripsBook.fxml");
-        sceneNameTitle.setText("Kniha výjazdov");
+    @FXML
+    void onTripsBook(MouseEvent event) {
+
     }
 
-    public void showTripApproval() {
-        setContent("tripApprovals.fxml");
-        sceneNameTitle.setText("Schvaľovanie výjazdov");
+    @FXML
+    void onUserAdministration(MouseEvent event) {
+
+    }
+
+    @FXML
+    void onVehicleAdministration(MouseEvent event) {
+
     }
 
     @FXML
     void showDashboard(MouseEvent event) {
-        showDashboard();
+
     }
 
     @FXML
     void showTripApproval(MouseEvent event) {
-        showTripApproval();
+
     }
 
     @FXML
     void showTripsBook(MouseEvent event) {
-        showTripsBook();
+
     }
 
     @FXML
     void showVehicleAdministration(MouseEvent event) {
-        showVehicleAdministration();
+
     }
 
+    @FXML
     void initialize() {
+        assert contentStackPane != null : "fx:id=\"contentStackPane\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert currentSceneLabel != null : "fx:id=\"currentSceneLabel\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert dashboardButton != null : "fx:id=\"dashboardButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert dashboardNavButton != null : "fx:id=\"dashboardNavButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert fullNameLabel != null : "fx:id=\"fullNameLabel\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert menuBar != null : "fx:id=\"menuBar\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert tripAprovalNavButton != null : "fx:id=\"tripAprovalNavButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert tripsApprovalsButton != null : "fx:id=\"tripsApprovalsButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert tripsBookButton != null : "fx:id=\"tripsBookButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert tripsBookNavButton != null : "fx:id=\"tripsBookNavButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert userAdministrationButton != null : "fx:id=\"userAdministrationButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert userAvatarImage != null : "fx:id=\"userAvatarImage\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert userIcon != null : "fx:id=\"userIcon\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert vehicleAdministrationButton != null : "fx:id=\"vehicleAdministrationButton\" was not injected: check your FXML file 'mainPage.fxml'.";
+        assert vehicleAdministrationNavButton != null : "fx:id=\"vehicleAdministrationNavButton\" was not injected: check your FXML file 'mainPage.fxml'.";
 
     }
 
-    public void setContent(String fxmlName) {
-        try {
-            Parent view = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/org/upjs/ewheel/view/" + fxmlName)));
-            contentPane.getChildren().setAll(view);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
 }

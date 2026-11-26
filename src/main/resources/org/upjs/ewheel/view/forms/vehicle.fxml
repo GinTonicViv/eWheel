@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<VBox maxWidth="-Infinity" minHeight="400.0" minWidth="500.0" prefWidth="570.0" stylesheets="@../css/dashboardMain.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxWidth="-Infinity" minHeight="400.0" minWidth="500.0" prefWidth="570.0" stylesheets="@../css/dashboardMain.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.vehicleAdministration.VehicleCreateController">
    <children>
       <Label fx:id="sceneLabel" text="Nové vozidlo">
          <font>
@@ -19,7 +19,7 @@
                <content>
                   <VBox prefWidth="100.0">
                      <children>
-                        <Label fx:id="v_ErrorMessage" styleClass="errorMessage" text="Label" />
+                        <Label fx:id="errorMessage" styleClass="errorMessage" text="Label" />
                         <Label text="Model:*">
                            <font>
                               <Font size="16.0" />

@@ -4,6 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.UUID;
 
 public class UuidUtil {
+
     public static UUID getUUID() {
         return UUID.randomUUID();
     }

@@ -1,113 +1,93 @@
 package org.upjs.ewheel.controllers.dashboard;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.chart.BarChart;
-import javafx.scene.control.*;
+import javafx.scene.chart.ScatterChart;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
-import javafx.util.StringConverter;
-import org.upjs.ewheel.DaoFactory;
-import org.upjs.ewheel.trips.TripData;
-import org.upjs.ewheel.trips.TripsDao;
-import org.upjs.ewheel.vehicles.VehicleData;
-import org.upjs.ewheel.vehicles.VehiclesDao;
 
-import java.util.UUID;
+/// UPDATED, AND FINAL, VERSION OF DASHBOARD CONTROLLER
+/// dashboard.fxml is connected with old dashboard controller
+/// controller IN dashboard.fxml FILE NEEDS TO BE UPDATED TOO
 
 public class DashboardController {
+        @FXML
+        private ResourceBundle resources;
 
-    private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
-    private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
+        @FXML
+        private URL location;
 
-    private final ObservableList<VehicleData> vehicles = FXCollections.observableArrayList();
-    private UUID selectedVehicle = null;
-    private final ObservableList<TripData> recentTrips = FXCollections.observableArrayList();
+        @FXML
+        private Text categoryData;
 
-    @FXML
-    private Button addRequestButton;
+        @FXML
+        private Text categoryLabel;
 
-    @FXML
-    private Text categoryData;
+        @FXML
+        private Text isActiveData;
 
-    @FXML
-    private Text categoryLabel;
+        @FXML
+        private Text isActiveLabel;
 
-    @FXML
-    private BarChart<?, ?> chartTrips;
+        @FXML
+        private Text kilometersData;
 
-    @FXML
-    private TextField fulltextInput;
+        @FXML
+        private Text kilometersLabel;
 
-    @FXML
-    private Text isActiveData;
+        @FXML
+        private Text numberTripsData;
 
-    @FXML
-    private Text isActiveLabel;
+        @FXML
+        private Text numberTripsLabel;
 
-    @FXML
-    private Text kilometersData;
+        @FXML
+        private ListView<?> recentTripsListView;
 
-    @FXML
-    private Text kilometersLabel;
+        @FXML
+        private SVGPath searchButton;
 
-    @FXML
-    private ListView<TripData> listViewRecent;
+        @FXML
+        private ScatterChart<?, ?> tripsScatterChart;
 
-    @FXML
-    private Text numberTripsData;
+        @FXML
+        private TextField userSearchTextField;
 
-    @FXML
-    private Text numberTripsLabel;
+        @FXML
+        private ChoiceBox<?> vehicleModelChoiceBox;
 
-    @FXML
-    private SVGPath searchButton;
+        @FXML
+        void addNewTrip(ActionEvent event) {
 
-    @FXML
-    private ChoiceBox<VehicleData> selectCar;
+        }
 
-    @FXML
-    void initialize() {
-        //choicebox
-        selectCar.setConverter(new StringConverter<VehicleData>() {
-            @Override
-            public String toString(VehicleData v) {
-                return v == null ? "" : v.name() + " (" + v.licencePlate() + ")";
-            }
-            @Override
-            public VehicleData fromString(String s) {
-                return null;
-            }
-        });
-        vehicles.setAll(vehiclesDao.findAll());
-        selectCar.setItems(vehicles);
+        @FXML
+        void onSearchUser(MouseEvent event) {
 
-        selectCar.getSelectionModel().selectedItemProperty().addListener((obs, old, v) -> {
-            if (v == null) return;
-            //data
-            selectedVehicle = v.uuid();
-            recentTrips.setAll(tripsDao.listTripsOfVehicleAnalytics(selectedVehicle, 5));
-            kilometersData.setText(v.kilometers().toString());
-            kilometersLabel.setText("Kilometre");
-            categoryData.setText(v.category().name());
-            categoryLabel.setText("Kategória");
-            isActiveData.setText(v.active() ? "Áno" : "Nie");
-            isActiveLabel.setText("Je aktívne?");
-            numberTripsData.setText(v.trips_count().toString());
-            numberTripsLabel.setText("Celkový počet výjazdov");
-        });
+        }
 
-        //listview
-        listViewRecent.setCellFactory(lv -> new ListCell<>() {
-            @Override
-            protected void updateItem(TripData t, boolean empty) {
-                super.updateItem(t, empty);
-                setText(empty || t == null ? null
-                        : t.startDate().toLocalDate() + "  " + t.userFullName() + "  (" + t.status() + ")");
-            }
-        });
-        listViewRecent.setItems(recentTrips);
-    }
+        @FXML
+        void initialize() {
+            assert categoryData != null : "fx:id=\"categoryData\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert categoryLabel != null : "fx:id=\"categoryLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert isActiveData != null : "fx:id=\"isActiveData\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert isActiveLabel != null : "fx:id=\"isActiveLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert kilometersData != null : "fx:id=\"kilometersData\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert kilometersLabel != null : "fx:id=\"kilometersLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert numberTripsData != null : "fx:id=\"numberTripsData\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert numberTripsLabel != null : "fx:id=\"numberTripsLabel\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert recentTripsListView != null : "fx:id=\"recentTripsListView\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert searchButton != null : "fx:id=\"searchButton\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert tripsScatterChart != null : "fx:id=\"tripsScatterChart\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert userSearchTextField != null : "fx:id=\"userSearchTextField\" was not injected: check your FXML file 'dashboard.fxml'.";
+            assert vehicleModelChoiceBox != null : "fx:id=\"vehicleModelChoiceBox\" was not injected: check your FXML file 'dashboard.fxml'.";
+
+        }
 
 }

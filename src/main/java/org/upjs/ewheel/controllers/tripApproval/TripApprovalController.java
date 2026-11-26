@@ -31,6 +31,8 @@ public class TripApprovalController {
     private Integer limit = 20;
     private Integer offset = 0;
     private Integer page = 1;
+    private int allRecords = 0;
+    private int totalPages = 1;
 
     @FXML
     private TableView<TripData> tableView;
@@ -88,7 +90,6 @@ public class TripApprovalController {
             }
         });
 
-        tripsData.setAll(tripsDao.listTripRequests(this.limit, this.offset, null, null, null, null));
         tripsListView.setItems(tripsData);
 
         //inicializacia select zamestnanci
@@ -118,53 +119,47 @@ public class TripApprovalController {
         });
         vehiclesData.setAll(vehiclesDao.findAll());
         vehicleChoiceBox.setItems(vehiclesData);
-        setCounterPages();
+
+        //prve nacitanie dat a stranokovania (az po naplneni choiceboxov)
+        loadPage();
     };
 
-    //pomocne funkcie na prepocet stranokovania
-    private void setCounterPages(){
-        currPageNum.setText(String.valueOf(this.page));
-        if(tripsData.isEmpty()){
-            pageCount.setText("0");
-        }else{
-            pageCount.setText(String.valueOf(tripsData.isEmpty() ? 0 : (int) Math.ceil((double) tripsData.size() / this.limit)));
-        }
-    }
+    //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania
+    private void loadPage() {
+        UUID selectedVehicle = vehicleChoiceBox.getValue() == null ? null : vehicleChoiceBox.getValue().uuid();
+        UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
+        LocalDate selectedFrom = dateFromDatePicker.getValue();
+        LocalDate selectedTo = DateToDatePicker.getValue();
 
-    private void setNextPage() {
-        page += 1;
+        // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
+        // (status = null, listTripRequests aj countAll filtruju na 'pending')
+        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo);
+        totalPages = Math.max(1, (allRecords + limit - 1) / limit);
+
+        // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
+        page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
-        currPageNum.setText(String.valueOf(this.page));
+
+        tripsData.setAll(tripsDao.listTripRequests(limit, offset, selectedUser, selectedVehicle, selectedFrom, selectedTo));
+
+        currPageNum.setText(String.valueOf(page));
+        pageCount.setText(String.valueOf(totalPages));
     }
 
     //aplikovanie filtrov
     @FXML
     void applyFilters(ActionEvent event) {
-        UUID selectedVehicle = vehicleChoiceBox.getSelectionModel().selectedItemProperty().getValue() == null ? null : vehicleChoiceBox.getSelectionModel().selectedItemProperty().getValue().uuid();
-        UUID selectedUser = userChoiceBox.getSelectionModel().selectedItemProperty().getValue() == null ? null :  userChoiceBox.getSelectionModel().selectedItemProperty().getValue().uuid();
-        LocalDate selectedFrom = dateFromDatePicker.getValue() == null ? null : dateFromDatePicker.getValue();
-        LocalDate selectedTo = DateToDatePicker.getValue() == null ? null : DateToDatePicker.getValue();
-
-        tripsData.setAll(tripsDao.listTripRequests(this.limit, this.offset, selectedUser, selectedVehicle, selectedFrom, selectedTo));
-
-        setCounterPages();
-    }
-
-    private void reloadTrips() {
-        UUID selectedVehicle = vehicleChoiceBox.getValue() == null ? null : vehicleChoiceBox.getValue().uuid();
-        UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
-        tripsData.setAll(tripsDao.listTripRequests(this.limit, this.offset, selectedUser, selectedVehicle,
-                dateFromDatePicker.getValue(), DateToDatePicker.getValue()));
-        currPageNum.setText(String.valueOf(this.page));
+        page = 1; // novy filter = od zaciatku
+        loadPage();
     }
 
     @FXML
     void onNextPage(MouseEvent event) {
-        if (tripsData.size() < limit) {
+        if (page >= totalPages) {
             return; // posledna strana
         }
-        setNextPage();
-        reloadTrips();
+        page++;
+        loadPage();
     }
 
     @FXML
@@ -172,9 +167,8 @@ public class TripApprovalController {
         if (page <= 1) {
             return;
         }
-        page -= 1;
-        offset = (page - 1) * limit;
-        reloadTrips();
+        page--;
+        loadPage();
     }
 
     @FXML

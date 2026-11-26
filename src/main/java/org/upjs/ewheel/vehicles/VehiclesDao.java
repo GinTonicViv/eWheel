@@ -22,4 +22,6 @@ public interface VehiclesDao {
     void deactivate(UUID id);
 
     Vehicle reactivate(UUID id);
+
+    int countAll();
 }

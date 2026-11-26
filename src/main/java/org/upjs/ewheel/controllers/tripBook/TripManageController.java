@@ -11,7 +11,15 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 
-public class TripCreateController {
+public class TripManageController {
+
+    private enum action {
+        CREATE,
+        EDIT,
+        READ
+    };
+
+    private String state;
 
     @FXML
     private ResourceBundle resources;

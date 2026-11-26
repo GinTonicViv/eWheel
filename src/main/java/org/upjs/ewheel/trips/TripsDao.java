@@ -1,7 +1,6 @@
 package org.upjs.ewheel.trips;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,7 +17,7 @@ public interface TripsDao {
 
     List<Trip> findByStatus(TripStatus tripStatus, Integer limit, Integer offset);
 
-    List<Trip> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to);
+    List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to);
 
     List<Trip> searchTrips(String query, Integer limit, Integer offset);
 
@@ -31,5 +30,7 @@ public interface TripsDao {
     public List<Trip> listCarTrips(Integer limit, UUID id);
 
     public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to);
+
+    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to);
 
 }

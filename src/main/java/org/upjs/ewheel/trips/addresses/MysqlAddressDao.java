@@ -58,4 +58,11 @@ public class MysqlAddressDao implements AddressDao {
     public Trip reactivate(UUID id) {
         return null;
     }
+
+    @Override
+    public int countAll() {
+        String sql = "SELECT COUNT(*) FROM Business_Trip";
+        int pocet = jdbc.queryForObject(sql, Integer.class);
+        return pocet;
+    }
 }

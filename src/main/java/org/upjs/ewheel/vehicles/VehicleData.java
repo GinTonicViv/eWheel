@@ -1,5 +1,7 @@
 package org.upjs.ewheel.vehicles;
 
+import org.upjs.ewheel.vehicles.contracts.ContractType;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -14,6 +16,7 @@ public record VehicleData(
         LocalDate lastStk,
         BigDecimal nextOilChangeKilometers,
         LocalDate nextOilChangeDate,
-        Integer trips_count
+        Integer trips_count,
+        ContractType contract_type
 ) {
 }

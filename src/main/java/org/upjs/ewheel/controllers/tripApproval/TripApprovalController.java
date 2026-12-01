@@ -149,14 +149,14 @@ public class TripApprovalController {
     //aplikovanie filtrov
     @FXML
     void applyFilters(ActionEvent event) {
-        page = 1; // novy filter = od zaciatku
+        page = 1;
         loadPage();
     }
 
     @FXML
     void onNextPage(MouseEvent event) {
         if (page >= totalPages) {
-            return; // posledna strana
+            return;
         }
         page++;
         loadPage();

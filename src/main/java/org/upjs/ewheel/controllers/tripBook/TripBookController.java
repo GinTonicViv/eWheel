@@ -15,6 +15,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 import org.upjs.ewheel.trips.TripsDao;
@@ -32,6 +33,34 @@ public class TripBookController {
     private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
     private ObservableList<VehicleData> vehiclesData = FXCollections.observableArrayList();
 
+    private String toReasonString(String reason) {
+        switch (reason) {
+            case "business_trip":
+                return "Služobná cesta";
+            case "client_visit":
+                return "Odvoz klienta";
+            case "on_site_work":
+                return "Využitie na pracovisku";
+            case "transport_of_goods":
+                return "Doprava tovaru";
+            case "training":
+                return "Školenie";
+            case "service_maintenance":
+                return "Servisovanie vozidla";
+            default:
+                return "Iné";
+        }
+    }
+
+    private String toStatusString(String reason) {
+        return switch (reason) {
+            case "approved" -> "Schválená";
+            case "pending"  -> "Čakajúca";
+            case "denied" -> "Zamietnuté";
+            default       -> reason;
+        };
+    }
+
     private Integer limit = 20;
     private Integer offset = 0;
     private Integer page = 1;
@@ -43,6 +72,9 @@ public class TripBookController {
 
     @FXML
     private URL location;
+
+    @FXML
+    private Button filterButton;
 
     @FXML
     private DatePicker DateToDatePicker;
@@ -92,19 +124,35 @@ public class TripBookController {
     }
 
     @FXML
+    void applyFilters(ActionEvent event) {
+        UUID selectedVehicle = vehicleChoiceBox.getValue() == null ? null : vehicleChoiceBox.getValue().uuid();
+        UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
+        LocalDate selectedFrom = dateFromDatePicker.getValue();
+        LocalDate selectedTo = DateToDatePicker.getValue();
+        TripStatus selectedStatus = statusChoiceBox.getValue();
+
+        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo));
+        tripsListView.setItems(tripsData);
+    }
+
+    @FXML
     void initialize() {
         //inicializacia listview ziadosti
         tripsListView.setCellFactory(lv -> new ListCell<>() {
             private final Label user = new Label();
             private final Label vehicle = new Label();
             private final Label date = new Label();
+            private final Label status = new Label();
             private final Label reason = new Label();
-            private final HBox row = new HBox(12, date, vehicle, user, reason);
+            private final Label destinationAddress = new Label();
+            private final HBox row = new HBox(12, date, vehicle,destinationAddress, user, status, reason);
 
             {
-                user.setPrefWidth(160);
-                vehicle.setPrefWidth(140);
-                date.setPrefWidth(90);
+                user.setPrefWidth(150);
+                vehicle.setPrefWidth(150);
+                date.setPrefWidth(150);
+                status.setPrefWidth(100);
+                destinationAddress.setPrefWidth(250);
                 HBox.setHgrow(reason, Priority.ALWAYS);
             }
 
@@ -118,7 +166,9 @@ public class TripBookController {
                 user.setText(t.userFullName());
                 vehicle.setText(t.vehicleName());
                 date.setText(t.startDate().toLocalDate().toString());
-                reason.setText(String.valueOf(t.reason()));
+                status.setText(toStatusString(t.status().toString()));
+                destinationAddress.setText(t.destinationAddress().toString());
+                reason.setText(toReasonString(String.valueOf(t.reason())));
                 setGraphic(row);
             }
         });
@@ -170,6 +220,7 @@ public class TripBookController {
         statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
 
         loadPage();
+        System.out.println(tripsData);
     }
 
     //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania
@@ -180,8 +231,6 @@ public class TripBookController {
         LocalDate selectedTo = DateToDatePicker.getValue();
         TripStatus selectedStatus = statusChoiceBox.getValue();
 
-        // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
-        // (status = null, listTripRequests aj countAll filtruju na 'pending')
         allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 

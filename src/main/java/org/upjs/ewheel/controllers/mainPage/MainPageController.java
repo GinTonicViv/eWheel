@@ -92,25 +92,21 @@ public class MainPageController {
     // Handlery na vnútorných HBox-och; event konzumujeme, aby sa nespustil aj handler vonkajšieho StackPane
     @FXML
     void showDashboard(MouseEvent event) {
-        event.consume();
         showDashboard();
     }
 
     @FXML
     void showTripApproval(MouseEvent event) {
-        event.consume();
         showTripApproval();
     }
 
     @FXML
     void showTripsBook(MouseEvent event) {
-        event.consume();
         showTripsBook();
     }
 
     @FXML
     void showVehicleAdministration(MouseEvent event) {
-        event.consume();
         showVehicleAdministration();
     }
 

@@ -1,6 +1,7 @@
 package org.upjs.ewheel.vehicles;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.upjs.ewheel.vehicles.contracts.ContractType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,9 +53,32 @@ public class MysqlVehiclesDao implements VehiclesDao {
     }
 
     @Override
-    public List<VehicleData> findAll() {
-        String sql = "SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt WHERE bt.vehicle_id = v.uuid AND bt.status = 'approved') AS trips_count FROM Vehicle AS v";
-        List<VehicleData> vehicles = jdbc.query(sql,new VehicleDataRowMapper());
+    public List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, String sort) {
+        StringBuilder sql = new StringBuilder("SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
+        List<Object> args = new ArrayList<>();
+
+        if(vehicleCategory != null) {
+            args.add(vehicleCategory.name());
+            sql.append(" AND v.category = ? ");
+        }
+
+        if(contractType != null) {
+            args.add(contractType.name());
+            sql.append(" AND v.contract_type = ? ");
+        }
+
+        if(sort != null) {
+            args.add(sort);
+            if(sort.equals("asc")) {
+                sql.append(" ORDER BY vc.contract_type ASC");
+            }else{
+                sql.append(" ORDER BY vc.contract_type DESC");
+            }
+        }
+
+        sql.append(" LIMIT ? OFFSET ?");
+
+        List<VehicleData> vehicles = jdbc.query(sql.toString(),new VehicleDataRowMapper(), args.toArray());
         return new ArrayList<>(vehicles);
     }
 
@@ -70,6 +94,7 @@ public class MysqlVehiclesDao implements VehiclesDao {
 
     @Override
     public int countAll() {
+        String sql = "SELECT COUNT(*) FROM Vehicle AS v";
         return 0;
     }
 }

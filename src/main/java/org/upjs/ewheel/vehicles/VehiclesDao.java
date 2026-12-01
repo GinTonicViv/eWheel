@@ -1,4 +1,6 @@
 package org.upjs.ewheel.vehicles;
+import org.upjs.ewheel.vehicles.contracts.ContractType;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -17,7 +19,7 @@ public interface VehiclesDao {
 
     List<VehicleData> searchVehicle(String query);
 
-    List<VehicleData> findAll();
+    List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, String sort);
 
     void deactivate(UUID id);
 

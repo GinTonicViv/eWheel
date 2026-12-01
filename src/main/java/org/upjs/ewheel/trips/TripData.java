@@ -12,8 +12,8 @@ public record TripData(
         UUID userId,
         LocalDateTime startDate,
         LocalDateTime endDate,
-        UUID startAddress,
-        UUID destinationAddress,
+        String startAddress,
+        String destinationAddress,
         String userFullName,
         String vehicleName
 ) {

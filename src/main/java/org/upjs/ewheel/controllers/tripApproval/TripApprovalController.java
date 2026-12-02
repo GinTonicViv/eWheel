@@ -117,7 +117,7 @@ public class TripApprovalController {
                 return null;
             }
         });
-        vehiclesData.setAll(vehiclesDao.findAll());
+        vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null));
         vehicleChoiceBox.setItems(vehiclesData);
 
         //prve nacitanie dat a stranokovania (az po naplneni choiceboxov)

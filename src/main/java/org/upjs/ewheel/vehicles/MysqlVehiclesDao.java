@@ -54,7 +54,7 @@ public class MysqlVehiclesDao implements VehiclesDao {
 
     @Override
     public List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, String sort) {
-        StringBuilder sql = new StringBuilder("SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
+        StringBuilder sql = new StringBuilder("SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
         if(vehicleCategory != null) {
@@ -75,10 +75,19 @@ public class MysqlVehiclesDao implements VehiclesDao {
                 sql.append(" ORDER BY vc.contract_type DESC");
             }
         }
-
-        sql.append(" LIMIT ? OFFSET ?");
+        if(limit != null) {
+            args.add(limit);
+            sql.append(" LIMIT ? ");
+        }
+        if(offset != null) {
+            args.add(offset);
+            sql.append(" OFFSET ?");
+        }
 
         List<VehicleData> vehicles = jdbc.query(sql.toString(),new VehicleDataRowMapper(), args.toArray());
+        if(vehicles.isEmpty()) {
+            return List.of();
+        }
         return new ArrayList<>(vehicles);
     }
 

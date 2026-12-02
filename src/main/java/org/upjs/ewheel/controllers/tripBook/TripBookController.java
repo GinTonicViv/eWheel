@@ -200,7 +200,7 @@ public class TripBookController {
                 return null;
             }
         });
-        vehiclesData.setAll(vehiclesDao.findAll());
+        vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null));
         vehicleChoiceBox.setItems(vehiclesData);
 
         statusChoiceBox.setConverter(new StringConverter<TripStatus>() {

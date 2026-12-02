@@ -4,10 +4,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 
@@ -47,6 +44,9 @@ public class VehicleAdministrationController {
     private TextField vehicleSearchTextField;
 
     @FXML
+    private Button filterButton;
+
+    @FXML
     void addNewVehicle(ActionEvent event) {
 
     }
@@ -59,6 +59,10 @@ public class VehicleAdministrationController {
     @FXML
     void onPreviousPage(MouseEvent event) {
 
+    }
+
+    @FXML
+    void onUseFilters(ActionEvent actionEvent) {
     }
 
     @FXML

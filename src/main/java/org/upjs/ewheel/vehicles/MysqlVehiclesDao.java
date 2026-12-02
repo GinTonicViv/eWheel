@@ -53,7 +53,7 @@ public class MysqlVehiclesDao implements VehiclesDao {
     }
 
     @Override
-    public List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, String sort) {
+    public List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, Sorting sort) {
         StringBuilder sql = new StringBuilder("SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
@@ -64,17 +64,17 @@ public class MysqlVehiclesDao implements VehiclesDao {
 
         if(contractType != null) {
             args.add(contractType.name());
-            sql.append(" AND v.contract_type = ? ");
+            sql.append(" AND vc.contract_type = ? ");
         }
 
         if(sort != null) {
-            args.add(sort);
-            if(sort.equals("asc")) {
-                sql.append(" ORDER BY vc.contract_type ASC");
+            if(sort.equals(Sorting.DESC)) {
+                sql.append(" ORDER BY v.name DESC");
             }else{
-                sql.append(" ORDER BY vc.contract_type DESC");
+                sql.append(" ORDER BY v.name ASC");
             }
         }
+
         if(limit != null) {
             args.add(limit);
             sql.append(" LIMIT ? ");
@@ -102,8 +102,29 @@ public class MysqlVehiclesDao implements VehiclesDao {
     }
 
     @Override
-    public int countAll() {
-        String sql = "SELECT COUNT(*) FROM Vehicle AS v";
-        return 0;
+    public int countAll(VehicleCategory vehicleCategory, ContractType contractType, Sorting sort) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(DISTINCT v.uuid) FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
+        List<Object> args = new ArrayList<>();
+
+        if(vehicleCategory != null) {
+            args.add(vehicleCategory.name());
+            sql.append(" AND v.category = ? ");
+        }
+
+        if(contractType != null) {
+            args.add(contractType.name());
+            sql.append(" AND vc.contract_type = ? ");
+        }
+
+        if(sort != null) {
+            if(sort.equals(Sorting.DESC)) {
+                sql.append(" ORDER BY v.name DESC");
+            }else{
+                sql.append(" ORDER BY v.name ASC");
+            }
+        }
+
+        int countPage = jdbc.queryForObject(sql.toString(), Integer.class, args.toArray());
+        return countPage != 0 ? countPage : 0;
     }
 }

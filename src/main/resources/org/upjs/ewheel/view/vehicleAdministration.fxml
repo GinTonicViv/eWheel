@@ -90,7 +90,7 @@
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <ChoiceBox fx:id="userChoiceBox" maxWidth="1.7976931348623157E308" GridPane.rowIndex="1" />
+                        <ChoiceBox fx:id="categoryChoiceBox" maxWidth="1.7976931348623157E308" GridPane.rowIndex="1" />
                         <ChoiceBox fx:id="ownershipChoiceBox" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Usporiadanie:" GridPane.columnIndex="2">
                            <font>

@@ -21,7 +21,8 @@ public class VehicleDataRowMapper implements RowMapper<VehicleData> {
                 rs.getBigDecimal("next_oil_change_kilometers"),
                 rs.getDate("next_oil_change_date").toLocalDate(),
                 rs.getInt("trips_count"),
-                ContractType.valueOf(rs.getString("contract_type"))
+                ContractType.valueOf(rs.getString("contract_type")),
+                rs.getBoolean("in_terrain")
         );
     }
 }

@@ -173,6 +173,6 @@ public class MysqlTripsDao implements TripsDao {
             args.add(to);
         }
         int pocet = jdbc.queryForObject(sql.toString(), Integer.class, args.toArray());
-        return pocet;
+        return pocet != 0 ? pocet : 0;
     };
 }

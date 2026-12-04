@@ -1,10 +1,5 @@
 package org.upjs.ewheel.controllers.tripBook;
 
-import java.net.URL;
-import java.time.LocalDate;
-import java.util.ResourceBundle;
-import java.util.UUID;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -15,7 +10,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
-import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 import org.upjs.ewheel.trips.TripsDao;
@@ -24,14 +18,48 @@ import org.upjs.ewheel.users.UsersDao;
 import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 
+import java.net.URL;
+import java.time.LocalDate;
+import java.util.ResourceBundle;
+import java.util.UUID;
+
 public class TripBookController {
 
     private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
-    private ObservableList<TripData> tripsData = FXCollections.observableArrayList();
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
-    private ObservableList<UserData> usersData = FXCollections.observableArrayList();
     private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
+    private ObservableList<TripData> tripsData = FXCollections.observableArrayList();
+    private ObservableList<UserData> usersData = FXCollections.observableArrayList();
     private ObservableList<VehicleData> vehiclesData = FXCollections.observableArrayList();
+    private Integer limit = 20;
+    private Integer offset = 0;
+    private Integer page = 1;
+    private int allRecords = 0;
+    private int totalPages = 1;
+    @FXML
+    private ResourceBundle resources;
+    @FXML
+    private URL location;
+    @FXML
+    private Button filterButton;
+    @FXML
+    private DatePicker DateToDatePicker;
+    @FXML
+    private Label currentPage;
+    @FXML
+    private DatePicker dateFromDatePicker;
+    @FXML
+    private Label pageCount;
+    @FXML
+    private ChoiceBox<TripStatus> statusChoiceBox;
+    @FXML
+    private TextField tripBookSearchTextField;
+    @FXML
+    private ListView<TripData> tripsListView;
+    @FXML
+    private ChoiceBox<UserData> userChoiceBox;
+    @FXML
+    private ChoiceBox<VehicleData> vehicleChoiceBox;
 
     private String toReasonString(String reason) {
         switch (reason) {
@@ -55,53 +83,11 @@ public class TripBookController {
     private String toStatusString(String reason) {
         return switch (reason) {
             case "approved" -> "Schválená";
-            case "pending"  -> "Čakajúca";
+            case "pending" -> "Čakajúca";
             case "denied" -> "Zamietnuté";
-            default       -> reason;
+            default -> reason;
         };
     }
-
-    private Integer limit = 20;
-    private Integer offset = 0;
-    private Integer page = 1;
-    private int allRecords = 0;
-    private int totalPages = 1;
-
-    @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
-
-    @FXML
-    private Button filterButton;
-
-    @FXML
-    private DatePicker DateToDatePicker;
-
-    @FXML
-    private Label currentPage;
-
-    @FXML
-    private DatePicker dateFromDatePicker;
-
-    @FXML
-    private Label pageCount;
-
-    @FXML
-    private ChoiceBox<TripStatus> statusChoiceBox;
-
-    @FXML
-    private TextField tripBookSearchTextField;
-
-    @FXML
-    private ListView<TripData> tripsListView;
-
-    @FXML
-    private ChoiceBox<UserData> userChoiceBox;
-
-    @FXML
-    private ChoiceBox<VehicleData> vehicleChoiceBox;
 
     @FXML
     void onAddNewTrip(ActionEvent event) {
@@ -145,7 +131,7 @@ public class TripBookController {
             private final Label status = new Label();
             private final Label reason = new Label();
             private final Label destinationAddress = new Label();
-            private final HBox row = new HBox(12, date, vehicle,destinationAddress, user, status, reason);
+            private final HBox row = new HBox(12, date, vehicle, destinationAddress, user, status, reason);
 
             {
                 user.setPrefWidth(150);
@@ -176,11 +162,12 @@ public class TripBookController {
         tripsListView.setItems(tripsData);
 
         //inicializacia select zamestnanci
-        userChoiceBox.setConverter(new  StringConverter<UserData>() {
+        userChoiceBox.setConverter(new StringConverter<UserData>() {
             @Override
             public String toString(UserData user) {
-                return user == null ?  "" : user.name() + " " + user.last_name();
+                return user == null ? "" : user.name() + " " + user.last_name();
             }
+
             @Override
             public UserData fromString(String string) {
                 return null;
@@ -190,11 +177,12 @@ public class TripBookController {
         userChoiceBox.setItems(usersData);
 
         //inicializacie select vozidla
-        vehicleChoiceBox.setConverter(new  StringConverter<VehicleData>() {
+        vehicleChoiceBox.setConverter(new StringConverter<VehicleData>() {
             @Override
             public String toString(VehicleData vehicle) {
-                return vehicle == null ?  "" : vehicle.name() + " (" + vehicle.licencePlate() + ")";
+                return vehicle == null ? "" : vehicle.name() + " (" + vehicle.licencePlate() + ")";
             }
+
             @Override
             public VehicleData fromString(String string) {
                 return null;
@@ -209,13 +197,16 @@ public class TripBookController {
                 if (s == null) return "";
                 return switch (s) {
                     case approved -> "Schválená";
-                    case pending  -> "Čakajúca";
+                    case pending -> "Čakajúca";
                     case denied -> "Zamietnuté";
-                    default       -> s.name();
+                    default -> s.name();
                 };
             }
+
             @Override
-            public TripStatus fromString(String string) { return null; }
+            public TripStatus fromString(String string) {
+                return null;
+            }
         });
         statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
 

@@ -51,27 +51,27 @@ public class MysqlTripsDao implements TripsDao {
         StringBuilder sql = new StringBuilder("SELECT bt.*, CONCAT(a1.street, ' ' ,a1.Number, ' ', a1.City) AS start_address_text, CONCAT(a2.street, ' ' ,a2.Number, ' ', a2.City) AS destination_address_text, CONCAT(u.name, ' ', u.last_name) AS user_full_name, v.name AS vehicle_name FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id JOIN Address AS a1 ON a1.uuid = bt.start_address JOIN Address AS a2 ON a2.uuid = bt.destination_address WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
-        if(status != null) {
+        if (status != null) {
             sql.append(" AND bt.status = ? ");
             args.add(status.name());
         }
 
-        if(userId != null) {
+        if (userId != null) {
             sql.append(" AND bt.user_id = ? ");
             args.add(UuidUtil.toBytes(userId));
         }
 
-        if(vehicleId != null) {
+        if (vehicleId != null) {
             sql.append(" AND bt.vehicle_id = ? ");
             args.add(UuidUtil.toBytes(vehicleId));
         }
 
-        if(from != null) {
+        if (from != null) {
             sql.append(" AND bt.start_date >= ? ");
             args.add(from);
         }
 
-        if(to != null) {
+        if (to != null) {
             sql.append(" AND bt.start_date <= ? ");
             args.add(to);
         }
@@ -110,7 +110,7 @@ public class MysqlTripsDao implements TripsDao {
     @Override
     public List<Trip> listCarTrips(Integer limit, UUID id) {
         String sql = "SELECT * FROM Business_Trip WHERE vehicle_id = ? ORDER BY start_date DESC LIMIT ?";
-        List<Trip> trips = jdbc.query(sql, new TripRowMapper(),UuidUtil.toBytes(id), limit);
+        List<Trip> trips = jdbc.query(sql, new TripRowMapper(), UuidUtil.toBytes(id), limit);
         if (trips.isEmpty()) {
             return List.of();
         }
@@ -121,22 +121,22 @@ public class MysqlTripsDao implements TripsDao {
     public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to) {
         StringBuilder sql = new StringBuilder("SELECT bt.*, CONCAT(a1.street, ' ' ,a1.Number, ' ', a1.City) AS start_address_text, CONCAT(a2.street, ' ' ,a2.Number, ' ', a2.City) AS destination_address_text, CONCAT(u.name, ' ', u.last_name) AS user_full_name, v.name AS vehicle_name FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id JOIN Address AS a1 ON a1.uuid = bt.start_address JOIN Address AS a2 ON a2.uuid = bt.destination_address WHERE bt.status = 'pending'");
         List<Object> args = new ArrayList<>();
-        if(userID != null) {
+        if (userID != null) {
             sql.append(" AND bt.user_id = ? ");
             args.add(UuidUtil.toBytes(userID));
         }
 
-        if(vehicleID != null) {
+        if (vehicleID != null) {
             sql.append(" AND bt.vehicle_id = ? ");
             args.add(UuidUtil.toBytes(vehicleID));
         }
 
-        if(from != null) {
+        if (from != null) {
             sql.append(" AND bt.start_date >= ? ");
             args.add(from);
         }
 
-        if(to != null) {
+        if (to != null) {
             sql.append(" AND bt.start_date <= ? ");
             args.add(to);
         }
@@ -150,29 +150,32 @@ public class MysqlTripsDao implements TripsDao {
         }
         return new ArrayList<>(trips);
     }
-    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to){
+
+    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE bt.status = 'pending'");
         List<Object> args = new ArrayList<>();
-        if(userId != null) {
+        if (userId != null) {
             sql.append(" AND bt.user_id = ? ");
             args.add(UuidUtil.toBytes(userId));
         }
 
-        if(vehicleId != null) {
+        if (vehicleId != null) {
             sql.append(" AND bt.vehicle_id = ? ");
             args.add(UuidUtil.toBytes(vehicleId));
         }
 
-        if(from != null) {
+        if (from != null) {
             sql.append(" AND bt.start_date >= ? ");
             args.add(from);
         }
 
-        if(to != null) {
+        if (to != null) {
             sql.append(" AND bt.start_date <= ? ");
             args.add(to);
         }
         int pocet = jdbc.queryForObject(sql.toString(), Integer.class, args.toArray());
         return pocet != 0 ? pocet : 0;
-    };
+    }
+
+    ;
 }

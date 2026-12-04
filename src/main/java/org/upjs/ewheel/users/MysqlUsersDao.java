@@ -28,13 +28,13 @@ public class MysqlUsersDao implements UsersDao {
     @Override
     public User findById(UUID id) {
         String sql = "SELECT * FROM User WHERE uuid = ?";
-        List<User> users = jdbc.query(sql,new UserRowMapper(), id);
+        List<User> users = jdbc.query(sql, new UserRowMapper(), id);
 
         if (users.isEmpty()) {
             return null;
-        }else if(users.size() == 1){
+        } else if (users.size() == 1) {
             return users.get(0);
-        }else{
+        } else {
             throw new RuntimeException("More than one user found with id: " + id);
         }
     }

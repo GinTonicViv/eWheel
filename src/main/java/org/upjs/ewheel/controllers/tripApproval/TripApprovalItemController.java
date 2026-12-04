@@ -1,19 +1,16 @@
 package org.upjs.ewheel.controllers.tripApproval;
 
-import java.net.URL;
-import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import org.upjs.ewheel.cells.CellDataController;
+import org.upjs.ewheel.trips.TripData;
+import org.upjs.ewheel.trips.TripStatus;
 
-public class TripApprovalItemController {
-
-    @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
+public class TripApprovalItemController implements CellDataController<TripData> {
 
     @FXML
     private ImageView approvalIcon;
@@ -22,7 +19,7 @@ public class TripApprovalItemController {
     private Label requestTimeLabel;
 
     @FXML
-    private ChoiceBox<?> stateChoiceBox;
+    private ChoiceBox<TripStatus> stateChoiceBox;
 
     @FXML
     private Label userFullNameLabel;
@@ -30,14 +27,42 @@ public class TripApprovalItemController {
     @FXML
     private Label vehicleModelLabel;
 
+    private TripData tripData;
+    private boolean loadingData;
+
     @FXML
     void initialize() {
-        assert approvalIcon != null : "fx:id=\"approvalIcon\" was not injected: check your FXML file 'tripApprovalItem.fxml'.";
-        assert requestTimeLabel != null : "fx:id=\"requestTimeLabel\" was not injected: check your FXML file 'tripApprovalItem.fxml'.";
-        assert stateChoiceBox != null : "fx:id=\"stateChoiceBox\" was not injected: check your FXML file 'tripApprovalItem.fxml'.";
-        assert userFullNameLabel != null : "fx:id=\"userFullNameLabel\" was not injected: check your FXML file 'tripApprovalItem.fxml'.";
-        assert vehicleModelLabel != null : "fx:id=\"vehicleModelLabel\" was not injected: check your FXML file 'tripApprovalItem.fxml'.";
-
+        stateChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.pending, TripStatus.denied, TripStatus.approved));
+        stateChoiceBox.valueProperty().addListener((ov, oldValue, newValue) -> {
+            if (loadingData || newValue == null || newValue == oldValue) {
+                return;
+            }
+            updateApprovalIcon(newValue);
+        });
     }
 
+    @Override
+    public void setData(TripData data) {
+        tripData = data;
+        requestTimeLabel.setText(tripData.request_time().toLocalDate().toString());
+        userFullNameLabel.setText(tripData.userFullName());
+        vehicleModelLabel.setText(tripData.vehicleName());
+
+        loadingData = true;
+        try {
+            stateChoiceBox.setValue(data.status());
+            updateApprovalIcon(data.status());
+        } finally {
+            loadingData = false;
+        }
+    }
+
+    void updateApprovalIcon(TripStatus status) {
+        String filename = switch (status) {
+            case approved -> "green-circle.png";
+            case denied -> "red-circle.png";
+            case pending -> "yellow-circle.png";
+        };
+        approvalIcon.setImage(new Image("/org/upjs/ewheel/icons/pngVer/" + filename));
+    }
 }

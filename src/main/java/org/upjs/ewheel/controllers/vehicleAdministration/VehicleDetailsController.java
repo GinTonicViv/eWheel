@@ -1,7 +1,5 @@
 package org.upjs.ewheel.controllers.vehicleAdministration;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
@@ -11,6 +9,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 /// fxml to this controller has a tab pane which also has Contracts and Maintenances, needs to be discussed
 public class VehicleDetailsController {

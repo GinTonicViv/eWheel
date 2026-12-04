@@ -22,7 +22,8 @@ public class TripDataRowMapper implements RowMapper<TripData> {
                 rs.getString("start_address_text"),
                 rs.getString("destination_address_text"),
                 rs.getString("user_full_name"),
-                rs.getString("vehicle_name")
+                rs.getString("vehicle_name"),
+                rs.getTimestamp("request_time").toLocalDateTime()
         );
     }
 }

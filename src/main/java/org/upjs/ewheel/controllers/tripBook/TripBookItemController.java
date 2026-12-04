@@ -1,10 +1,11 @@
 package org.upjs.ewheel.controllers.tripBook;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class TripBookItemController {
 

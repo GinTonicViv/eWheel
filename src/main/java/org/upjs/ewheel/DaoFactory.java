@@ -1,34 +1,42 @@
 package org.upjs.ewheel;
 
 import com.mysql.cj.jdbc.MysqlDataSource;
+import io.github.cdimascio.dotenv.Dotenv;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.trips.MysqlTripsDao;
 import org.upjs.ewheel.trips.TripsDao;
 import org.upjs.ewheel.users.MysqlUsersDao;
 import org.upjs.ewheel.users.UsersDao;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
-import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 import org.upjs.ewheel.users.driving_licence_rights.MysqlDrivingLicenceRightsDao;
 import org.upjs.ewheel.vehicles.MysqlVehiclesDao;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 
-import java.util.UUID;
-
 public enum DaoFactory {
     INSTANCE;
+    private static final JdbcTemplate jdbc;
+
+    static {
+
+        Dotenv dotenv = Dotenv.load();
+
+        var ds = new MysqlDataSource();
+
+        String url = dotenv.get("URL");
+        String admin = dotenv.get("MYSQL_USER");
+        String admin_password = dotenv.get("MYSQL_PASSWORD");
+
+        ds.setUrl(url);
+        ds.setUser(admin);
+        ds.setPassword(admin_password);
+
+        jdbc = new JdbcTemplate(ds);
+    }
+
     private TripsDao tripsDao;
     private VehiclesDao vehiclesDao;
     private UsersDao usersDao;
     private DrivingLicenceRightsDao drivingLicenseRightsDao;
-
-    private static final JdbcTemplate jdbc;
-    static {
-        var ds = new MysqlDataSource();
-        ds.setUrl("jdbc:mysql://localhost:3307/eWheelDB");
-        ds.setUser("admin");
-        ds.setPassword("yN7lL*KBcQ32");
-        jdbc = new JdbcTemplate(ds);
-    }
 
     public TripsDao getTripsDao() {
         tripsDao = new MysqlTripsDao(jdbc);

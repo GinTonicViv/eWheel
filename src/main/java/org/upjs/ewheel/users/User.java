@@ -1,6 +1,5 @@
 package org.upjs.ewheel.users;
 
-import java.sql.Timestamp;
 import java.util.Date;
 import java.util.UUID;
 

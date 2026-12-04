@@ -1,4 +1,5 @@
 package org.upjs.ewheel.vehicles;
+
 import org.upjs.ewheel.vehicles.contracts.ContractType;
 
 import java.util.List;

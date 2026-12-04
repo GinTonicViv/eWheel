@@ -1,89 +1,60 @@
 package org.upjs.ewheel.controllers.tripBook;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class TripManageController {
 
-    private enum action {
-        CREATE,
-        EDIT,
-        READ
-    };
-
     private String state;
 
+    ;
     @FXML
     private ResourceBundle resources;
-
     @FXML
     private URL location;
-
     @FXML
     private ChoiceBox<?> carModelChoiceBox;
-
     @FXML
     private DatePicker dateToDatePicker;
-
     @FXML
     private DatePicker datefFomDatePicker;
-
     @FXML
     private Label errorMessage;
-
     @FXML
     private TextField fromCityTextField;
-
     @FXML
     private TextField fromNumberTextField;
-
     @FXML
     private TextField fromPocstalCodeTextField;
-
     @FXML
     private TextField fromStreetTextField;
-
     @FXML
     private TextField hoursFrom;
-
     @FXML
     private TextField hoursTo;
-
     @FXML
     private TextField minutesFrom;
-
     @FXML
     private TextField minutesTo;
-
     @FXML
     private Label sceneLabel;
-
     @FXML
     private TextField toCityTextField;
-
     @FXML
     private TextField toNumberTextField;
-
     @FXML
     private TextField toPostalCodeTextField;
-
     @FXML
     private TextField toStreetTextField;
-
     @FXML
     private TextArea tripReasonTextArea;
-
     @FXML
     private ChoiceBox<?> userChoiceBox;
-
     @FXML
     private TextField userSearchTextField;
 
@@ -120,6 +91,12 @@ public class TripManageController {
         assert userChoiceBox != null : "fx:id=\"userChoiceBox\" was not injected: check your FXML file 'trip.fxml'.";
         assert userSearchTextField != null : "fx:id=\"userSearchTextField\" was not injected: check your FXML file 'trip.fxml'.";
 
+    }
+
+    private enum action {
+        CREATE,
+        EDIT,
+        READ
     }
 
 }

@@ -1,8 +1,5 @@
 package org.upjs.ewheel.controllers.vehicleAdministration;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -10,20 +7,17 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
-import org.upjs.ewheel.trips.TripData;
-import org.upjs.ewheel.trips.TripStatus;
-import org.upjs.ewheel.users.UserData;
 import org.upjs.ewheel.vehicles.Sorting;
 import org.upjs.ewheel.vehicles.VehicleCategory;
 import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 import org.upjs.ewheel.vehicles.contracts.ContractType;
 
-import static org.upjs.ewheel.trips.TripStatus.denied;
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class VehicleAdministrationController {
 
@@ -111,7 +105,7 @@ public class VehicleAdministrationController {
             private final Label lastSTK = new Label();
             private final Label isActive = new Label();
             private final Label inTerrain = new Label();
-            private final HBox row = new HBox(12, model, kilometers,nextOilChange, inTerrain, isActive);
+            private final HBox row = new HBox(12, model, kilometers, nextOilChange, inTerrain, isActive);
 
             {
                 model.setPrefWidth(150);
@@ -147,12 +141,15 @@ public class VehicleAdministrationController {
                 if (s == null) return "";
                 return switch (s) {
                     case ASC -> "Vzostupne";
-                    case DESC  -> "Zostupne";
-                    default       -> s.name();
+                    case DESC -> "Zostupne";
+                    default -> s.name();
                 };
             }
+
             @Override
-            public Sorting fromString(String string) { return null; }
+            public Sorting fromString(String string) {
+                return null;
+            }
         });
         sortChoiceBox.setItems(FXCollections.observableArrayList(Sorting.values()));
 
@@ -162,8 +159,11 @@ public class VehicleAdministrationController {
                 if (vehicleCategory == null) return "";
                 return vehicleCategory.name();
             }
+
             @Override
-            public VehicleCategory fromString(String string) { return null; }
+            public VehicleCategory fromString(String string) {
+                return null;
+            }
         });
         categoryChoiceBox.setItems(FXCollections.observableArrayList(VehicleCategory.values()));
 
@@ -173,8 +173,11 @@ public class VehicleAdministrationController {
                 if (contractType == null) return "";
                 return contractType.name();
             }
+
             @Override
-            public ContractType fromString(String string) { return null; }
+            public ContractType fromString(String string) {
+                return null;
+            }
         });
         ownershipChoiceBox.setItems(FXCollections.observableArrayList(ContractType.values()));
 
@@ -202,4 +205,7 @@ public class VehicleAdministrationController {
         pageCount.setText(String.valueOf(totalPages));
     }
 
+    public void onSaveChanges(ActionEvent actionEvent) {
+
+    }
 }

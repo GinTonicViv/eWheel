@@ -1,12 +1,10 @@
 package org.upjs.ewheel.vehicles;
 
 import org.springframework.jdbc.core.RowMapper;
+import org.upjs.ewheel.UuidUtil;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
-
-import org.upjs.ewheel.UuidUtil;
 
 public class VehicleRowMapper implements RowMapper<Vehicle> {
     @Override

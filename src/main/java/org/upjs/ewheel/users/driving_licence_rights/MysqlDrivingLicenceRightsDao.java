@@ -10,6 +10,7 @@ import java.util.UUID;
 
 public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
     private JdbcTemplate jdbc;
+
     public MysqlDrivingLicenceRightsDao(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }

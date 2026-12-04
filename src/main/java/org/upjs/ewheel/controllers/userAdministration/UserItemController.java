@@ -1,10 +1,11 @@
 package org.upjs.ewheel.controllers.userAdministration;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import org.upjs.ewheel.cells.CellDataController;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class UserItemController<T> implements CellDataController<T> {
 

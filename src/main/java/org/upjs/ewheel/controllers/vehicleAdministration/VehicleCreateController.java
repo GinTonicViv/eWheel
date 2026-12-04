@@ -1,7 +1,5 @@
 package org.upjs.ewheel.controllers.vehicleAdministration;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
@@ -12,39 +10,32 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
 
+import java.net.URL;
+import java.util.ResourceBundle;
+
 public class VehicleCreateController {
 
 
     @FXML
+    public Label errorMessage;
+    @FXML
     private ResourceBundle resources;
-
     @FXML
     private URL location;
-
     @FXML
     private SVGPath addMaintenanceButton;
-
     @FXML
     private StackPane addNewContractButton;
-
     @FXML
     private ListView<?> contractListView;
-
     @FXML
     private CheckBox isActiveCheckBox;
-
     @FXML
     private TextField licencePlateTextField;
-
     @FXML
     private ListView<?> maintenanceListView;
-
     @FXML
     private Label sceneLabel;
-
-    @FXML
-    public Label errorMessage;
-
     @FXML
     private TextField vehicleCategoryTextField;
 

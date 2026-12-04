@@ -1,8 +1,8 @@
 .root {
     /* CONSTANTS */
     -golden-ratio: 1.618;
-    -golden-ratio-d:3.236;
-    -golden-ratio-t:4.854;
+    -golden-ratio-d: 3.236;
+    -golden-ratio-t: 4.854;
 
     /*COLOURS*/
     /* GREENISH BLACK */
@@ -101,6 +101,7 @@
     -fx-stroke-line-join: round;
 
 }
+
 .sideButton:hover .sideIcon {
     -fx-stroke: -pinkish-white;
 }
@@ -108,9 +109,10 @@
 /* Tieto ikonky musia byt filled */
 .sideButton:hover .vehiclesIcon,
 .sideButton:hover .approvalcon,
-.sideButton:hover .tripsBookIcon{
+.sideButton:hover .tripsBookIcon {
     -fx-fill: -pinkish-white;
 }
+
 /* Icon Shapes */
 .dashboardIcon, .usersIcon {
     -fx-fill: transparent;
@@ -119,7 +121,7 @@
 
 .approvalcon,
 .tripsBookIcon,
-.vehiclesIcon{
+.vehiclesIcon {
     -fx-fill: -greenish-black;
     -fx-stroke-width: 0.5;
 }
@@ -172,7 +174,7 @@
 
 .square-button:hover,
 .square-button:hover .searchIcon,
-.square-button:hover .pageIcon{
+.square-button:hover .pageIcon {
     -fx-background-radius: 8;
     -fx-cursor: hand;
     -fx-background-color: -grayish-yellow;

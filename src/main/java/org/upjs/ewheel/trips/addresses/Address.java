@@ -9,5 +9,5 @@ public record Address(
         String city,
         String zip,
         Region region
-){
+) {
 };

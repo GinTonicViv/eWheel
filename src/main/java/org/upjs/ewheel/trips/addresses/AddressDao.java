@@ -1,9 +1,7 @@
 package org.upjs.ewheel.trips.addresses;
 
 import org.upjs.ewheel.trips.Trip;
-import org.upjs.ewheel.trips.TripStatus;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 

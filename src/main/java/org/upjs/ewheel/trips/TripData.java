@@ -15,6 +15,11 @@ public record TripData(
         String startAddress,
         String destinationAddress,
         String userFullName,
-        String vehicleName
+        String vehicleName,
+        LocalDateTime request_time
 ) {
+    public TripData withStatus(TripStatus status) {
+        return new TripData(uuid, reason, note, status, vehicleId, userId, startDate, endDate, startAddress,
+                destinationAddress, userFullName, vehicleName, request_time);
+    }
 }

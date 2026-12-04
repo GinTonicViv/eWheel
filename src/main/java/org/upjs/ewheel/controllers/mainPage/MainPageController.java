@@ -18,10 +18,9 @@ import java.util.Objects;
 
 public class MainPageController {
 
+    private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
     @FXML
     private StackPane contentPane;
-    private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
-
     @FXML
     private StackPane dashboardButton;
 

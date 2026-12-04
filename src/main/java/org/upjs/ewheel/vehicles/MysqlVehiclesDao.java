@@ -57,35 +57,35 @@ public class MysqlVehiclesDao implements VehiclesDao {
         StringBuilder sql = new StringBuilder("SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
-        if(vehicleCategory != null) {
+        if (vehicleCategory != null) {
             args.add(vehicleCategory.name());
             sql.append(" AND v.category = ? ");
         }
 
-        if(contractType != null) {
+        if (contractType != null) {
             args.add(contractType.name());
             sql.append(" AND vc.contract_type = ? ");
         }
 
-        if(sort != null) {
-            if(sort.equals(Sorting.DESC)) {
+        if (sort != null) {
+            if (sort.equals(Sorting.DESC)) {
                 sql.append(" ORDER BY v.name DESC");
-            }else{
+            } else {
                 sql.append(" ORDER BY v.name ASC");
             }
         }
 
-        if(limit != null) {
+        if (limit != null) {
             args.add(limit);
             sql.append(" LIMIT ? ");
         }
-        if(offset != null) {
+        if (offset != null) {
             args.add(offset);
             sql.append(" OFFSET ?");
         }
 
-        List<VehicleData> vehicles = jdbc.query(sql.toString(),new VehicleDataRowMapper(), args.toArray());
-        if(vehicles.isEmpty()) {
+        List<VehicleData> vehicles = jdbc.query(sql.toString(), new VehicleDataRowMapper(), args.toArray());
+        if (vehicles.isEmpty()) {
             return List.of();
         }
         return new ArrayList<>(vehicles);
@@ -106,20 +106,20 @@ public class MysqlVehiclesDao implements VehiclesDao {
         StringBuilder sql = new StringBuilder("SELECT COUNT(DISTINCT v.uuid) FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
-        if(vehicleCategory != null) {
+        if (vehicleCategory != null) {
             args.add(vehicleCategory.name());
             sql.append(" AND v.category = ? ");
         }
 
-        if(contractType != null) {
+        if (contractType != null) {
             args.add(contractType.name());
             sql.append(" AND vc.contract_type = ? ");
         }
 
-        if(sort != null) {
-            if(sort.equals(Sorting.DESC)) {
+        if (sort != null) {
+            if (sort.equals(Sorting.DESC)) {
                 sql.append(" ORDER BY v.name DESC");
-            }else{
+            } else {
                 sql.append(" ORDER BY v.name ASC");
             }
         }

@@ -8,6 +8,7 @@ import java.util.UUID;
 
 public class MysqlAddressDao implements AddressDao {
     private JdbcTemplate jdbc;
+
     public MysqlAddressDao(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }

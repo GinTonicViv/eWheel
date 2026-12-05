@@ -1,6 +1,7 @@
 package org.upjs.ewheel.users;
 
 import org.upjs.ewheel.users.driving_licence_rights.Category;
+import org.upjs.ewheel.vehicles.Sorting;
 
 import java.util.List;
 import java.util.UUID;
@@ -24,11 +25,11 @@ public interface UsersDao {
 
     List<User> searchUser(String query);
 
-    List<UserData> findAll();
-
-    List<Category> listUsersDrivingLicenceRights();
+    List<UserData> findAll(Integer limit, Integer offset, Role role, Category category, Sorting sort);
 
     void deactivate(UUID id);
 
     User reactivate(UUID id);
+
+    int countAll(Role role, Category category, Sorting sort);
 }

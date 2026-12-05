@@ -6,10 +6,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.cells.EWheelListCell;
 import org.upjs.ewheel.vehicles.Sorting;
 import org.upjs.ewheel.vehicles.VehicleCategory;
 import org.upjs.ewheel.vehicles.VehicleData;
@@ -98,41 +98,13 @@ public class VehicleAdministrationController {
         assert vehicleListView != null : "fx:id=\"vehicleListView\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
         assert vehicleSearchTextField != null : "fx:id=\"vehicleSearchTextField\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
 
-        vehicleListView.setCellFactory(lv -> new ListCell<VehicleData>() {
-            private final Label model = new Label();
-            private final Label kilometers = new Label();
-            private final Label nextOilChange = new Label();
-            private final Label lastSTK = new Label();
-            private final Label isActive = new Label();
-            private final Label inTerrain = new Label();
-            private final HBox row = new HBox(12, model, kilometers, nextOilChange, inTerrain, isActive);
+        //inicializacia listview vozidiel
+        vehicleListView.setCellFactory(lv ->
+                new EWheelListCell<>(
+                        "/org/upjs/ewheel/view/items/vehicleItem.fxml",
+                        this::openVehicleDetails)
+        );
 
-            {
-                model.setPrefWidth(150);
-                kilometers.setPrefWidth(150);
-                nextOilChange.setPrefWidth(200);
-                lastSTK.setPrefWidth(100);
-                isActive.setPrefWidth(100);
-                inTerrain.setPrefWidth(100);
-            }
-
-            @Override
-            protected void updateItem(VehicleData t, boolean empty) {
-                super.updateItem(t, empty);
-                if (empty || t == null) {
-                    setGraphic(null);
-                    return;
-                }
-                model.setText(t.name());
-                kilometers.setText(t.kilometers().toString());
-                nextOilChange.setText(t.nextOilChangeDate().toString() + "|" + t.nextOilChangeKilometers().toString() + "km");
-                lastSTK.setText(t.lastStk().toString());
-                inTerrain.setText(t.in_terrain() ? "Vo výjazde" : "Voľné");
-                isActive.setText(t.active() ? "Aktívne" : "Neaktívne");
-                setGraphic(row);
-            }
-        });
-        vehiclesData.setAll(vehiclesDao.findAll(limit, offset, null, null, null));
         vehicleListView.setItems(vehiclesData);
 
         sortChoiceBox.setConverter(new StringConverter<Sorting>() {
@@ -207,5 +179,13 @@ public class VehicleAdministrationController {
 
     public void onSaveChanges(ActionEvent actionEvent) {
 
+    }
+
+    void openVehicleDetails(VehicleData vehicleData) {
+        // todo:
+        // Load detail FXML
+        // Retrieve detail controller
+        // Pass vehicle data to detail controller
+        // Open new window
     }
 }

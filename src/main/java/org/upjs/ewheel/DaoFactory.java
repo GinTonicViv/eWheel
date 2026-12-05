@@ -16,6 +16,24 @@ import org.upjs.ewheel.vehicles.VehiclesDao;
 
 public enum DaoFactory {
     INSTANCE;
+    private static final JdbcTemplate jdbc;
+
+    static {
+
+        Dotenv dotenv = Dotenv.load();
+
+        var ds = new MysqlDataSource();
+
+        String url = dotenv.get("URL");
+        String admin = dotenv.get("MYSQL_USER");
+        String admin_password = dotenv.get("MYSQL_PASSWORD");
+
+        ds.setUrl(url);
+        ds.setUser(admin);
+        ds.setPassword(admin_password);
+
+        jdbc = new JdbcTemplate(ds);
+    }
 
     private TripsDao tripsDao;
     private VehiclesDao vehiclesDao;

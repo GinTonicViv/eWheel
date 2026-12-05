@@ -1,0 +1,25 @@
+package org.upjs.ewheel;
+
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.upjs.ewheel.controllers.login.auth.Principal;
+import org.upjs.ewheel.users.Role;
+
+public final class AuthUtils {
+
+    private AuthUtils() {}
+
+    public static Principal getPrincipal() {
+        return (Principal) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+    }
+
+    public static Role getRole() {
+        return getPrincipal().role();
+    }
+
+    public static boolean hasRole(Role role) {
+        return getRole() == role;
+    }
+}

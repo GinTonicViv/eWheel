@@ -9,8 +9,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.trips.TripsDao;
+import org.upjs.ewheel.users.Role;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -135,8 +138,16 @@ public class MainPageController {
         showUserAdministration();
     }
 
+    @FXML
     void initialize() {
+        boolean isAdmin = AuthUtils.hasRole(Role.ADMIN);
 
+        //pokial prihlaseny pouzivatel nie je admin nema prisup k admin casti
+        if (!isAdmin) {
+            tripsApprovalsButton.setVisible(false);
+            vehicleAdministrationButton.setVisible(false);
+            userAdministrationButton.setVisible(false);
+        }
     }
 
     public void setContent(String fxmlName) {

@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.upjs.ewheel.users.Role;
 
 /**
  * Loads login credentials of a user from the database.
@@ -13,14 +14,15 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 public class EntranceUserSecurityService implements UserDetailsService {
 
     private static final String SELECT_BY_EMAIL =
-            "SELECT is_active, email, password FROM user WHERE email = ?";
+            "SELECT is_active, email, password, role FROM user WHERE email = ?";
 
     private final JdbcOperations jdbcOperations;
 
     private final RowMapper<Principal> rowMapper = (rs, rowNum) -> new Principal(
             rs.getBoolean("is_active"),
             rs.getString("email"),
-            rs.getString("password"));
+            rs.getString("password"),
+            Role.valueOf(rs.getString("role").toUpperCase()));
 
     public EntranceUserSecurityService(JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;

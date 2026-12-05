@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
 import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -46,7 +47,10 @@ public class CreateUserController {
     private TextField emailTextField;
 
     @FXML
-    private DatePicker employeeFromDatePIcker;
+    private ComboBox<?> drivingLicencesComboBox;
+
+    @FXML
+    private GridPane formGridPane;
 
     @FXML
     private Label errorMessage;
@@ -94,7 +98,6 @@ public class CreateUserController {
     void initialize() {
         assert birthdateDatePicker != null : "fx:id=\"birthdateDatePicker\" was not injected: check your FXML file 'user.fxml'.";
         assert emailTextField != null : "fx:id=\"emailTextField\" was not injected: check your FXML file 'user.fxml'.";
-        assert employeeFromDatePIcker != null : "fx:id=\"employeeFromDatePIcker\" was not injected: check your FXML file 'user.fxml'.";
         assert errorMessage != null : "fx:id=\"errorMessage\" was not injected: check your FXML file 'user.fxml'.";
         assert eyeIcon != null : "fx:id=\"eyeIcon\" was not injected: check your FXML file 'user.fxml'.";
         assert generatedPasswordField != null : "fx:id=\"generatedPasswordField\" was not injected: check your FXML file 'user.fxml'.";

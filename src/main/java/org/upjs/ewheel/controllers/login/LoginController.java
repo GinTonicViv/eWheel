@@ -9,11 +9,18 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
 import javafx.stage.Stage;
+import org.springframework.security.authentication.AccountStatusException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.upjs.ewheel.DaoFactory;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.upjs.ewheel.controllers.mainPage.MainPageController;
 
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 
 public class LoginController {
@@ -33,30 +40,37 @@ public class LoginController {
     @FXML
     private Parent root;
 
-    private Stage stage;
+    private AuthenticationManager authenticationManager;
+
+    public void setAuthenticationManager(AuthenticationManager authenticationManager) {
+        this.authenticationManager = authenticationManager;
+    }
 
     @FXML
-    void loginAction(ActionEvent event){
-        try  {
-            String email = emailField.getText();
-            String password = passwordField.getText();
+    void loginAction(ActionEvent event) throws IOException {
+        String email = emailField.getText();
+        String password = passwordField.getText();
 
-            var token = UsernamePasswordAuthenticationToken.unauthenticated(email, password);
+        var token = UsernamePasswordAuthenticationToken.unauthenticated(email, password);
 
-            //var authentication = DaoFactory.INSTANCE.get
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        try {
+            Authentication authentication = authenticationManager.authenticate(token);
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+            loadMainPage();
+        } catch (BadCredentialsException | AccountStatusException e) {
+            errorMessage.setText("Prihlásenie sa nepodarilo. Skontrolujte si zadaný e-mail a heslo");
+            errorMessage.setVisible(true);
         }
     }
 
     @FXML
     void initialize() {
-        stage = (Stage) root.getScene().getWindow();
         errorMessage.visibleProperty().set(false);
 
     }
 
     void loadMainPage() throws IOException {
+        Stage stage = (Stage) root.getScene().getWindow();
         var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/mainPage.fxml"));
         Parent rootPane = loader.load();
         MainPageController mainController = loader.getController(); // hlavny kontroler appky

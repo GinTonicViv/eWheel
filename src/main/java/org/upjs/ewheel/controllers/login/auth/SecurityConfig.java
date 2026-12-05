@@ -41,8 +41,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    AuthenticationManager authenticationManager() {
-        return new ProviderManager(authenticationProvider(userDetailsService(), passwordEncoder()));
+    AuthenticationManager authenticationManager(AuthenticationProvider authenticationProvider) {
+        return new ProviderManager(authenticationProvider);
     }
 
 }

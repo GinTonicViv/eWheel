@@ -36,7 +36,7 @@ public class LoginController {
     private Stage stage;
 
     @FXML
-    void loginAction(ActionEvent event) throws UnauthorizedException {
+    void loginAction(ActionEvent event){
         try  {
             String email = emailField.getText();
             String password = passwordField.getText();

@@ -4,22 +4,21 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="400.0" prefWidth="600.0" styleClass="root" stylesheets="@css/dashboardMain.css"
-            xmlns="http://javafx.com/javafx/21" fx:controller="org.upjs.ewheel.controllers.login.LoginController">
+
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="root" stylesheets="@css/dashboardMain.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.login.LoginController">
     <bottom>
         <HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" BorderPane.alignment="CENTER">
             <children>
                 <Label text="© Jakub Bendík, Leonard Anton Lazorík" textFill="#9f9f9f">
                     <HBox.margin>
-                        <Insets/>
+                        <Insets />
                     </HBox.margin>
                 </Label>
-                <Pane maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS"/>
-                <Label text="v1.0.0" textFill="#9f9f9f"/>
+                <Pane maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                <Label text="v1.0.0" textFill="#9f9f9f" />
             </children>
             <BorderPane.margin>
-                <Insets bottom="8.0" left="8.0" right="8.0"/>
+                <Insets bottom="8.0" left="8.0" right="8.0" />
             </BorderPane.margin>
         </HBox>
     </bottom>
@@ -30,12 +29,12 @@
                     <children>
                         <Label styleClass="logo" text="eWheel">
                             <font>
-                                <Font size="36.0"/>
+                                <Font size="36.0" />
                             </font>
                         </Label>
                     </children>
                     <VBox.margin>
-                        <Insets left="10.0" right="10.0"/>
+                        <Insets left="10.0" right="10.0" />
                     </VBox.margin>
                 </HBox>
             </children>
@@ -46,40 +45,39 @@
             <children>
                 <Label text="Prihlásenie:">
                     <font>
-                        <Font size="20.0"/>
+                        <Font size="20.0" />
                     </font>
                 </Label>
-                <Label fx:id="errorMessage" styleClass="errorMessage" text="Label"/>
+                <Label fx:id="errorMessage" styleClass="errorMessage" text="Label" />
                 <HBox alignment="CENTER" prefWidth="200.0" spacing="10.0">
                     <children>
                         <TextField fx:id="emailField" prefWidth="200.0" promptText="email">
                             <font>
-                                <Font size="15.0"/>
+                                <Font size="15.0" />
                             </font>
                         </TextField>
                     </children>
                     <VBox.margin>
-                        <Insets/>
+                        <Insets />
                     </VBox.margin>
                 </HBox>
                 <HBox alignment="CENTER" prefWidth="200.0" spacing="10.0">
                     <children>
                         <PasswordField fx:id="passwordField" prefWidth="200.0" promptText="heslo">
                             <font>
-                                <Font size="15.0"/>
+                                <Font size="15.0" />
                             </font>
                         </PasswordField>
                     </children>
                 </HBox>
                 <HBox alignment="CENTER" prefWidth="200.0">
                     <children>
-                        <Button fx:id="loginButotn" mnemonicParsing="false" onAction="#loginAction"
-                                styleClass="okButton" text="Prihlásiť">
+                        <Button fx:id="loginButotn" mnemonicParsing="false" onAction="#loginAction" styleClass="okButton" text="Prihlásiť">
                             <font>
-                                <Font size="18.0"/>
+                                <Font size="18.0" />
                             </font>
                             <padding>
-                                <Insets bottom="5.0" left="30.0" right="30.0" top="5.0"/>
+                                <Insets bottom="5.0" left="30.0" right="30.0" top="5.0" />
                             </padding>
                         </Button>
                     </children>

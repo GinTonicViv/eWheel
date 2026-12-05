@@ -1,10 +1,20 @@
 package org.upjs.ewheel.users;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.users.driving_licence_rights.Category;
+import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsRowMapper;
+import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
+import org.upjs.ewheel.vehicles.Sorting;
+import org.upjs.ewheel.vehicles.VehicleData;
+import org.upjs.ewheel.vehicles.VehicleDataRowMapper;
 
+import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class MysqlUsersDao implements UsersDao {
@@ -17,6 +27,8 @@ public class MysqlUsersDao implements UsersDao {
 
     @Override
     public User create(User user) {
+        String sql = "INSERT INTO `user`(`uuid`, `email`, `name`, `last_name`, `role`, `password`, `is_active`, `birthdate`, `created_at`) VALUES (?, ?, ?, ?, ?, ?, ?, ?,?)";
+        jdbc.update(sql, UuidUtil.toBytes(user.uuid()), user.email(), user.name(), user.last_name(), user.role().name(), user.password(), true, user.birthdate(), new Timestamp(System.currentTimeMillis()));
         return null;
     }
 
@@ -41,7 +53,12 @@ public class MysqlUsersDao implements UsersDao {
 
     @Override
     public User findByEmail(String email) {
-        return null;
+        String sql = "SELECT * FROM User WHERE email = ?";
+        List<User> users = jdbc.query(sql, new UserRowMapper(), email);
+        if (users.size() > 1) {
+            throw new RuntimeException("More than one user found with email: " + email);
+        }
+        return users.isEmpty() ? null : users.get(0);
     }
 
     @Override
@@ -70,15 +87,61 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public List<UserData> findAll() {
-        String sql = "SELECT * FROM User";
-        List<UserData> users = jdbc.query(sql, new UserDataRowMapper());
-        return new ArrayList<UserData>(users);
-    }
+    public List<UserData> findAll(Integer limit, Integer offset, Role role, Category category, Sorting sort) {
+        StringBuilder sql = new StringBuilder("SELECT * FROM User WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+        if(role != null) {
+            sql.append(" AND role = ?");
+            params.add(role.name());
+        }
+        if(category != null) {
+            sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE category = ?)");
+            params.add(category.name());
+        }
+        if (sort != null) {
+            if (sort.equals(Sorting.DESC)) {
+                sql.append(" ORDER BY last_name DESC, name DESC");
+            } else {
+                sql.append(" ORDER BY last_name ASC, name ASC");
+            }
+        }
 
-    @Override
-    public List<Category> listUsersDrivingLicenceRights() {
-        return List.of();
+        if (limit != null) {
+            params.add(limit);
+            sql.append(" LIMIT ? ");
+        }
+        if (offset != null) {
+            params.add(offset);
+            sql.append(" OFFSET ?");
+        }
+
+        List<UserData> users = jdbc.query(sql.toString(), new UserDataRowMapper(), params.toArray());
+
+        if (users.isEmpty()) {
+            return List.of();
+        }
+
+        // vodicske opravnenia pre vsetkych nacitanych pouzivatelov jednym dopytom
+        Map<UUID, UserData> usersById = new HashMap<>();
+        List<Object> userIds = new ArrayList<>();
+        for (UserData user : users) {
+            usersById.put(user.uuid(), user);
+            userIds.add(UuidUtil.toBytes(user.uuid()));
+        }
+
+        String placeholders = String.join(", ", Collections.nCopies(userIds.size(), "?"));
+        String rightsSql = "SELECT * FROM driving_licence_rights WHERE user_id IN (" + placeholders + ") ORDER BY category";
+        List<DrivingLicenseRights> drivingLicenseRights = jdbc.query(rightsSql, new DrivingLicenceRightsRowMapper(), userIds.toArray());
+
+        // prepisanie prazdneho listu z UserDataRowMapper
+        for (DrivingLicenseRights right : drivingLicenseRights) {
+            UserData user = usersById.get(right.user_id());
+            if (user != null) {
+                user.drivingLicenseRights().add(right);
+            }
+        }
+
+        return new ArrayList<UserData>(users);
     }
 
     @Override
@@ -89,5 +152,25 @@ public class MysqlUsersDao implements UsersDao {
     @Override
     public User reactivate(UUID id) {
         return null;
+    }
+
+    @Override
+    public int countAll(Role role, Category category, Sorting sort) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM User WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+
+        if(role != null) {
+            sql.append(" AND role = ?");
+            params.add(role.name());
+        }
+
+        if(category != null) {
+            sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE category = ?)");
+            params.add(category.name());
+        }
+
+        int countOfUsers = jdbc.queryForObject(sql.toString(), Integer.class, params.toArray());
+
+        return countOfUsers == 0 ? 0 : countOfUsers;
     }
 }

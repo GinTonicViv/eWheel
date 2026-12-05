@@ -173,7 +173,7 @@ public class TripBookController {
                 return null;
             }
         });
-        usersData.setAll(usersDao.findAll());
+        usersData.setAll(usersDao.findAll(null, null, null, null, null));
         userChoiceBox.setItems(usersData);
 
         //inicializacie select vozidla
@@ -211,7 +211,6 @@ public class TripBookController {
         statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
 
         loadPage();
-        System.out.println(tripsData);
     }
 
     //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania

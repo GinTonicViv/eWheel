@@ -111,7 +111,7 @@ public class TripApprovalController {
                 return null;
             }
         });
-        usersData.setAll(usersDao.findAll());
+        usersData.setAll(usersDao.findAll(null, null, null, null, null));
         userChoiceBox.setItems(usersData);
 
         //inicializacie select vozidla

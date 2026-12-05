@@ -2,17 +2,10 @@ package org.upjs.ewheel.controllers.vehicleAdministration;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import org.upjs.ewheel.cells.CellDataController;
+import org.upjs.ewheel.vehicles.VehicleData;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-
-public class VehicleItemController {
-
-    @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
+public class VehicleItemController implements CellDataController<VehicleData> {
 
     @FXML
     private Label inUseLabel;
@@ -32,15 +25,16 @@ public class VehicleItemController {
     @FXML
     private Label vehicleModelLabel;
 
-    @FXML
-    void initialize() {
-        assert inUseLabel != null : "fx:id=\"inUseLabel\" was not injected: check your FXML file 'vehicleItem.fxml'.";
-        assert isOnTripLabel != null : "fx:id=\"isOnTripLabel\" was not injected: check your FXML file 'vehicleItem.fxml'.";
-        assert nextOilChangeNumberDateLabel != null : "fx:id=\"nextOilChangeNumberDateLabel\" was not injected: check your FXML file 'vehicleItem.fxml'.";
-        assert nextStkDateLabel != null : "fx:id=\"nextStkDateLabel\" was not injected: check your FXML file 'vehicleItem.fxml'.";
-        assert odometerLabel != null : "fx:id=\"odometerLabel\" was not injected: check your FXML file 'vehicleItem.fxml'.";
-        assert vehicleModelLabel != null : "fx:id=\"vehicleModelLabel\" was not injected: check your FXML file 'vehicleItem.fxml'.";
+    private VehicleData vehicleData;
 
+    @Override
+    public void setData(VehicleData data) {
+        vehicleData = data;
+        vehicleModelLabel.setText(vehicleData.name());
+        odometerLabel.setText(vehicleData.kilometers() + " km");
+        nextOilChangeNumberDateLabel.setText(vehicleData.nextOilChangeKilometers() + " km, " + vehicleData.nextOilChangeDate());
+        nextStkDateLabel.setText(String.valueOf(vehicleData.lastStk()));
+        isOnTripLabel.setText(vehicleData.in_terrain() ? "Vo výjazde" : "Voľné");
+        inUseLabel.setText(vehicleData.active() ? "Aktívne" : "Neaktívne");
     }
-
 }

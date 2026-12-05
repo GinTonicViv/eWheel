@@ -22,9 +22,9 @@ public enum DaoFactory {
 
         var ds = new MysqlDataSource();
 
-        String url = dotenv.get("URL");
-        String admin = dotenv.get("MYSQL_USER");
-        String admin_password = dotenv.get("MYSQL_PASSWORD");
+        String url = "jdbc:mysql://localhost:3307/eWheelDB";
+        String admin = "admin";
+        String admin_password = "yN7lL*KBcQ32";
 
         ds.setUrl(url);
         ds.setUser(admin);

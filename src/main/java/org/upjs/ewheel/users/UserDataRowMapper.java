@@ -5,6 +5,7 @@ import org.upjs.ewheel.UuidUtil;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class UserDataRowMapper implements RowMapper<UserData> {
     @Override
@@ -17,7 +18,8 @@ public class UserDataRowMapper implements RowMapper<UserData> {
                 Role.valueOf(rs.getString("role")),
                 rs.getString("password"),
                 rs.getInt("is_active") > 0 ? true : false,
-                rs.getDate("birthdate")
+                rs.getDate("birthdate"),
+                new ArrayList<>()
         );
     }
 }

@@ -1,6 +1,7 @@
 package org.upjs.ewheel.users.driving_licence_rights;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.trips.Trip;
 import org.upjs.ewheel.users.User;
 
@@ -33,7 +34,7 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
     @Override
     public List<DrivingLicenseRights> findUsersRights(UUID id) {
         String sql = "SELECT * FROM driving_licence_rights WHERE user_id = ?";
-        List<DrivingLicenseRights> drivingLicenseRights = jdbc.query(sql, new DrivingLicenceRightsRowMapper(), id);
+        List<DrivingLicenseRights> drivingLicenseRights = jdbc.query(sql, new DrivingLicenceRightsRowMapper(), UuidUtil.toBytes(id));
         return new ArrayList<>(drivingLicenseRights);
     }
 

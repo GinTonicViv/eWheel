@@ -192,6 +192,7 @@ public class UserAdministrationController {
             dialog.setTitle("Nový používateľ");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
+            loadPage();
 
         } catch (IOException e) {
             throw new UncheckedIOException(e);

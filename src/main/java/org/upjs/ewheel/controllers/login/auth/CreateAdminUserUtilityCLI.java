@@ -46,7 +46,7 @@ public final class CreateAdminUserUtilityCLI {
 
         var passwordHash = new BCryptPasswordEncoder().encode(password);
         DaoFactory.INSTANCE.getJdbcOperations().update(
-                "INSERT INTO user (uuid, email, name, last_name, role, password, is_active, birthdate, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO `user` (uuid, email, name, last_name, role, password, is_active, birthdate, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
                 UuidUtil.toBytes(UUID.randomUUID()),
                 username,
                 "Jozko",

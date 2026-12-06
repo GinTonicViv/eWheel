@@ -17,17 +17,18 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
     }
 
     @Override
-    public Trip create(DrivingLicenseRights rights) {
-        return null;
+    public void create(DrivingLicenseRights rights) {
+        String sql = "INSERT INTO driving_licence_rights (uuid, category, user_id) VALUES (?, ?, ?)";
+        jdbc.update(sql, UuidUtil.toBytes(UUID.randomUUID()), rights.category().name(), UuidUtil.toBytes(rights.user_id()));
     }
 
     @Override
-    public Trip update(DrivingLicenseRights rights) {
-        return null;
+    public void update(DrivingLicenseRights rights) {
+        return;
     }
 
     @Override
-    public Trip findById(UUID id) {
+    public Category findById(UUID id) {
         return null;
     }
 

@@ -8,11 +8,11 @@ import java.util.UUID;
 
 public interface DrivingLicenceRightsDao {
 
-    Trip create(DrivingLicenseRights rights);
+    void create(DrivingLicenseRights rights);
 
-    Trip update(DrivingLicenseRights rights);
+    void update(DrivingLicenseRights rights);
 
-    Trip findById(UUID id);
+    Category findById(UUID id);
 
     List<DrivingLicenseRights> findUsersRights(UUID id);
 

@@ -28,7 +28,9 @@ public class MysqlUsersDao implements UsersDao {
     @Override
     public User create(User user) {
         String sql = "INSERT INTO `user`(`uuid`, `email`, `name`, `last_name`, `role`, `password`, `is_active`, `birthdate`, `created_at`) VALUES (?, ?, ?, ?, ?, ?, ?, ?,?)";
+
         jdbc.update(sql, UuidUtil.toBytes(user.uuid()), user.email(), user.name(), user.last_name(), user.role().name(), user.password(), true, user.birthdate(), new Timestamp(System.currentTimeMillis()));
+
         return null;
     }
 

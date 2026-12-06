@@ -9,21 +9,28 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.controlsfx.control.CheckComboBox;
 import org.springframework.cglib.proxy.Factory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.User;
 import org.upjs.ewheel.users.UsersDao;
+import org.upjs.ewheel.users.driving_licence_rights.Category;
+import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
+import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 
 import java.net.URL;
 import java.sql.Date;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class CreateUserController {
 
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
+    private final DrivingLicenceRightsDao drivingLicenceRightsDao = DaoFactory.INSTANCE.getDrivingLicenseRightsDao();
 
     @FXML
     private ResourceBundle resources;
@@ -47,7 +54,7 @@ public class CreateUserController {
     private TextField emailTextField;
 
     @FXML
-    private ComboBox<?> drivingLicencesComboBox;
+    private CheckComboBox<Category> drivingLicencesCheckComboBox;
 
     @FXML
     private GridPane formGridPane;
@@ -66,6 +73,7 @@ public class CreateUserController {
 
     @FXML
     private ChoiceBox<Role> roleChoiceBox;
+    private TextField visiblePasswordField;
 
     @FXML
     private Label sceneLabel;
@@ -73,25 +81,51 @@ public class CreateUserController {
     @FXML
     void addNewUser(ActionEvent event) throws Exception {
         if(emailTextField.getText() == null || nameTextField.getText() == null || lastNameTextField.getText() == null || roleChoiceBox.getValue() == null || generatedPasswordField.getText() == null || birthdateDatePicker.getValue() == null){
+            errorMessage.setVisible(true);
+            errorMessage.setText("Vyplňte prosím všetky políčka!");
             throw new Exception("Chybaju data");
         }
+
         if(usersDao.findByEmail(emailTextField.getText()) != null){
+            errorMessage.setVisible(true);
+            errorMessage.setText("Účet s týmto emailom je už vytvorený!");
             throw new Exception("Uz je ucet s tym emailom");
         }
-        usersDao.create(new User(UUID.randomUUID(), emailTextField.getText(), nameTextField.getText(), lastNameTextField.getText(), roleChoiceBox.getValue(), generatedPasswordField.getText(), true, Date.valueOf(birthdateDatePicker.getValue())));
+
+        List<Category> selected = drivingLicencesCheckComboBox.getCheckModel().getCheckedItems();
+        if(selected.isEmpty()){
+            errorMessage.setVisible(true);
+            errorMessage.setText("Neboli vybraté vodičské oprávnenia!");
+            throw new Exception("driving rights nie su vybrate");
+        }
+
+        UUID generatedUUID = UUID.randomUUID();
+        usersDao.create(new User(generatedUUID, emailTextField.getText(), nameTextField.getText(), lastNameTextField.getText(), roleChoiceBox.getValue(), generatedPasswordField.getText(), true, Date.valueOf(birthdateDatePicker.getValue())));
+
+        for (Category category : selected) {
+            drivingLicenceRightsDao.create(new DrivingLicenseRights(UUID.randomUUID(), category, generatedUUID));
+        }
 
         Stage stage = (Stage) addUserButton.getScene().getWindow();
         stage.close();
     }
 
+    //zdroj: Stackoverflow
+    //https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/RandomStringUtils.html
     @FXML
     void generatePassword(ActionEvent event) {
-
+        StringBuilder password = new StringBuilder();
+        for (int i = 0; i < 8; i++) {
+            password.append(RandomStringUtils.random(1, "abefprqABCDEFGHQ12690"));
+        }
+        generatedPasswordField.setText(password.toString());
     }
 
     @FXML
     void onShowPassword(MouseEvent event) {
-
+        boolean show = !visiblePasswordField.isVisible();
+        visiblePasswordField.setVisible(show);
+        generatedPasswordField.setVisible(!show);
     }
 
     @FXML
@@ -104,6 +138,30 @@ public class CreateUserController {
         assert isActiveCheckBox != null : "fx:id=\"isActiveCheckBox\" was not injected: check your FXML file 'user.fxml'.";
         assert roleChoiceBox != null : "fx:id=\"roleChoiceBox\" was not injected: check your FXML file 'user.fxml'.";
         assert sceneLabel != null : "fx:id=\"sceneLabel\" was not injected: check your FXML file 'user.fxml'.";
+
+        errorMessage.setText("");
+        errorMessage.setVisible(false);
+
+        drivingLicencesCheckComboBox.setConverter(new StringConverter<Category>() {
+            @Override
+            public String toString(Category dlr) {
+                return dlr == null ? "" : dlr.name().toString();
+            }
+
+            @Override
+            public Category fromString(String string) {
+                return null;
+            }
+        });
+        drivingLicencesCheckComboBox.getItems().addAll(Category.values());
+
+        //vytvorenie textfieldu a nastavenie polohy
+        visiblePasswordField = new TextField();
+        visiblePasswordField.setFont(generatedPasswordField.getFont());
+        visiblePasswordField.textProperty().bindBidirectional(generatedPasswordField.textProperty());
+        visiblePasswordField.setVisible(false);
+        GridPane.setConstraints(visiblePasswordField, 1, 7);
+        formGridPane.getChildren().add(visiblePasswordField);
 
         roleChoiceBox.setConverter(new StringConverter<Role>() {
             @Override

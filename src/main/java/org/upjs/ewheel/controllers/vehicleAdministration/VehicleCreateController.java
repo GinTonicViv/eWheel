@@ -75,6 +75,8 @@ public class VehicleCreateController {
         assert vehicleCategoryTextField != null : "fx:id=\"vehicleCategoryTextField\" was not injected: check your FXML file 'vehicle.fxml'.";
         assert vehicleModelTextField != null : "fx:id=\"vehicleModelTextField\" was not injected: check your FXML file 'vehicle.fxml'.";
 
+        errorMessage.setText("");
+        errorMessage.setManaged(false);
     }
 
 }

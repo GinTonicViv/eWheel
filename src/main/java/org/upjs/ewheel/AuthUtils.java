@@ -19,7 +19,16 @@ public final class AuthUtils {
         return getPrincipal().role();
     }
 
+    public static String getUsername() {
+        return getPrincipal().getUsername();
+    }
+
     public static boolean hasRole(Role role) {
         return getRole() == role;
+    }
+
+    public static boolean isLoggedIn() {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.isAuthenticated();
     }
 }

@@ -4,9 +4,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
@@ -16,6 +21,8 @@ import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 import org.upjs.ewheel.vehicles.contracts.ContractType;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -32,6 +39,9 @@ public class VehicleAdministrationController {
 
     @FXML
     private ResourceBundle resources;
+
+    @FXML
+    private Button addVehicleButton;
 
     @FXML
     private URL location;
@@ -68,7 +78,19 @@ public class VehicleAdministrationController {
 
     @FXML
     void addNewVehicle(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/org/upjs/ewheel/view/forms/vehicle.fxml"));
+            Stage dialog = new Stage();
+            dialog.initOwner(addVehicleButton.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setTitle("Nové auto");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+            loadPage();
 
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     @FXML

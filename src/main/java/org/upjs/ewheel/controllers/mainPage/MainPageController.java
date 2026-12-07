@@ -148,6 +148,8 @@ public class MainPageController {
             vehicleAdministrationButton.setVisible(false);
             userAdministrationButton.setVisible(false);
         }
+
+        fullNameLabel.setText(AuthUtils.getUsername());
     }
 
     public void setContent(String fxmlName) {

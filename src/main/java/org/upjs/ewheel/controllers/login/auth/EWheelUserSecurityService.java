@@ -11,7 +11,7 @@ import org.upjs.ewheel.users.Role;
 /**
  * Loads login credentials of a user from the database.
  */
-public class EntranceUserSecurityService implements UserDetailsService {
+public class EWheelUserSecurityService implements UserDetailsService {
 
     private static final String SELECT_BY_EMAIL =
             "SELECT is_active, email, password, role FROM user WHERE email = ?";
@@ -24,7 +24,7 @@ public class EntranceUserSecurityService implements UserDetailsService {
             rs.getString("password"),
             Role.valueOf(rs.getString("role").toUpperCase()));
 
-    public EntranceUserSecurityService(JdbcOperations jdbcOperations) {
+    public EWheelUserSecurityService(JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;
     }
 

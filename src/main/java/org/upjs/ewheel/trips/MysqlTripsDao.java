@@ -10,6 +10,21 @@ import java.util.UUID;
 
 public class MysqlTripsDao implements TripsDao {
 
+    // Base select format
+    private static final String SELECT_TRIP_DATA = """
+            SELECT bt.*,
+                   a1.street AS start_street, a1.Number AS start_number,
+                   a1.City AS start_city, a1.zip AS start_zip,
+                   a2.street AS destination_street, a2.Number AS destination_number,
+                   a2.City AS destination_city, a2.zip AS destination_zip,
+                   CONCAT(u.name, ' ', u.last_name) AS user_full_name, v.name AS vehicle_name
+            FROM Business_Trip AS bt
+            JOIN User AS u ON u.uuid = bt.user_id
+            JOIN Vehicle AS v ON v.uuid = bt.vehicle_id
+            JOIN Address AS a1 ON a1.uuid = bt.start_address
+            JOIN Address AS a2 ON a2.uuid = bt.destination_address
+            """;
+
     private final JdbcTemplate jdbc;
 
     public MysqlTripsDao(JdbcTemplate jdbc) {
@@ -24,6 +39,14 @@ public class MysqlTripsDao implements TripsDao {
     @Override
     public Trip update(Trip trip) {
         return null;
+    }
+
+    @Override
+    public int updateStatus(UUID uuid, TripStatus tripStatus) {
+        String sql = """
+                UPDATE business_trip SET status = ? WHERE uuid = ?;
+                """;
+        return jdbc.update(sql, tripStatus.name(), UuidUtil.toBytes(uuid));
     }
 
     @Override
@@ -48,7 +71,7 @@ public class MysqlTripsDao implements TripsDao {
 
     @Override
     public List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
-        StringBuilder sql = new StringBuilder("SELECT bt.*, CONCAT(a1.street, ' ' ,a1.Number, ' ', a1.City) AS start_address_text, CONCAT(a2.street, ' ' ,a2.Number, ' ', a2.City) AS destination_address_text, CONCAT(u.name, ' ', u.last_name) AS user_full_name, v.name AS vehicle_name FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id JOIN Address AS a1 ON a1.uuid = bt.start_address JOIN Address AS a2 ON a2.uuid = bt.destination_address WHERE 1=1");
+        StringBuilder sql = new StringBuilder(SELECT_TRIP_DATA).append("WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
         if (status != null) {
@@ -103,7 +126,8 @@ public class MysqlTripsDao implements TripsDao {
 
     @Override
     public List<TripData> listTripsOfVehicleAnalytics(UUID vehicleId, Integer limit) {
-        String sql = "SELECT bt.*, CONCAT(a1.street, ' ' ,a1.Number, ' ', a1.City) AS start_address_text, CONCAT(a2.street, ' ' ,a2.Number, ' ', a2.City) AS destination_address_text, CONCAT(u.name, ' ', u.last_name) AS user_full_name, v.name AS vehicle_name FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id JOIN Address AS a1 ON a1.uuid = bt.start_address JOIN Address AS a2 ON a2.uuid = bt.destination_address WHERE bt.status = 'approved' AND bt.vehicle_id = ? ORDER BY bt.start_date DESC LIMIT ?";
+        String sql = SELECT_TRIP_DATA + "WHERE bt.status = 'approved' AND bt.vehicle_id = ? " +
+                    "ORDER BY bt.start_date DESC LIMIT ?";
         return jdbc.query(sql, new TripDataRowMapper(), UuidUtil.toBytes(vehicleId), limit);
     }
 
@@ -119,7 +143,7 @@ public class MysqlTripsDao implements TripsDao {
 
     @Override
     public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to) {
-        StringBuilder sql = new StringBuilder("SELECT bt.*, CONCAT(a1.street, ' ' ,a1.Number, ' ', a1.City) AS start_address_text, CONCAT(a2.street, ' ' ,a2.Number, ' ', a2.City) AS destination_address_text, CONCAT(u.name, ' ', u.last_name) AS user_full_name, v.name AS vehicle_name FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id JOIN Address AS a1 ON a1.uuid = bt.start_address JOIN Address AS a2 ON a2.uuid = bt.destination_address WHERE bt.status = 'pending'");
+        StringBuilder sql = new StringBuilder(SELECT_TRIP_DATA).append("WHERE 1=1");
         List<Object> args = new ArrayList<>();
         if (userID != null) {
             sql.append(" AND bt.user_id = ? ");
@@ -152,7 +176,8 @@ public class MysqlTripsDao implements TripsDao {
     }
 
     public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
-        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM Business_Trip AS bt JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE bt.status = 'pending'");
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM Business_Trip AS bt " +
+                "JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE bt.status = 'pending'");
         List<Object> args = new ArrayList<>();
         if (userId != null) {
             sql.append(" AND bt.user_id = ? ");

@@ -10,6 +10,9 @@ import org.upjs.ewheel.cells.CellDataController;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 
+import java.util.UUID;
+import java.util.function.BiConsumer;
+
 public class TripApprovalItemController implements CellDataController<TripData> {
 
     @FXML
@@ -30,6 +33,13 @@ public class TripApprovalItemController implements CellDataController<TripData> 
     private TripData tripData;
     private boolean loadingData;
 
+    // Callback na status change so the TripApprovalController makes db call
+    private BiConsumer<UUID, TripStatus> onStatusChange;
+
+    public void setOnStatusChange(BiConsumer<UUID, TripStatus> callback) {
+        this.onStatusChange = callback;
+    }
+
     @FXML
     void initialize() {
         stateChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.pending, TripStatus.denied, TripStatus.approved));
@@ -38,6 +48,9 @@ public class TripApprovalItemController implements CellDataController<TripData> 
                 return;
             }
             updateApprovalIcon(newValue);
+            if (onStatusChange != null) {
+                onStatusChange.accept(tripData.uuid(), newValue);
+            }
         });
     }
 

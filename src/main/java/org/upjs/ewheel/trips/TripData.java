@@ -1,5 +1,7 @@
 package org.upjs.ewheel.trips;
 
+import org.upjs.ewheel.trips.addresses.Address;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -12,8 +14,8 @@ public record TripData(
         UUID userId,
         LocalDateTime startDate,
         LocalDateTime endDate,
-        String startAddress,
-        String destinationAddress,
+        Address startAddress,
+        Address destinationAddress,
         String userFullName,
         String vehicleName,
         LocalDateTime request_time

@@ -4,21 +4,35 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.controllers.tripApproval.TripAction;
+import org.upjs.ewheel.trips.TripData;
+import org.upjs.ewheel.trips.addresses.Address;
+import org.upjs.ewheel.users.Role;
+import org.upjs.ewheel.users.UsersDao;
 
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.ResourceBundle;
 
 public class TripManageController {
 
-    private String state;
+    private final UsersDao userDao = DaoFactory.INSTANCE.getUsersDao();
 
-    ;
+    @FXML
+    public VBox root;
+
+    @FXML
+    private Button saveButton;
+
+    private String state;
     @FXML
     private ResourceBundle resources;
     @FXML
     private URL location;
     @FXML
-    private ChoiceBox<?> carModelChoiceBox;
+    private ChoiceBox<String> carModelChoiceBox;
     @FXML
     private DatePicker dateToDatePicker;
     @FXML
@@ -54,7 +68,7 @@ public class TripManageController {
     @FXML
     private TextArea tripReasonTextArea;
     @FXML
-    private ChoiceBox<?> userChoiceBox;
+    private ChoiceBox<String> userChoiceBox;
     @FXML
     private TextField userSearchTextField;
 
@@ -91,12 +105,116 @@ public class TripManageController {
         assert userChoiceBox != null : "fx:id=\"userChoiceBox\" was not injected: check your FXML file 'trip.fxml'.";
         assert userSearchTextField != null : "fx:id=\"userSearchTextField\" was not injected: check your FXML file 'trip.fxml'.";
 
+        errorMessage.setVisible(false);
     }
 
-    private enum action {
-        CREATE,
-        EDIT,
-        READ
+    public void setData(TripData tripData) {
+        switch (tripData.status()) {
+            case approved -> {
+                sceneLabel.setText("Prehľad povoleného výjazdu");
+                fillData(tripData);
+                deactivateFields(0.8);
+                saveButton.setDisable(true);
+                saveButton.setVisible(false);
+            }
+            case denied -> {
+                sceneLabel.setText("Prehľad zrušeného výjazdu");
+                fillData(tripData);
+                deactivateFields(0.8);
+                saveButton.setDisable(true);
+                saveButton.setVisible(false);
+            }
+            case pending -> {
+                sceneLabel.setText("Úprava výjazdu");
+                fillData(tripData);
+            }
+        }
+    }
+
+
+    void fillData(TripData tripData) {
+        userChoiceBox.setValue(tripData.userFullName());
+        userSearchTextField.setText(tripData.userFullName());
+
+        LocalDateTime from = tripData.startDate();
+        LocalDateTime to = tripData.endDate();
+
+        datefFomDatePicker.setValue(from.toLocalDate());
+        hoursFrom.setText(String.valueOf(from.getHour()));
+        minutesFrom.setText(String.valueOf(from.getMinute()));
+
+        dateToDatePicker.setValue(tripData.endDate().toLocalDate());
+        hoursTo.setText(String.valueOf(to.getHour()));
+        minutesTo.setText(String.valueOf(to.getMinute()));
+
+        carModelChoiceBox.setValue(tripData.vehicleName());
+
+        Address start = tripData.startAddress();
+        Address dest = tripData.destinationAddress();
+
+        fromStreetTextField.setText(start.street());
+        fromNumberTextField.setText(start.number());
+        fromCityTextField.setText(start.city());
+        fromPocstalCodeTextField.setText(start.zip());
+
+        toStreetTextField.setText(dest.street());
+        toNumberTextField.setText(dest.number());
+        toCityTextField.setText(dest.city());
+        toPostalCodeTextField.setText(dest.zip());
+
+        tripReasonTextArea.setText(tripData.note());
+    }
+
+    void deactivateFields(double opacityVal) {
+        userChoiceBox.setDisable(true);
+        userChoiceBox.setStyle("-fx-opacity: " + opacityVal);
+
+        userSearchTextField.setDisable(true);
+        userSearchTextField.setStyle("-fx-opacity: "+ opacityVal);
+
+        // DATE FROM
+        datefFomDatePicker.setDisable(true);
+        datefFomDatePicker.setStyle("-fx-opacity: "+ opacityVal);
+        hoursFrom.setDisable(true);
+        hoursFrom.setStyle("-fx-opacity: "+ opacityVal);
+        minutesFrom.setDisable(true);
+        minutesFrom.setStyle("-fx-opacity: "+ opacityVal);
+
+        //DATE TO
+        dateToDatePicker.setDisable(true);
+        dateToDatePicker.setStyle("-fx-opacity: "+ opacityVal);
+        hoursTo.setDisable(true);
+        hoursTo.setStyle("-fx-opacity: "+ opacityVal);
+        minutesTo.setDisable(true);
+        minutesTo.setStyle("-fx-opacity: "+ opacityVal);
+
+        carModelChoiceBox.setDisable(true);
+        carModelChoiceBox.setStyle("-fx-opacity: "+ opacityVal);
+
+        // ADDRESS START
+        fromStreetTextField.setDisable(true);
+        fromNumberTextField.setDisable(true);
+        fromCityTextField.setDisable(true);
+        fromPocstalCodeTextField.setDisable(true);
+
+        fromStreetTextField.setStyle("-fx-opacity: "+ opacityVal);
+        fromNumberTextField.setStyle("-fx-opacity: "+ opacityVal);
+        fromCityTextField.setStyle("-fx-opacity: "+ opacityVal);
+        fromPocstalCodeTextField.setStyle("-fx-opacity: "+ opacityVal);
+
+        // ADDRESS DEST
+        toStreetTextField.setDisable(true);
+        toNumberTextField.setDisable(true);
+        toCityTextField.setDisable(true);
+        toPostalCodeTextField.setDisable(true);
+
+        toStreetTextField.setStyle("-fx-opacity: "+ opacityVal);
+        toNumberTextField.setStyle("-fx-opacity: "+ opacityVal);
+        toCityTextField.setStyle("-fx-opacity: "+ opacityVal);
+        toPostalCodeTextField.setStyle("-fx-opacity: "+ opacityVal);
+
+        tripReasonTextArea.setDisable(true);
+        tripReasonTextArea.setStyle("-fx-opacity: " + opacityVal);
     }
 
 }

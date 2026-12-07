@@ -1,5 +1,6 @@
 package org.upjs.ewheel.controllers.login;
 
+import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import org.springframework.security.authentication.AccountStatusException;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -51,6 +53,10 @@ public class LoginController {
         String email = emailField.getText();
         String password = passwordField.getText();
 
+        if (email.isEmpty() || password.isEmpty()) {
+            errorMessage.setText("Email alebo heslo sú prázdne!");
+        }
+
         var token = UsernamePasswordAuthenticationToken.unauthenticated(email, password);
 
         try {
@@ -58,7 +64,7 @@ public class LoginController {
             SecurityContextHolder.getContext().setAuthentication(authentication);
             loadMainPage();
         } catch (BadCredentialsException | AccountStatusException e) {
-            errorMessage.setText("Prihlásenie sa nepodarilo. Skontrolujte si zadaný e-mail a heslo");
+            errorMessage.setText("Prihlásenie sa nepodarilo. Skontrolujte si zadaný e-mail a heslo. Skúste to znova.");
             errorMessage.setVisible(true);
         }
     }
@@ -67,6 +73,14 @@ public class LoginController {
     void initialize() {
         errorMessage.visibleProperty().set(false);
 
+        //pri neuspesnom prihlaseni a zmene textfieldov sa zmaze erromessage
+        ChangeListener<String> listener = (obs, oldVal, newVal) -> {
+            errorMessage.setText("");
+            errorMessage.setVisible(false);
+        };
+
+        emailField.textProperty().addListener(listener);
+        passwordField.textProperty().addListener(listener);
     }
 
     void loadMainPage() throws IOException {

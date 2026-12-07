@@ -1,6 +1,7 @@
 package org.upjs.ewheel.trips.addresses;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.trips.Trip;
 
 import java.util.List;
@@ -25,7 +26,8 @@ public class MysqlAddressDao implements AddressDao {
 
     @Override
     public Address findById(UUID id) {
-        return null;
+        String sql = "select * from address where uuid = ?";
+        return jdbc.queryForObject(sql, new AddressRowMapper(), (Object) UuidUtil.toBytes(id));
     }
 
     @Override

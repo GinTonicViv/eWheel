@@ -2,33 +2,47 @@ package org.upjs.ewheel.controllers.tripApproval;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
+import org.upjs.ewheel.controllers.tripBook.TripManageController;
 import org.upjs.ewheel.trips.TripData;
+import org.upjs.ewheel.trips.TripStatus;
 import org.upjs.ewheel.trips.TripsDao;
 import org.upjs.ewheel.users.UserData;
 import org.upjs.ewheel.users.UsersDao;
 import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.UUID;
 
 public class TripApprovalController {
 
+    // data access
     private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
     private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
+
+
+    // displayed data
     private ObservableList<TripData> tripsData = FXCollections.observableArrayList();
     private ObservableList<UserData> usersData = FXCollections.observableArrayList();
     private ObservableList<VehicleData> vehiclesData = FXCollections.observableArrayList();
 
+    // paging
     private Integer limit = 20;
     private Integer offset = 0;
     private Integer page = 1;
@@ -80,22 +94,19 @@ public class TripApprovalController {
     @FXML
     private ChoiceBox<VehicleData> vehicleChoiceBox;
 
-    public void initialize() {
-        //inicializacia listview ziadosti
-//        tripsListView.setCellFactory(lv -> new ListCell<>() {
-//            @Override
-//            protected void updateItem(TripData t, boolean empty) {
-//                super.updateItem(t, empty);
-//                setText(empty || t == null ? null
-//                        : "Používateľ " + t.userFullName() + " žiadá o vozidlo " + t.vehicleName() + " dňa " + t.startDate().toLocalDate() + " pre " + t.reason());
-//            }
-//        });
+    @FXML
+    private ImageView okSavedImage;
 
+    public void initialize() {
         tripsListView.setCellFactory(lv ->
                 new EWheelListCell<>(
                         "/org/upjs/ewheel/view/items/tripApprovalItem.fxml",
-                        this::openTripDetails)
+                        this::openTripDetails,
+                        controller -> ((TripApprovalItemController) controller).setOnStatusChange(this::saveTripStatus)
+                )
         );
+
+        okSavedImage.setVisible(false);
 
         tripsListView.setItems(tripsData);
 
@@ -132,8 +143,6 @@ public class TripApprovalController {
         //prve nacitanie dat a stranokovania (az po naplneni choiceboxov)
         loadPage();
     }
-
-    ;
 
     //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania
     private void loadPage() {
@@ -193,11 +202,58 @@ public class TripApprovalController {
     }
 
     void openTripDetails(TripData tripData) {
-        // todo:
-        // Load detail FXML
-        // Retrieve detail controller
-        // Pass trip data to detail controller
-        // Open new window
+        try {
+            //denied trip ignorujeme
+            //if (tripData.status() == TripStatus.denied) {return;}
+
+            var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
+            Parent root = loader.load();
+            TripManageController controller = loader.getController();
+
+            controller.setData(tripData);
+
+            Stage stage = new Stage();
+            stage.setTitle("Detialy výjazdu");
+            stage.setResizable(false);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
+    // background task
+    private void saveTripStatus(UUID uuid, TripStatus tripStatus) {
+        // todo
+        System.out.println("Saving trip (" + uuid.toString() + ") status: " + tripStatus);
+
+        Task<Void> saveTask = new Task<>() {
+            @Override
+            protected Void call() throws Exception {
+                tripsDao.updateStatus(uuid, tripStatus);
+                return null;
+            }
+        };
+
+        //znepristupnime list pre update
+        tripsListView.setDisable(true);
+
+        // uspesne updatovany trip
+        saveTask.setOnSucceeded(event -> {
+                tripsListView.setDisable(false);
+                loadPage();
+        });
+
+        // neuspesne updatovany trip vedie k zobrazeniu alrtu
+        saveTask.setOnFailed(event -> {
+            tripsListView.setDisable(false);
+            new Alert(Alert.AlertType.ERROR, "Nepodarilo sa uložiť stav výjazdu.").showAndWait();
+        });
+
+        //spustenie tasku
+        Thread thread = new Thread(saveTask, "save-trip-status-thread");
+        // daemon znamena ze java moze vypnut halvny proces bez toho aby cakal na dokoncenie vlakna
+        thread.setDaemon(true);
+        thread.start();
+    }
 }

@@ -85,6 +85,32 @@ public class EWheelListCell<T> extends ListCell<T> {
         });
     }
 
+    public EWheelListCell(String fxmlPath, Consumer<T> onOpen, Consumer<CellDataController<T>> configureController) {
+        this.onOpen = onOpen;
+
+        try {
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource(fxmlPath)));
+            root = loader.load();
+            controller = loader.getController();
+
+            //nastavenie callbacku
+            configureController.accept(controller);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        // clicking on item handler
+        setOnMouseClicked(event -> {
+            if (!isEmpty()
+                    && getItem() != null
+                    && event.getButton() == MouseButton.PRIMARY
+                    && event.getClickCount() == 2) {
+
+                this.onOpen.accept(getItem());
+            }
+        });
+    }
+
     /**
      * Updates the visual content of the cell whenever
      * JavaFX assigns a new item or changes its empty state.

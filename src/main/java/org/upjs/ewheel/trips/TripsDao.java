@@ -9,6 +9,8 @@ public interface TripsDao {
 
     Trip update(Trip trip);
 
+    int updateStatus(UUID uuid, TripStatus tripStatus);
+
     Trip findById(UUID id);
 
     List<Trip> findByUser(UUID userId, Integer limit, Integer offset);

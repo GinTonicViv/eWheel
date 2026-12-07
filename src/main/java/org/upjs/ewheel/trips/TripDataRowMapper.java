@@ -2,6 +2,7 @@ package org.upjs.ewheel.trips;
 
 import org.springframework.jdbc.core.RowMapper;
 import org.upjs.ewheel.UuidUtil;
+import org.upjs.ewheel.trips.addresses.Address;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,11 +20,22 @@ public class TripDataRowMapper implements RowMapper<TripData> {
                 UuidUtil.toUuid(rs.getBytes("user_id")),
                 rs.getObject("start_date", LocalDateTime.class),
                 rs.getObject("end_date", LocalDateTime.class),
-                rs.getString("start_address_text"),
-                rs.getString("destination_address_text"),
+                readAddress(rs, "start"),
+                readAddress(rs, "destination"),
                 rs.getString("user_full_name"),
                 rs.getString("vehicle_name"),
                 rs.getTimestamp("request_time").toLocalDateTime()
+        );
+    }
+
+    private Address readAddress(ResultSet rs, String prefix) throws SQLException {
+        return new Address(
+                UuidUtil.toUuid(rs.getBytes(prefix + "_address")),
+                rs.getString(prefix + "_street"),
+                rs.getString(prefix + "_number"),
+                rs.getString(prefix + "_city"),
+                rs.getString(prefix + "_zip"),
+                null
         );
     }
 }

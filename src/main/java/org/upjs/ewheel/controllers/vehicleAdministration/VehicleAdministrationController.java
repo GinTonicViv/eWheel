@@ -12,7 +12,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
 import org.upjs.ewheel.vehicles.Sorting;
@@ -110,16 +109,6 @@ public class VehicleAdministrationController {
 
     @FXML
     void initialize() {
-        assert currentPage != null : "fx:id=\"currentPage\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert nextPageStackPaneBUtton != null : "fx:id=\"nextPageStackPaneBUtton\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert ownershipChoiceBox != null : "fx:id=\"ownershipChoiceBox\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert pageCount != null : "fx:id=\"pageCount\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert previousPageStackPaneButton != null : "fx:id=\"previousPageStackPaneButton\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert sortChoiceBox != null : "fx:id=\"sortChoiceBox\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert categoryChoiceBox != null : "fx:id=\"categoryChoiceBox\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert vehicleListView != null : "fx:id=\"vehicleListView\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-        assert vehicleSearchTextField != null : "fx:id=\"vehicleSearchTextField\" was not injected: check your FXML file 'vehicleAdministration.fxml'.";
-
         //inicializacia listview vozidiel
         vehicleListView.setCellFactory(lv ->
                 new EWheelListCell<>(
@@ -129,50 +118,10 @@ public class VehicleAdministrationController {
 
         vehicleListView.setItems(vehiclesData);
 
-        sortChoiceBox.setConverter(new StringConverter<Sorting>() {
-            @Override
-            public String toString(Sorting s) {
-                if (s == null) return "";
-                return switch (s) {
-                    case ASC -> "Vzostupne";
-                    case DESC -> "Zostupne";
-                    default -> s.name();
-                };
-            }
-
-            @Override
-            public Sorting fromString(String string) {
-                return null;
-            }
-        });
         sortChoiceBox.setItems(FXCollections.observableArrayList(Sorting.values()));
 
-        categoryChoiceBox.setConverter(new StringConverter<VehicleCategory>() {
-            @Override
-            public String toString(VehicleCategory vehicleCategory) {
-                if (vehicleCategory == null) return "";
-                return vehicleCategory.name();
-            }
-
-            @Override
-            public VehicleCategory fromString(String string) {
-                return null;
-            }
-        });
         categoryChoiceBox.setItems(FXCollections.observableArrayList(VehicleCategory.values()));
 
-        ownershipChoiceBox.setConverter(new StringConverter<ContractType>() {
-            @Override
-            public String toString(ContractType contractType) {
-                if (contractType == null) return "";
-                return contractType.name();
-            }
-
-            @Override
-            public ContractType fromString(String string) {
-                return null;
-            }
-        });
         ownershipChoiceBox.setItems(FXCollections.observableArrayList(ContractType.values()));
 
         loadPage();

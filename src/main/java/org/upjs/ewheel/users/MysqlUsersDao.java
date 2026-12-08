@@ -2,12 +2,10 @@ package org.upjs.ewheel.users;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.UuidUtil;
-import org.upjs.ewheel.users.driving_licence_rights.Category;
+import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsRowMapper;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 import org.upjs.ewheel.vehicles.Sorting;
-import org.upjs.ewheel.vehicles.VehicleData;
-import org.upjs.ewheel.vehicles.VehicleDataRowMapper;
 
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -89,16 +87,16 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public List<UserData> findAll(Integer limit, Integer offset, Role role, Category category, Sorting sort) {
+    public List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort) {
         StringBuilder sql = new StringBuilder("SELECT * FROM User WHERE 1=1");
         List<Object> params = new ArrayList<>();
         if(role != null) {
             sql.append(" AND role = ?");
             params.add(role.name());
         }
-        if(category != null) {
-            sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE category = ?)");
-            params.add(category.name());
+        if(licenceCategory != null) {
+            sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE licenceCategory = ?)");
+            params.add(licenceCategory.name());
         }
         if (sort != null) {
             if (sort.equals(Sorting.DESC)) {
@@ -132,7 +130,7 @@ public class MysqlUsersDao implements UsersDao {
         }
 
         String placeholders = String.join(", ", Collections.nCopies(userIds.size(), "?"));
-        String rightsSql = "SELECT * FROM driving_licence_rights WHERE user_id IN (" + placeholders + ") ORDER BY category";
+        String rightsSql = "SELECT * FROM driving_licence_rights WHERE user_id IN (" + placeholders + ") ORDER BY licenceCategory";
         List<DrivingLicenseRights> drivingLicenseRights = jdbc.query(rightsSql, new DrivingLicenceRightsRowMapper(), userIds.toArray());
 
         // prepisanie prazdneho listu z UserDataRowMapper
@@ -157,7 +155,7 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public int countAll(Role role, Category category, Sorting sort) {
+    public int countAll(Role role, LicenceCategory licenceCategory, Sorting sort) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM User WHERE 1=1");
         List<Object> params = new ArrayList<>();
 
@@ -166,9 +164,9 @@ public class MysqlUsersDao implements UsersDao {
             params.add(role.name());
         }
 
-        if(category != null) {
+        if(licenceCategory != null) {
             sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE category = ?)");
-            params.add(category.name());
+            params.add(licenceCategory.name());
         }
 
         int countOfUsers = jdbc.queryForObject(sql.toString(), Integer.class, params.toArray());

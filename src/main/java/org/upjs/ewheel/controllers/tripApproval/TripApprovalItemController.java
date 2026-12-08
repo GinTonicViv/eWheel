@@ -10,10 +10,13 @@ import org.upjs.ewheel.cells.CellDataController;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class TripApprovalItemController implements CellDataController<TripData> {
+
+    private final DateTimeFormatter DATE_FORMATER =  DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @FXML
     private ImageView approvalIcon;
@@ -42,7 +45,7 @@ public class TripApprovalItemController implements CellDataController<TripData> 
 
     @FXML
     void initialize() {
-        stateChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.pending, TripStatus.denied, TripStatus.approved));
+        stateChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
         stateChoiceBox.valueProperty().addListener((ov, oldValue, newValue) -> {
             if (loadingData || newValue == null || newValue == oldValue) {
                 return;
@@ -57,7 +60,7 @@ public class TripApprovalItemController implements CellDataController<TripData> 
     @Override
     public void setData(TripData data) {
         tripData = data;
-        requestTimeLabel.setText(tripData.request_time().toLocalDate().toString());
+        requestTimeLabel.setText(tripData.request_time().format(DATE_FORMATER));
         userFullNameLabel.setText(tripData.userFullName());
         vehicleModelLabel.setText(tripData.vehicleName());
 
@@ -72,9 +75,9 @@ public class TripApprovalItemController implements CellDataController<TripData> 
 
     void updateApprovalIcon(TripStatus status) {
         String filename = switch (status) {
-            case approved -> "green-circle.png";
-            case denied -> "red-circle.png";
-            case pending -> "yellow-circle.png";
+            case APPROVED -> "green-circle.png";
+            case DENIED -> "red-circle.png";
+            case PENDING -> "yellow-circle.png";
         };
         approvalIcon.setImage(new Image("/org/upjs/ewheel/icons/pngVer/" + filename));
     }

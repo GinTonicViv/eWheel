@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS `Vehicle`
     `uuid`                       BINARY(16)    NOT NULL UNIQUE,
     `name`                       VARCHAR(50)   NOT NULL,
     `licence_plate`              VARCHAR(7)    NOT NULL,
-    `category`                   VARCHAR(3)    NOT NULL,
+    `category`                   ENUM('OSO', 'NAK', 'DOD')    NOT NULL,
     `is_active`                  BOOLEAN       NOT NULL,
     `kilometers`                 DECIMAL(7, 1) NOT NULL,
     `last_stk`                   DATE          NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS `Vehicle_Service`
 (
     `uuid`           BINARY(16)                                                                                                               NOT NULL UNIQUE,
     `vehicle_id`     BINARY(16)                                                                                                               NOT NULL,
-    `title`          ENUM ('Oil change', 'Technical inspection (STK)', 'Emissions test', 'Brake replacement', 'Gearbox replacement', 'Other') NOT NULL,
+    `title`          ENUM ('oil_change', 'technical_inspection_stk', 'emissions_test', 'brake_replacement', 'gearbox_replacement', 'other') NOT NULL,
     `title_optional` VARCHAR(50),
     `info`           TEXT(500)                                                                                                                NOT NULL,
     `date`           DATE                                                                                                                     NOT NULL,
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS `Business_Trip`
     `uuid`                BINARY(16)                                                                                                               NOT NULL UNIQUE,
     `reason`              ENUM ('business_trip', 'client_visit', 'on_site_work', 'transport_of_goods', 'training', 'service_maintenance', 'other') NOT NULL,
     `note`                TEXT(500),
-    `status`              VARCHAR(30)                                                                                                              NOT NULL,
+    `status`              ENUM ('PENDING', 'DENIED', 'APPROVED')                                                                                   NOT NULL,
     `vehicle_id`          BINARY(16)                                                                                                               NOT NULL,
     `user_id`             BINARY(16)                                                                                                               NOT NULL,
     `start_date`          DATETIME                                                                                                                 NOT NULL,
@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS `Address`
 CREATE TABLE IF NOT EXISTS `driving_licence_rights`
 (
     `uuid`     BINARY(16)                                                                                         NOT NULL,
-    `category` ENUM ('AM', 'A1', 'A2', 'A', 'B1', 'B', 'BE', 'C1', 'C1E', 'C', 'CE', 'D1', 'D1E', 'D', 'DE', 'T') NOT NULL,
+    `licenceCategory` ENUM ('AM', 'A1', 'A2', 'A', 'B1', 'B', 'BE', 'C1', 'C1E', 'C', 'CE', 'D1', 'D1E', 'D', 'DE', 'T') NOT NULL,
     `user_id`  BINARY(16)                                                                                         NOT NULL,
     PRIMARY KEY (`uuid`)
 );

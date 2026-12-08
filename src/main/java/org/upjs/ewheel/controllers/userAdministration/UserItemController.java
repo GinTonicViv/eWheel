@@ -28,9 +28,9 @@ public class UserItemController implements CellDataController<UserData> {
         userData = data;
         userFirstNameLabel.setText(userData.name());
         userLastNameLabel.setText(userData.last_name());
-        userRole.setText(userData.role().name().equals("ADMIN") ? "Administrator" : "Zamestnanec");
+        userRole.setText(userData.role().toString());
         drivingLicencesLabel.setText(userData.drivingLicenseRights().stream()
-                .map(right -> right.category().name())
+                .map(right -> right.licenceCategory().name())
                 .collect(Collectors.joining(", ")));
     }
 }

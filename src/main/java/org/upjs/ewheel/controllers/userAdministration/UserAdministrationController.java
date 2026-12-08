@@ -18,7 +18,7 @@ import org.upjs.ewheel.cells.EWheelListCell;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.UserData;
 import org.upjs.ewheel.users.UsersDao;
-import org.upjs.ewheel.users.driving_licence_rights.Category;
+import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.upjs.ewheel.vehicles.Sorting;
 
 import java.io.IOException;
@@ -69,7 +69,7 @@ public class UserAdministrationController {
     private ListView<UserData> usersListView;
 
     @FXML
-    private ChoiceBox<Category> vehicleChoiceBox;
+    private ChoiceBox<LicenceCategory> vehicleChoiceBox;
 
     @FXML
     void initialize() {
@@ -83,49 +83,23 @@ public class UserAdministrationController {
         usersListView.setItems(usersData);
 
         //zle pomenovanie userChoiceBox...malo bzt role
-        userChoiceBox.setConverter(new StringConverter<Role>() {
-            @Override
-            public String toString(Role role) {
-                return role == null ? "" : role.name();
-            }
-
-            @Override
-            public Role fromString(String string) {
-                return null;
-            }
-        });
         userChoiceBox.setItems(FXCollections.observableArrayList(Role.values()));
 
         //inicializacia select vodicske opravnenie
-        vehicleChoiceBox.setConverter(new StringConverter<Category>() {
+        vehicleChoiceBox.setConverter(new StringConverter<LicenceCategory>() {
             @Override
-            public String toString(Category category) {
-                return category == null ? "" : category.name();
+            public String toString(LicenceCategory licenceCategory) {
+                return licenceCategory == null ? "" : licenceCategory.name();
             }
 
             @Override
-            public Category fromString(String string) {
+            public LicenceCategory fromString(String string) {
                 return null;
             }
         });
-        vehicleChoiceBox.setItems(FXCollections.observableArrayList(Category.values()));
+        vehicleChoiceBox.setItems(FXCollections.observableArrayList(LicenceCategory.values()));
 
         //inicializacia select usporiadanie
-        sortChoiceBox.setConverter(new StringConverter<Sorting>() {
-            @Override
-            public String toString(Sorting s) {
-                if (s == null) return "";
-                return switch (s) {
-                    case ASC -> "Vzostupne";
-                    case DESC -> "Zostupne";
-                };
-            }
-
-            @Override
-            public Sorting fromString(String string) {
-                return null;
-            }
-        });
         sortChoiceBox.setItems(FXCollections.observableArrayList(Sorting.values()));
 
         //prve nacitanie dat a stranokovania (az po naplneni choiceboxov)
@@ -135,18 +109,18 @@ public class UserAdministrationController {
     //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania
     private void loadPage() {
         Role selectedRole = userChoiceBox.getValue();
-        Category selectedCategory = vehicleChoiceBox.getValue();
+        LicenceCategory selectedLicenceCategory = vehicleChoiceBox.getValue();
         Sorting selectedSort = sortChoiceBox.getValue();
 
         // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
-        allRecords = usersDao.countAll(selectedRole, selectedCategory, selectedSort);
+        allRecords = usersDao.countAll(selectedRole, selectedLicenceCategory, selectedSort);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
         // po zmene filtra nesmie strana presiahnut pocet stran
         page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
 
-        usersData.setAll(usersDao.findAll(limit, offset, selectedRole, selectedCategory, selectedSort));
+        usersData.setAll(usersDao.findAll(limit, offset, selectedRole, selectedLicenceCategory, selectedSort));
 
         currentPage.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));
@@ -205,10 +179,21 @@ public class UserAdministrationController {
     }
 
     void openUserDetails(UserData userData) {
-        // todo:
-        // Load detail FXML
-        // Retrieve detail controller
-        // Pass user data to detail controller
-        // Open new window
+        try {
+            var loader =  new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/userDetails.fxml"));
+            Parent root = loader.load();
+
+            UserManageController controller = loader.getController();
+
+            controller.setData(userData);
+            Stage stage = new Stage();
+            stage.setTitle("Detialy používateľa");
+            stage.setResizable(false);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

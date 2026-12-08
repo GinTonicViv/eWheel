@@ -2,7 +2,6 @@ package org.upjs.ewheel.users.driving_licence_rights;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.UuidUtil;
-import org.upjs.ewheel.trips.Trip;
 import org.upjs.ewheel.users.User;
 
 import java.util.ArrayList;
@@ -19,7 +18,7 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
     @Override
     public void create(DrivingLicenseRights rights) {
         String sql = "INSERT INTO driving_licence_rights (uuid, category, user_id) VALUES (?, ?, ?)";
-        jdbc.update(sql, UuidUtil.toBytes(UUID.randomUUID()), rights.category().name(), UuidUtil.toBytes(rights.user_id()));
+        jdbc.update(sql, UuidUtil.toBytes(UUID.randomUUID()), rights.licenceCategory().name(), UuidUtil.toBytes(rights.user_id()));
     }
 
     @Override
@@ -28,7 +27,7 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
     }
 
     @Override
-    public Category findById(UUID id) {
+    public LicenceCategory findById(UUID id) {
         return null;
     }
 

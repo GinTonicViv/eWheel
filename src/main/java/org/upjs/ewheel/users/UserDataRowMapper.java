@@ -5,6 +5,7 @@ import org.upjs.ewheel.UuidUtil;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class UserDataRowMapper implements RowMapper<UserData> {
@@ -15,10 +16,10 @@ public class UserDataRowMapper implements RowMapper<UserData> {
                 rs.getString("email"),
                 rs.getString("name"),
                 rs.getString("last_name"),
-                Role.valueOf(rs.getString("role")),
+                Role.fromDatabase(rs.getString("role")),
                 rs.getString("password"),
-                rs.getInt("is_active") > 0 ? true : false,
-                rs.getDate("birthdate"),
+                rs.getBoolean("is_active"),
+                rs.getObject("birthdate", LocalDate.class),
                 new ArrayList<>()
         );
     }

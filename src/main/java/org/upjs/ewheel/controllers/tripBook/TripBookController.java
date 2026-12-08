@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.cells.EWheelListCell;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 import org.upjs.ewheel.trips.TripsDao;
@@ -61,34 +62,6 @@ public class TripBookController {
     @FXML
     private ChoiceBox<VehicleData> vehicleChoiceBox;
 
-    private String toReasonString(String reason) {
-        switch (reason) {
-            case "business_trip":
-                return "Služobná cesta";
-            case "client_visit":
-                return "Odvoz klienta";
-            case "on_site_work":
-                return "Využitie na pracovisku";
-            case "transport_of_goods":
-                return "Doprava tovaru";
-            case "training":
-                return "Školenie";
-            case "service_maintenance":
-                return "Servisovanie vozidla";
-            default:
-                return "Iné";
-        }
-    }
-
-    private String toStatusString(String reason) {
-        return switch (reason) {
-            case "approved" -> "Schválená";
-            case "pending" -> "Čakajúca";
-            case "denied" -> "Zamietnuté";
-            default -> reason;
-        };
-    }
-
     @FXML
     void onAddNewTrip(ActionEvent event) {
 
@@ -123,6 +96,7 @@ public class TripBookController {
 
     @FXML
     void initialize() {
+        // TODO After item controller implementation chnage this to EWheelListCell
         //inicializacia listview ziadosti
         tripsListView.setCellFactory(lv -> new ListCell<>() {
             private final Label user = new Label();
@@ -152,9 +126,9 @@ public class TripBookController {
                 user.setText(t.userFullName());
                 vehicle.setText(t.vehicleName());
                 date.setText(t.startDate().toLocalDate().toString());
-                status.setText(toStatusString(t.status().toString()));
+                status.setText(t.status().toString());
                 destinationAddress.setText(t.destinationAddress().toString());
-                reason.setText(toReasonString(String.valueOf(t.reason())));
+                reason.setText(t.reason().toString());
                 setGraphic(row);
             }
         });
@@ -191,26 +165,16 @@ public class TripBookController {
         vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null));
         vehicleChoiceBox.setItems(vehiclesData);
 
-        statusChoiceBox.setConverter(new StringConverter<TripStatus>() {
-            @Override
-            public String toString(TripStatus s) {
-                if (s == null) return "";
-                return switch (s) {
-                    case approved -> "Schválená";
-                    case pending -> "Čakajúca";
-                    case denied -> "Zamietnuté";
-                    default -> s.name();
-                };
-            }
-
-            @Override
-            public TripStatus fromString(String string) {
-                return null;
-            }
-        });
         statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
 
         loadPage();
+    }
+
+    private void openDetails(TripData tripData) {
+        //todo
+        // load fxml
+        // open fxml
+        // fill out data for reading only
     }
 
     //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania

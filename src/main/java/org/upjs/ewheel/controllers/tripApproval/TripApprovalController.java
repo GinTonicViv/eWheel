@@ -9,11 +9,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
+import javafx.util.converter.LocalDateStringConverter;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
 import org.upjs.ewheel.controllers.tripBook.TripManageController;
@@ -27,6 +26,7 @@ import org.upjs.ewheel.vehicles.VehiclesDao;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class TripApprovalController {
@@ -49,17 +49,10 @@ public class TripApprovalController {
     private int allRecords = 0;
     private int totalPages = 1;
 
-    @FXML
-    private TableView<TripData> tableView;
+    private final DateTimeFormatter DATE_FORMATER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @FXML
-    private DatePicker DateToDatePicker;
-
-    @FXML
-    private TextField approvalTextField;
-
-    @FXML
-    private TextField approvalSearchTextField;
+    private DatePicker dateToDatePicker;
 
     @FXML
     private DatePicker dateFromDatePicker;
@@ -71,21 +64,6 @@ public class TripApprovalController {
     private Label pageCount;
 
     @FXML
-    private Button filterButton;
-
-    @FXML
-    private StackPane nextPageStackPaneBUtton;
-
-    @FXML
-    private StackPane previousPageStackPaneButton;
-
-    @FXML
-    private Button saveChangesButton;
-
-    @FXML
-    private ChoiceBox<?> statusChoiceBox;
-
-    @FXML
     private ListView<TripData> tripsListView;
 
     @FXML
@@ -95,9 +73,13 @@ public class TripApprovalController {
     private ChoiceBox<VehicleData> vehicleChoiceBox;
 
     @FXML
-    private ImageView okSavedImage;
+    private ChoiceBox<TripStatus> statusChoiceBox;
 
     public void initialize() {
+        // date formating
+        dateFromDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMATER, DATE_FORMATER));
+        dateToDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMATER, DATE_FORMATER));
+
         tripsListView.setCellFactory(lv ->
                 new EWheelListCell<>(
                         "/org/upjs/ewheel/view/items/tripApprovalItem.fxml",
@@ -106,7 +88,7 @@ public class TripApprovalController {
                 )
         );
 
-        okSavedImage.setVisible(false);
+        statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
 
         tripsListView.setItems(tripsData);
 
@@ -149,7 +131,9 @@ public class TripApprovalController {
         UUID selectedVehicle = vehicleChoiceBox.getValue() == null ? null : vehicleChoiceBox.getValue().uuid();
         UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
         LocalDate selectedFrom = dateFromDatePicker.getValue();
-        LocalDate selectedTo = DateToDatePicker.getValue();
+        LocalDate selectedTo = dateToDatePicker.getValue();
+
+        //TODO tripStatus choice box filter
 
         // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
         // (status = null, listTripRequests aj countAll filtruju na 'pending')
@@ -196,11 +180,6 @@ public class TripApprovalController {
         // TODO: textove vyhladavanie (zamestnanec, model auta) - TripsDao zatial nepodporuje text filter
     }
 
-    @FXML
-    void onSaveChanges(ActionEvent event) {
-        // TODO: ulozenie schvalenia/zamietnutia ziadosti
-    }
-
     void openTripDetails(TripData tripData) {
         try {
             //denied trip ignorujeme
@@ -224,7 +203,6 @@ public class TripApprovalController {
 
     // background task
     private void saveTripStatus(UUID uuid, TripStatus tripStatus) {
-        // todo
         System.out.println("Saving trip (" + uuid.toString() + ") status: " + tripStatus);
 
         Task<Void> saveTask = new Task<>() {

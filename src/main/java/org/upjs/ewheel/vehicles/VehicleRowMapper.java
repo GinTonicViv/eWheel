@@ -13,7 +13,7 @@ public class VehicleRowMapper implements RowMapper<Vehicle> {
                 UuidUtil.toUuid(rs.getBytes("uuid")),
                 rs.getString("name"),
                 rs.getString("licence_plate"),
-                VehicleCategory.valueOf(rs.getString("category")),
+                VehicleCategory.fromDatabase(rs.getString("category")),
                 rs.getBoolean("is_active"),
                 rs.getBigDecimal("kilometers"),
                 rs.getDate("last_stk").toLocalDate(),

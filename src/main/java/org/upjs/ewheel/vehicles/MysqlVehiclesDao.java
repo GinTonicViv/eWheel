@@ -43,7 +43,7 @@ public class MysqlVehiclesDao implements VehiclesDao {
     @Override
     public List<VehicleData> findByCategory(VehicleCategory vehicleCategory) {
         String sql = "SELECT * FROM Vehicle WHERE category = ?";
-        List<VehicleData> vehicles = jdbc.query(sql, new VehicleDataRowMapper(), vehicleCategory);
+        List<VehicleData> vehicles = jdbc.query(sql, new VehicleDataRowMapper(), vehicleCategory.name());
         return new ArrayList<>(vehicles);
     }
 

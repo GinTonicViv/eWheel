@@ -75,7 +75,7 @@ public class MysqlTripsDao implements TripsDao {
         List<Object> args = new ArrayList<>();
 
         if (status != null) {
-            sql.append(" AND bt.status = ? ");
+            sql.append(" AND UPPER(bt.status) = ? ");
             args.add(status.name());
         }
 
@@ -126,7 +126,7 @@ public class MysqlTripsDao implements TripsDao {
 
     @Override
     public List<TripData> listTripsOfVehicleAnalytics(UUID vehicleId, Integer limit) {
-        String sql = SELECT_TRIP_DATA + "WHERE bt.status = 'approved' AND bt.vehicle_id = ? " +
+        String sql = SELECT_TRIP_DATA + "WHERE UPPER(bt.status) = 'APPROVED' AND bt.vehicle_id = ? " +
                     "ORDER BY bt.start_date DESC LIMIT ?";
         return jdbc.query(sql, new TripDataRowMapper(), UuidUtil.toBytes(vehicleId), limit);
     }
@@ -177,7 +177,7 @@ public class MysqlTripsDao implements TripsDao {
 
     public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM Business_Trip AS bt " +
-                "JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE bt.status = 'pending'");
+                "JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE UPPER(bt.status) = 'PENDING'");
         List<Object> args = new ArrayList<>();
         if (userId != null) {
             sql.append(" AND bt.user_id = ? ");

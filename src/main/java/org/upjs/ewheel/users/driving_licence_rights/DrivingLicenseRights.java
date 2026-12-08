@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public record DrivingLicenseRights(
         UUID uuid,
-        Category category,
+        LicenceCategory licenceCategory,
         UUID user_id
 ) {
 }

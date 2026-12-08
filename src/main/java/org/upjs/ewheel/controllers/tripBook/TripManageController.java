@@ -5,32 +5,20 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import org.upjs.ewheel.DaoFactory;
-import org.upjs.ewheel.controllers.tripApproval.TripAction;
+import org.upjs.ewheel.FieldCheckerUtil;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.addresses.Address;
-import org.upjs.ewheel.users.Role;
-import org.upjs.ewheel.users.UsersDao;
 
-import java.net.URL;
 import java.time.LocalDateTime;
-import java.util.ResourceBundle;
+import java.util.List;
 
 public class TripManageController {
-
-    private final UsersDao userDao = DaoFactory.INSTANCE.getUsersDao();
-
     @FXML
     public VBox root;
 
     @FXML
     private Button saveButton;
 
-    private String state;
-    @FXML
-    private ResourceBundle resources;
-    @FXML
-    private URL location;
     @FXML
     private ChoiceBox<String> carModelChoiceBox;
     @FXML
@@ -74,64 +62,49 @@ public class TripManageController {
 
     @FXML
     void onSearch(MouseEvent event) {
-
+        //TODO
+        //  Ak je uzivatel najdeny place toho uzivatela do userChoiceBoxu
     }
 
     @FXML
-    void placeRequest(ActionEvent event) {
+    void onSaveRequest(ActionEvent event) {
+        checkRequiredFields();
 
+        //TODO
+        //  handle saveRequest
     }
 
     @FXML
     void initialize() {
-        assert carModelChoiceBox != null : "fx:id=\"carModelChoiceBox\" was not injected: check your FXML file 'trip.fxml'.";
-        assert dateToDatePicker != null : "fx:id=\"dateToDatePicker\" was not injected: check your FXML file 'trip.fxml'.";
-        assert datefFomDatePicker != null : "fx:id=\"datefFomDatePicker\" was not injected: check your FXML file 'trip.fxml'.";
-        assert errorMessage != null : "fx:id=\"errorMessage\" was not injected: check your FXML file 'trip.fxml'.";
-        assert fromCityTextField != null : "fx:id=\"fromCityTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert fromNumberTextField != null : "fx:id=\"fromNumberTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert fromPocstalCodeTextField != null : "fx:id=\"fromPocstalCodeTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert fromStreetTextField != null : "fx:id=\"fromStreetTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert hoursFrom != null : "fx:id=\"hoursFrom\" was not injected: check your FXML file 'trip.fxml'.";
-        assert hoursTo != null : "fx:id=\"hoursTo\" was not injected: check your FXML file 'trip.fxml'.";
-        assert minutesFrom != null : "fx:id=\"minutesFrom\" was not injected: check your FXML file 'trip.fxml'.";
-        assert minutesTo != null : "fx:id=\"minutesTo\" was not injected: check your FXML file 'trip.fxml'.";
-        assert sceneLabel != null : "fx:id=\"sceneLabel\" was not injected: check your FXML file 'trip.fxml'.";
-        assert toCityTextField != null : "fx:id=\"toCityTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert toNumberTextField != null : "fx:id=\"toNumberTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert toPostalCodeTextField != null : "fx:id=\"toPostalCodeTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert toStreetTextField != null : "fx:id=\"toStreetTextField\" was not injected: check your FXML file 'trip.fxml'.";
-        assert tripReasonTextArea != null : "fx:id=\"tripReasonTextArea\" was not injected: check your FXML file 'trip.fxml'.";
-        assert userChoiceBox != null : "fx:id=\"userChoiceBox\" was not injected: check your FXML file 'trip.fxml'.";
-        assert userSearchTextField != null : "fx:id=\"userSearchTextField\" was not injected: check your FXML file 'trip.fxml'.";
-
         errorMessage.setVisible(false);
     }
 
+    // Upon detial open trip status will determine what happens
     public void setData(TripData tripData) {
         switch (tripData.status()) {
-            case approved -> {
+            case APPROVED -> {
                 sceneLabel.setText("Prehľad povoleného výjazdu");
                 fillData(tripData);
                 deactivateFields(0.8);
                 saveButton.setDisable(true);
                 saveButton.setVisible(false);
             }
-            case denied -> {
+            case DENIED -> {
                 sceneLabel.setText("Prehľad zrušeného výjazdu");
                 fillData(tripData);
                 deactivateFields(0.8);
                 saveButton.setDisable(true);
                 saveButton.setVisible(false);
             }
-            case pending -> {
+            case PENDING -> {
                 sceneLabel.setText("Úprava výjazdu");
                 fillData(tripData);
+                saveButton.setText("Uložiť zmeny");
             }
         }
     }
 
-
+    // helper method for filling out form
     void fillData(TripData tripData) {
         userChoiceBox.setValue(tripData.userFullName());
         userSearchTextField.setText(tripData.userFullName());
@@ -165,6 +138,7 @@ public class TripManageController {
         tripReasonTextArea.setText(tripData.note());
     }
 
+    // group field deactivation
     void deactivateFields(double opacityVal) {
         userChoiceBox.setDisable(true);
         userChoiceBox.setStyle("-fx-opacity: " + opacityVal);
@@ -217,5 +191,35 @@ public class TripManageController {
         tripReasonTextArea.setStyle("-fx-opacity: " + opacityVal);
     }
 
+    void checkRequiredFields() {
+        FieldCheckerUtil fieldChecker = new FieldCheckerUtil();
+        //required fields
+        var firstMissing = List.<Control>of(
+                userChoiceBox,
+                datefFomDatePicker,
+                hoursFrom,
+                minutesFrom,
+                dateToDatePicker,
+                hoursTo,
+                minutesTo,
+                carModelChoiceBox,
+                fromStreetTextField,
+                fromCityTextField,
+                fromNumberTextField,
+                fromPocstalCodeTextField,
+                toStreetTextField,
+                toNumberTextField,
+                toCityTextField,
+                toPostalCodeTextField,
+                tripReasonTextArea
+        ).stream().filter(fieldChecker::isMissing).findFirst();
+
+        //ak najdeme missing field dame nan focus
+        if (firstMissing.isPresent()) {
+            errorMessage.setText("Vyplňte všetky povinné polia (označené *).");
+            errorMessage.setVisible(true);
+            firstMissing.get().requestFocus();
+        }
+    }
 }
 

@@ -10,7 +10,7 @@ services:
       - "3307:3306"
     volumes:
       - ./ewheel_ddl.sql:/docker-entrypoint-initdb.d/ewheel_ddl.sql:ro
-      - ./startup.sql:/dockerdocker-entrypoint-initdb.d/startup.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
       timeout: 20s

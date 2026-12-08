@@ -168,7 +168,7 @@ public class DashboardController {
         }
         List<Trip> trips = tripsDao.listCarTrips(CHART_TRIPS_LIMIT, selectedVehicle);
         for (Trip t : trips) {
-            if (t.status() != TripStatus.approved || t.start_date() == null) {
+            if (t.status() != TripStatus.APPROVED || t.start_date() == null) {
                 continue;
             }
             counts.computeIfPresent(YearMonth.from(t.start_date()), (k, c) -> c + 1);

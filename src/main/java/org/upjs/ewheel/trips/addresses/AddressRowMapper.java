@@ -15,7 +15,7 @@ public class AddressRowMapper implements RowMapper<Address> {
                 rs.getString("Number"),
                 rs.getString("City"),
                 rs.getString("zip"),
-                Region.valueOf(rs.getString("region"))
+                Region.fromDatabase(rs.getString("region"))
         );
     }
 }

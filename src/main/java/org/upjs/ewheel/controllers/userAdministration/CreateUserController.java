@@ -11,13 +11,11 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.controlsfx.control.CheckComboBox;
-import org.springframework.cglib.proxy.Factory;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.User;
 import org.upjs.ewheel.users.UsersDao;
-import org.upjs.ewheel.users.driving_licence_rights.Category;
+import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 
@@ -54,7 +52,7 @@ public class CreateUserController {
     private TextField emailTextField;
 
     @FXML
-    private CheckComboBox<Category> drivingLicencesCheckComboBox;
+    private CheckComboBox<LicenceCategory> drivingLicencesCheckComboBox;
 
     @FXML
     private GridPane formGridPane;
@@ -92,7 +90,7 @@ public class CreateUserController {
             throw new Exception("Uz je ucet s tym emailom");
         }
 
-        List<Category> selected = drivingLicencesCheckComboBox.getCheckModel().getCheckedItems();
+        List<LicenceCategory> selected = drivingLicencesCheckComboBox.getCheckModel().getCheckedItems();
         if(selected.isEmpty()){
             errorMessage.setVisible(true);
             errorMessage.setText("Neboli vybraté vodičské oprávnenia!");
@@ -102,8 +100,8 @@ public class CreateUserController {
         UUID generatedUUID = UUID.randomUUID();
         usersDao.create(new User(generatedUUID, emailTextField.getText(), nameTextField.getText(), lastNameTextField.getText(), roleChoiceBox.getValue(), generatedPasswordField.getText(), true, Date.valueOf(birthdateDatePicker.getValue())));
 
-        for (Category category : selected) {
-            drivingLicenceRightsDao.create(new DrivingLicenseRights(UUID.randomUUID(), category, generatedUUID));
+        for (LicenceCategory licenceCategory : selected) {
+            drivingLicenceRightsDao.create(new DrivingLicenseRights(UUID.randomUUID(), licenceCategory, generatedUUID));
         }
 
         Stage stage = (Stage) addUserButton.getScene().getWindow();
@@ -142,18 +140,18 @@ public class CreateUserController {
         errorMessage.setText("");
         errorMessage.setVisible(false);
 
-        drivingLicencesCheckComboBox.setConverter(new StringConverter<Category>() {
+        drivingLicencesCheckComboBox.setConverter(new StringConverter<LicenceCategory>() {
             @Override
-            public String toString(Category dlr) {
+            public String toString(LicenceCategory dlr) {
                 return dlr == null ? "" : dlr.name().toString();
             }
 
             @Override
-            public Category fromString(String string) {
+            public LicenceCategory fromString(String string) {
                 return null;
             }
         });
-        drivingLicencesCheckComboBox.getItems().addAll(Category.values());
+        drivingLicencesCheckComboBox.getItems().addAll(LicenceCategory.values());
 
         //vytvorenie textfieldu a nastavenie polohy
         visiblePasswordField = new TextField();
@@ -163,17 +161,6 @@ public class CreateUserController {
         GridPane.setConstraints(visiblePasswordField, 1, 7);
         formGridPane.getChildren().add(visiblePasswordField);
 
-        roleChoiceBox.setConverter(new StringConverter<Role>() {
-            @Override
-            public String toString(Role role) {
-                return role == null ? "" : role.name();
-            }
-
-            @Override
-            public Role fromString(String string) {
-                return null;
-            }
-        });
         roleChoiceBox.setItems(FXCollections.observableArrayList(Role.values()));
 
     }

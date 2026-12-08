@@ -1,6 +1,5 @@
 package org.upjs.ewheel.users.driving_licence_rights;
 
-import org.upjs.ewheel.trips.Trip;
 import org.upjs.ewheel.users.User;
 
 import java.util.List;
@@ -12,7 +11,7 @@ public interface DrivingLicenceRightsDao {
 
     void update(DrivingLicenseRights rights);
 
-    Category findById(UUID id);
+    LicenceCategory findById(UUID id);
 
     List<DrivingLicenseRights> findUsersRights(UUID id);
 

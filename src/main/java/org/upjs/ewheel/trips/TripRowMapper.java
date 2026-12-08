@@ -12,9 +12,9 @@ public class TripRowMapper implements RowMapper<Trip> {
     public Trip mapRow(ResultSet rs, int rowNum) throws SQLException {
         return new Trip(
                 UuidUtil.toUuid(rs.getBytes("uuid")),
-                TripReason.valueOf(rs.getString("reason")),
+                TripReason.fromDatabase(rs.getString("reason")),
                 rs.getString("note"),
-                TripStatus.valueOf(rs.getString("status")),
+                TripStatus.fromDatabase(rs.getString("status")),
                 UuidUtil.toUuid(rs.getBytes("vehicle_id")),
                 UuidUtil.toUuid(rs.getBytes("user_id")),
                 rs.getObject("start_date", LocalDateTime.class),

@@ -22,7 +22,7 @@ public class EWheelUserSecurityService implements UserDetailsService {
             rs.getBoolean("is_active"),
             rs.getString("email"),
             rs.getString("password"),
-            Role.valueOf(rs.getString("role").toUpperCase()));
+            Role.fromDatabase(rs.getString("role")));
 
     public EWheelUserSecurityService(JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;

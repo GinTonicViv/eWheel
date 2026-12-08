@@ -38,5 +38,4 @@ public class SecurityConfig {
     AuthenticationManager authenticationManager(AuthenticationProvider authenticationProvider) {
         return new ProviderManager(authenticationProvider);
     }
-
 }

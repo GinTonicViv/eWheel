@@ -2,6 +2,7 @@ package org.upjs.ewheel.users;
 
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -14,7 +15,7 @@ public record UserData(
         Role role,
         String password,
         Boolean is_active,
-        Date birthdate,
+        LocalDate birthdate,
         List<DrivingLicenseRights> drivingLicenseRights
 ) {
 }

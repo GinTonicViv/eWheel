@@ -182,14 +182,14 @@ public class TripApprovalController {
 
     void openTripDetails(TripData tripData) {
         try {
-            //denied trip ignorujeme
-            //if (tripData.status() == TripStatus.denied) {return;}
-
             var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
             Parent root = loader.load();
             TripManageController controller = loader.getController();
 
-            controller.setData(tripData);
+            switch (tripData.status()) {
+                case APPROVED, DENIED -> controller.setData(tripData, TripAction.READ);
+                case PENDING ->   controller.setData(tripData, TripAction.EDIT);
+            }
 
             Stage stage = new Stage();
             stage.setTitle("Detialy výjazdu");

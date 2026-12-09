@@ -4,13 +4,18 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
+import org.upjs.ewheel.controllers.tripApproval.TripAction;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 import org.upjs.ewheel.trips.TripsDao;
@@ -19,6 +24,7 @@ import org.upjs.ewheel.users.UsersDao;
 import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 
+import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
@@ -73,7 +79,7 @@ public class TripBookController {
     }
 
     @FXML
-    void onPrevousPage(MouseEvent event) {
+    void onPreviousPage(MouseEvent event) {
 
     }
 
@@ -97,41 +103,11 @@ public class TripBookController {
     @FXML
     void initialize() {
         // TODO After item controller implementation chnage this to EWheelListCell
-        //inicializacia listview ziadosti
-        tripsListView.setCellFactory(lv -> new ListCell<>() {
-            private final Label user = new Label();
-            private final Label vehicle = new Label();
-            private final Label date = new Label();
-            private final Label status = new Label();
-            private final Label reason = new Label();
-            private final Label destinationAddress = new Label();
-            private final HBox row = new HBox(12, date, vehicle, destinationAddress, user, status, reason);
-
-            {
-                user.setPrefWidth(150);
-                vehicle.setPrefWidth(150);
-                date.setPrefWidth(150);
-                status.setPrefWidth(100);
-                destinationAddress.setPrefWidth(250);
-                HBox.setHgrow(reason, Priority.ALWAYS);
-            }
-
-            @Override
-            protected void updateItem(TripData t, boolean empty) {
-                super.updateItem(t, empty);
-                if (empty || t == null) {
-                    setGraphic(null);
-                    return;
-                }
-                user.setText(t.userFullName());
-                vehicle.setText(t.vehicleName());
-                date.setText(t.startDate().toLocalDate().toString());
-                status.setText(t.status().toString());
-                destinationAddress.setText(t.destinationAddress().toString());
-                reason.setText(t.reason().toString());
-                setGraphic(row);
-            }
-        });
+        tripsListView.setCellFactory(lv ->
+                new EWheelListCell<>(
+                "/org/upjs/ewheel/view/items/tripBookItem.fxml",
+                        this::openDetails
+        ));
 
         tripsListView.setItems(tripsData);
 
@@ -171,10 +147,21 @@ public class TripBookController {
     }
 
     private void openDetails(TripData tripData) {
-        //todo
-        // load fxml
-        // open fxml
-        // fill out data for reading only
+        try {
+            var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
+            Parent root = loader.load();
+
+            TripManageController controller = loader.getController();
+            controller.setData(tripData, TripAction.READ);
+
+            Stage stage = new Stage();
+            stage.setTitle("Detaily výjazdu");
+            stage.setResizable(false);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     //nacitanie jednej strany podla aktualnych filtrov + prepocet stranokovania

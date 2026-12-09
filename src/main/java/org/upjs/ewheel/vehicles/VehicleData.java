@@ -17,7 +17,6 @@ public record VehicleData(
         BigDecimal nextOilChangeKilometers,
         LocalDate nextOilChangeDate,
         Integer trips_count,
-        ContractType contract_type,
         boolean in_terrain
 ) {
 }

@@ -86,7 +86,6 @@ public class VehicleAdministrationController {
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
             loadPage();
-
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -148,15 +147,27 @@ public class VehicleAdministrationController {
         pageCount.setText(String.valueOf(totalPages));
     }
 
-    public void onSaveChanges(ActionEvent actionEvent) {
-
-    }
-
     void openVehicleDetails(VehicleData vehicleData) {
-        // todo:
-        // Load detail FXML
-        // Retrieve detail controller
-        // Pass vehicle data to detail controller
-        // Open new window
+        //TODO
+        // open vehicle.fxml
+        // after opening retrieve Contracts and Repairs
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/vehicleDetails.fxml"));
+            Parent root = loader.load();
+
+            VehicleManageController controller = loader.getController();
+
+            controller.setData(vehicleData);
+
+            Stage dialog = new Stage();
+            dialog.initOwner(addVehicleButton.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setTitle("Detialy Vozidla ");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+            loadPage();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

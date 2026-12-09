@@ -113,57 +113,61 @@
                         <Insets />
                     </VBox.margin>
                 </HBox>
-                <GridPane hgap="10.0">
-                    <columnConstraints>
+            <HBox maxHeight="-Infinity" minHeight="-Infinity" prefWidth="1000.0">
+               <children>
+                  <GridPane hgap="10.0" HBox.hgrow="ALWAYS">
+                     <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="15.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="150.0" />
-                        <ColumnConstraints halignment="CENTER" hgrow="NEVER" minWidth="35.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints maxHeight="35.0" minHeight="35.0" prefHeight="35.0" vgrow="NEVER" />
-                    </rowConstraints>
-                    <children>
-                        <Label text="V prevádzke:" GridPane.columnIndex="5">
-                            <padding>
-                                <Insets left="3.0" right="3.0" />
-                            </padding>
-                            <font>
-                                <Font size="16.0" />
-                            </font>
+                        <ColumnConstraints halignment="LEFT" hgrow="NEVER" minWidth="35.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                     </rowConstraints>
+                     <children>
+                        <Label fx:id="inUseLabel" text="V prevádzke:" GridPane.columnIndex="5">
+                           <padding>
+                              <Insets left="3.0" right="3.0" />
+                           </padding>
+                           <font>
+                              <Font size="16.0" />
+                           </font>
                         </Label>
-                        <Label text="Aktuálne na výjazde:" GridPane.columnIndex="4">
-                            <padding>
-                                <Insets left="3.0" right="3.0" />
-                            </padding>
-                            <font>
-                                <Font size="16.0" />
-                            </font>
+                        <Label fx:id="isOnTripLabel" text="Na výjazde:" GridPane.columnIndex="4">
+                           <padding>
+                              <Insets left="3.0" right="3.0" />
+                           </padding>
+                           <font>
+                              <Font size="16.0" />
+                           </font>
                         </Label>
-                        <Label text="Model:">
-                            <font>
-                                <Font size="16.0" />
-                            </font>
+                        <Label fx:id="vehicleModelLabel" text="Vozidlo:">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
                         </Label>
-                        <Label text="Odometer hdnota:" GridPane.columnIndex="1">
-                            <font>
-                                <Font size="16.0" />
-                            </font>
+                        <Label fx:id="odometerLabel" text="Hodnota odometra:" GridPane.columnIndex="1">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
                         </Label>
-                        <Label text="Najbližšia STK/EK:" GridPane.columnIndex="3">
-                            <font>
-                                <Font size="16.0" />
-                            </font>
+                        <Label fx:id="nextStkDateLabel" text="Najbližší dátum STK" GridPane.columnIndex="3">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
                         </Label>
-                        <Label text="Najbližšia výmena oleja (km, dátum):" GridPane.columnIndex="2">
-                            <font>
-                                <Font size="16.0" />
-                            </font>
+                        <Label fx:id="nextOilChangeNumberDateLabel" text="Najbližšia výmena oleja (km / dátum):" GridPane.columnIndex="2">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
                         </Label>
-                    </children>
-                </GridPane>
+                     </children>
+                  </GridPane>
+               </children>
+            </HBox>
                 <ListView fx:id="vehicleListView" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
                     <VBox.margin>
                         <Insets />

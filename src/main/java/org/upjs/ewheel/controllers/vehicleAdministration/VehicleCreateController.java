@@ -15,27 +15,42 @@ import java.util.ResourceBundle;
 
 public class VehicleCreateController {
 
-
-    @FXML
-    public Label errorMessage;
-    @FXML
-    private ResourceBundle resources;
-    @FXML
-    private URL location;
     @FXML
     private SVGPath addMaintenanceButton;
+
     @FXML
     private StackPane addNewContractButton;
+
     @FXML
     private ListView<?> contractListView;
+
     @FXML
-    private CheckBox isActiveCheckBox;
+    private TextField currentKm;
+
+    @FXML
+    private Label errorMessage;
+
+    @FXML
+    private Label lastOilChnage;
+
+    @FXML
+    private Label lastSTK;
+
     @FXML
     private TextField licencePlateTextField;
+
     @FXML
     private ListView<?> maintenanceListView;
+
+    @FXML
+    private Label nextOilChangeKm;
+
+    @FXML
+    private Label nextOilChnageDate;
+
     @FXML
     private Label sceneLabel;
+
     @FXML
     private TextField vehicleCategoryTextField;
 
@@ -64,19 +79,6 @@ public class VehicleCreateController {
 
     @FXML
     void initialize() {
-        assert addMaintenanceButton != null : "fx:id=\"addMaintenanceButton\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert addNewContractButton != null : "fx:id=\"addNewContractButton\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert contractListView != null : "fx:id=\"contractListView\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert isActiveCheckBox != null : "fx:id=\"isActiveCheckBox\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert licencePlateTextField != null : "fx:id=\"licencePlateTextField\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert maintenanceListView != null : "fx:id=\"maintenanceListView\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert sceneLabel != null : "fx:id=\"sceneLabel\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert errorMessage != null : "fx:id=\"v_ErrorMessage\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert vehicleCategoryTextField != null : "fx:id=\"vehicleCategoryTextField\" was not injected: check your FXML file 'vehicle.fxml'.";
-        assert vehicleModelTextField != null : "fx:id=\"vehicleModelTextField\" was not injected: check your FXML file 'vehicle.fxml'.";
-
-        errorMessage.setText("");
-        errorMessage.setManaged(false);
     }
 
 }

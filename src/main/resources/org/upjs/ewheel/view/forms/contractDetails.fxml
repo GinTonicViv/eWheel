@@ -6,7 +6,7 @@
 <?import javafx.scene.text.*?>
 <VBox xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
       spacing="8.0" stylesheets="@../css/dashboardMain.css" xmlns="http://javafx.com/javafx/21"
-      fx:controller="org.upjs.ewheel.controllers.vehicleAdministration.contract.ContractDetailsController">
+      fx:controller="org.upjs.ewheel.controllers.vehicleAdministration.contract.ContractManageController">
     <children>
         <HBox alignment="CENTER_LEFT" VBox.vgrow="NEVER">
             <children>

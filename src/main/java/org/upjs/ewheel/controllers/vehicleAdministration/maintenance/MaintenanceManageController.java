@@ -6,11 +6,12 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import org.upjs.ewheel.vehicles.repairs.Repair;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class MaintenanceDetailsController {
+public class MaintenanceManageController {
 
     @FXML
     private ResourceBundle resources;
@@ -44,5 +45,8 @@ public class MaintenanceDetailsController {
 
     }
 
+    public void setData(Repair repair) {
+
+    }
 }
 

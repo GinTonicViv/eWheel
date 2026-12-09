@@ -2,17 +2,16 @@ package org.upjs.ewheel.controllers.vehicleAdministration.maintenance;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import org.upjs.ewheel.cells.CellDataController;
+import org.upjs.ewheel.vehicles.repairs.Repair;
 
 import java.net.URL;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
-public class MaintenanceItemController {
+public class MaintenanceItemController implements CellDataController<Repair> {
 
-    @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
+    private final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @FXML
     private Label maintenanceDateLabel;
@@ -22,9 +21,11 @@ public class MaintenanceItemController {
 
     @FXML
     void initialize() {
-        assert maintenanceDateLabel != null : "fx:id=\"maintenanceDateLabel\" was not injected: check your FXML file 'maintenanceItem.fxml'.";
-        assert maintenanceTypeLabel != null : "fx:id=\"maintenanceTypeLabel\" was not injected: check your FXML file 'maintenanceItem.fxml'.";
-
     }
 
+    @Override
+    public void setData(Repair repair) {
+        maintenanceDateLabel.setText(repair.repair_date().format(DATE_FORMAT));
+        maintenanceTypeLabel.setText(repair.title().toString());
+    }
 }

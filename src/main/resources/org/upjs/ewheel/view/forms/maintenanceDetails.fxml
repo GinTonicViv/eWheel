@@ -7,7 +7,7 @@
 <VBox xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
       prefWidth="400.0" spacing="5.0" stylesheets="@../css/dashboardMain.css"
       xmlns="http://javafx.com/javafx/21"
-      fx:controller="org.upjs.ewheel.controllers.vehicleAdministration.maintenance.MaintenanceDetailsController">
+      fx:controller="org.upjs.ewheel.controllers.vehicleAdministration.maintenance.MaintenanceManageController">
     <children>
         <HBox alignment="CENTER_LEFT" prefWidth="200.0" VBox.vgrow="NEVER">
             <children>

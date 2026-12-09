@@ -39,13 +39,7 @@ public class CreateUserController {
     private final ActivityDao activityDao = DaoFactory.INSTANCE.getActivityDao();
 
     @FXML
-    private ResourceBundle resources;
-
-    @FXML
     private Button addUserButton;
-
-    @FXML
-    private URL location;
 
     @FXML
     private TextField lastNameTextField;
@@ -140,15 +134,6 @@ public class CreateUserController {
 
     @FXML
     void initialize() {
-        assert birthdateDatePicker != null : "fx:id=\"birthdateDatePicker\" was not injected: check your FXML file 'user.fxml'.";
-        assert emailTextField != null : "fx:id=\"emailTextField\" was not injected: check your FXML file 'user.fxml'.";
-        assert errorMessage != null : "fx:id=\"errorMessage\" was not injected: check your FXML file 'user.fxml'.";
-        assert eyeIcon != null : "fx:id=\"eyeIcon\" was not injected: check your FXML file 'user.fxml'.";
-        assert generatedPasswordField != null : "fx:id=\"generatedPasswordField\" was not injected: check your FXML file 'user.fxml'.";
-        assert isActiveCheckBox != null : "fx:id=\"isActiveCheckBox\" was not injected: check your FXML file 'user.fxml'.";
-        assert roleChoiceBox != null : "fx:id=\"roleChoiceBox\" was not injected: check your FXML file 'user.fxml'.";
-        assert sceneLabel != null : "fx:id=\"sceneLabel\" was not injected: check your FXML file 'user.fxml'.";
-
         errorMessage.setText("");
         errorMessage.setVisible(false);
 

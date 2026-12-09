@@ -167,6 +167,7 @@ public class UserAdministrationController {
             Stage dialog = new Stage();
             dialog.initOwner(addUserButton.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setResizable(false);
             dialog.setTitle("Nový používateľ");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
@@ -185,11 +186,13 @@ public class UserAdministrationController {
             UserManageController controller = loader.getController();
 
             controller.setData(userData);
-            Stage stage = new Stage();
-            stage.setTitle("Detialy používateľa");
-            stage.setResizable(false);
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
+            Stage dialog = new Stage();
+            dialog.setTitle("Detialy používateľa");
+            dialog.initOwner(addUserButton.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setResizable(false);
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
             loadPage();
 
         } catch (IOException e) {

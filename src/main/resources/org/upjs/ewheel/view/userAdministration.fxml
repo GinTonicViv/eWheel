@@ -67,7 +67,7 @@
                 </Label>
                 <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" spacing="10.0" VBox.vgrow="NEVER">
                     <children>
-                        <GridPane hgap="10.0" HBox.hgrow="ALWAYS">
+                        <GridPane hgap="10.0" minHeight="50.0" HBox.hgrow="ALWAYS">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
                                 <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
@@ -77,7 +77,7 @@
                             </columnConstraints>
                             <rowConstraints>
                                 <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="SOMETIMES" />
-                                <RowConstraints maxHeight="30.0" minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                <RowConstraints vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
                                 <Label text="Rola:">
@@ -98,16 +98,6 @@
                                     </font>
                                 </Label>
                                 <ChoiceBox fx:id="sortChoiceBox" maxWidth="1.7976931348623157E308" minWidth="50.0" prefHeight="30.0" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" />
-                                <Label text="Vodičské oprávnenia:" GridPane.columnIndex="3">
-                                    <font>
-                                        <Font size="18.0" />
-                                    </font>
-                                </Label>
-                                <TextField fx:id="drivingLicencesTextField" prefHeight="30.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                                    <font>
-                                        <Font size="16.0" />
-                                    </font>
-                                </TextField>
                                 <Button fx:id="filterButton" mnemonicParsing="false" onAction="#onUseFilters" styleClass="cancelButton" text="Použiť filtre" GridPane.columnIndex="4" GridPane.rowIndex="1">
                                     <font>
                                         <Font size="14.0" />
@@ -219,14 +209,6 @@
                                 </HBox>
                             </children>
                         </GridPane>
-                        <Button fx:id="saveChangesButton" mnemonicParsing="false" onAction="#onSaveChanges" styleClass="okButton" text="Uložiť zmeny">
-                            <font>
-                                <Font size="24.0" />
-                            </font>
-                            <padding>
-                                <Insets bottom="3.0" left="20.0" right="20.0" top="3.0" />
-                            </padding>
-                        </Button>
                     </children>
                 </HBox>
             </children>

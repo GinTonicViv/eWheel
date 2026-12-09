@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import org.upjs.ewheel.FieldCheckerUtil;
+import org.upjs.ewheel.controllers.tripApproval.TripAction;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.addresses.Address;
 
@@ -80,23 +81,20 @@ public class TripManageController {
     }
 
     // Upon detial open trip status will determine what happens
-    public void setData(TripData tripData) {
-        switch (tripData.status()) {
-            case APPROVED -> {
-                sceneLabel.setText("Prehľad povoleného výjazdu");
+    public void setData(TripData tripData, TripAction tripAction) {
+        switch (tripAction) {
+            case READ -> {
+                sceneLabel.setText(switch (tripData.status()) {
+                    case APPROVED -> "Prehľad povoleného výjazdu";
+                    case DENIED -> "Prehľad zrušeného výjazdu";
+                    case PENDING -> "Prehľad výjazdu čakajúceho na schválenie";
+                });
                 fillData(tripData);
                 deactivateFields(0.8);
                 saveButton.setDisable(true);
                 saveButton.setVisible(false);
             }
-            case DENIED -> {
-                sceneLabel.setText("Prehľad zrušeného výjazdu");
-                fillData(tripData);
-                deactivateFields(0.8);
-                saveButton.setDisable(true);
-                saveButton.setVisible(false);
-            }
-            case PENDING -> {
+            case EDIT -> {
                 sceneLabel.setText("Úprava výjazdu");
                 fillData(tripData);
                 saveButton.setText("Uložiť zmeny");

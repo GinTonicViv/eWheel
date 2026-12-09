@@ -1,44 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
-<HBox xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="35.0"
-      prefWidth="1000.0" xmlns="http://javafx.com/javafx/21"
-      fx:controller="org.upjs.ewheel.controllers.tripBook.TripBookItemController">
+<?import javafx.scene.text.*?>
+
+<HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="35.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.tripBook.TripBookItemController">
     <children>
         <GridPane hgap="10.0" HBox.hgrow="ALWAYS">
             <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0"/>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0"/>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0"/>
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" prefWidth="100.0"/>
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="-Infinity" minWidth="-Infinity"
-                                   prefWidth="35.0"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="12.0" prefWidth="100.0" />
+            <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" minWidth="10.0" percentWidth="15.0" prefWidth="100.0" />
+                <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" prefWidth="100.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="35.0" minWidth="-Infinity" prefWidth="35.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="35.0" vgrow="ALWAYS"/>
+                <RowConstraints minHeight="-Infinity" prefHeight="35.0" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
-                <Label fx:id="requestTimeLabel" text="\$requestTiimeCreation">
+                <Label fx:id="requestDateLabel" text="\$requestDate" GridPane.columnIndex="2">
                     <font>
-                        <Font size="14.0"/>
+                        <Font size="14.0" />
                     </font>
                 </Label>
                 <Label fx:id="vehicleModelLabel" text="\$car" GridPane.columnIndex="1">
                     <font>
-                        <Font size="14.0"/>
+                        <Font size="14.0" />
                     </font>
                 </Label>
-                <Label fx:id="userFullNameLabel" text="\$employeeFullName" GridPane.columnIndex="2">
+                <Label fx:id="userFullNameLabel" text="\$employeeFullName">
                     <font>
-                        <Font size="14.0"/>
+                        <Font size="14.0" />
                     </font>
                 </Label>
-                <ImageView fx:id="approvalIcon" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true"
-                           preserveRatio="true" GridPane.columnIndex="4"/>
-                <Label GridPane.columnIndex="3"/>
+                <ImageView fx:id="approvalIcon" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" />
+                <Label fx:id="destAddressLabel" text="\$destAddress" GridPane.columnIndex="4" />
+            <Label fx:id="tripReasonLabel" text="\$reason" GridPane.columnIndex="3">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
             </children>
         </GridPane>
     </children>

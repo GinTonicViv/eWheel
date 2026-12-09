@@ -10,4 +10,8 @@ public record Address(
         String zip,
         Region region
 ) {
+    @Override
+    public String toString() {
+        return street + " " + number + ", " + city + ", " + zip;
+    }
 };

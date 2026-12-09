@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.users.Role;
 
 /**
@@ -14,7 +15,7 @@ import org.upjs.ewheel.users.Role;
 public class EWheelUserSecurityService implements UserDetailsService {
 
     private static final String SELECT_BY_EMAIL =
-            "SELECT is_active, email, password, role FROM user WHERE email = ?";
+            "SELECT uuid, is_active, email, password, role FROM user WHERE email = ?";
 
     private final JdbcOperations jdbcOperations;
 
@@ -22,7 +23,9 @@ public class EWheelUserSecurityService implements UserDetailsService {
             rs.getBoolean("is_active"),
             rs.getString("email"),
             rs.getString("password"),
-            Role.fromDatabase(rs.getString("role")));
+            Role.fromDatabase(rs.getString("role")),
+            UuidUtil.toUuid(rs.getBytes("uuid"))
+    );
 
     public EWheelUserSecurityService(JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;

@@ -53,8 +53,16 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
 
     }
 
+
+
     @Override
     public DrivingLicenseRights reactivate(UUID id) {
         return null;
+    }
+
+    @Override
+    public void removeForUser(UUID id) {
+        String sql = "DELETE FROM driving_licence_rights WHERE user_id = ?";
+        jdbc.update(sql, UuidUtil.toBytes(id));
     }
 }

@@ -153,7 +153,11 @@ public class UserAdministrationController {
 
     @FXML
     void onSearch(MouseEvent event) {
-        // TODO: textove vyhladavanie (meno) - UsersDao zatial nepodporuje text filter
+        if(userSearchTextField.getText().isEmpty()) {
+            loadPage();
+        }else{
+            usersData.setAll(usersDao.searchUser(userSearchTextField.getText()));
+        }
     }
 
     @FXML
@@ -173,11 +177,6 @@ public class UserAdministrationController {
         }
     }
 
-    @FXML
-    void onSaveChanges(ActionEvent actionEvent) {
-        // TODO: ulozenie zmien
-    }
-
     void openUserDetails(UserData userData) {
         try {
             var loader =  new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/userDetails.fxml"));
@@ -191,6 +190,7 @@ public class UserAdministrationController {
             stage.setResizable(false);
             stage.setScene(new Scene(root));
             stage.showAndWait();
+            loadPage();
 
         } catch (IOException e) {
             throw new RuntimeException(e);

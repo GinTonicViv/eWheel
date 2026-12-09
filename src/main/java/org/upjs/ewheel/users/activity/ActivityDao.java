@@ -18,9 +18,5 @@ public interface ActivityDao {
 
     List<Activity> findByActivityStatus(ActivityStatus activityStatus);
 
-    List<Activity> findAll();
-
-    void deactivate(UUID id);
-
-    Activity reactivate(UUID id);
+    List<Activity> findAll(Integer limit,  Integer offset, UUID user_id);
 }

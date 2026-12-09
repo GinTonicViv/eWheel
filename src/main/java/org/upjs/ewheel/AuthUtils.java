@@ -4,6 +4,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.upjs.ewheel.controllers.login.auth.Principal;
 import org.upjs.ewheel.users.Role;
 
+import java.util.UUID;
+
 public final class AuthUtils {
 
     private AuthUtils() {}
@@ -21,6 +23,10 @@ public final class AuthUtils {
 
     public static String getUsername() {
         return getPrincipal().getUsername();
+    }
+
+    public static UUID getUUID() {
+        return getPrincipal().getUUID();
     }
 
     public static boolean hasRole(Role role) {

@@ -9,6 +9,8 @@ import org.upjs.ewheel.trips.MysqlTripsDao;
 import org.upjs.ewheel.trips.TripsDao;
 import org.upjs.ewheel.users.MysqlUsersDao;
 import org.upjs.ewheel.users.UsersDao;
+import org.upjs.ewheel.users.activity.ActivityDao;
+import org.upjs.ewheel.users.activity.MysqlActivityDao;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
 import org.upjs.ewheel.users.driving_licence_rights.MysqlDrivingLicenceRightsDao;
 import org.upjs.ewheel.vehicles.MysqlVehiclesDao;
@@ -21,6 +23,7 @@ public enum DaoFactory {
     private UsersDao usersDao;
     private DrivingLicenceRightsDao drivingLicenseRightsDao;
     private AuthenticationManager authenticationManager;
+    private ActivityDao activityDao;
 
     private JdbcTemplate jdbcOperations;
 
@@ -62,6 +65,13 @@ public enum DaoFactory {
 
         return usersDao;
     }
+
+    public ActivityDao getActivityDao() {
+        if(activityDao == null) {
+            activityDao = new MysqlActivityDao(getJdbcOperations());
+        }
+        return activityDao;
+    };
 
     public DrivingLicenceRightsDao getDrivingLicenseRightsDao() {
         if (drivingLicenseRightsDao == null) {

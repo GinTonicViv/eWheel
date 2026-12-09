@@ -8,11 +8,12 @@ import org.upjs.ewheel.users.Role;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Authenticated principal loaded from the users table.
  */
-public record Principal(boolean is_active, String email, @Nullable String passwordHash, Role role) implements UserDetails {
+public record Principal(boolean is_active, String email, @Nullable String passwordHash, Role role, UUID uuid) implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -25,6 +26,10 @@ public record Principal(boolean is_active, String email, @Nullable String passwo
     @Override
     public @Nullable String getPassword() {
         return this.passwordHash;
+    }
+
+    public UUID getUUID(){
+        return uuid;
     }
 
     @Override

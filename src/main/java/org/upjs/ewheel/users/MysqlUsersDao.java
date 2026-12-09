@@ -1,6 +1,8 @@
 package org.upjs.ewheel.users;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsRowMapper;
@@ -18,6 +20,7 @@ import java.util.UUID;
 public class MysqlUsersDao implements UsersDao {
 
     private JdbcTemplate jdbc;
+    private final PasswordEncoder encoder = new BCryptPasswordEncoder();
 
     public MysqlUsersDao(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
@@ -26,15 +29,21 @@ public class MysqlUsersDao implements UsersDao {
     @Override
     public User create(User user) {
         String sql = "INSERT INTO `user`(`uuid`, `email`, `name`, `last_name`, `role`, `password`, `is_active`, `birthdate`, `created_at`) VALUES (?, ?, ?, ?, ?, ?, ?, ?,?)";
-
-        jdbc.update(sql, UuidUtil.toBytes(user.uuid()), user.email(), user.name(), user.last_name(), user.role().name(), user.password(), true, user.birthdate(), new Timestamp(System.currentTimeMillis()));
-
+        jdbc.update(sql, UuidUtil.toBytes(user.uuid()), user.email(), user.name(), user.last_name(), user.role().name(), encoder.encode(user.password()), true, user.birthdate(), new Timestamp(System.currentTimeMillis()));
         return null;
     }
 
     @Override
     public User update(User user) {
+        String sql = "UPDATE user SET email = ?, name = ?, last_name = ?, role = ?, is_active = ?, birthdate = ? WHERE uuid = ?";
+        jdbc.update(sql, user.email(), user.name(), user.last_name(), user.role().name(), user.is_active(), user.birthdate(), UuidUtil.toBytes(user.uuid()));
         return null;
+    }
+
+    @Override
+    public void resetPassword(UUID user_id, String password){
+        String sql = "UPDATE user SET password = ? WHERE uuid = ?";
+        jdbc.update(sql, encoder.encode(password), UuidUtil.toBytes(user_id));
     }
 
     @Override
@@ -82,8 +91,11 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public List<User> searchUser(String query) {
-        return List.of();
+    public List<UserData> searchUser(String query) {
+        String sql = "SELECT * FROM User WHERE name LIKE ? OR last_name LIKE ?";
+        String like = "%" + query + "%";
+        List<UserData> users = jdbc.query(sql, new UserDataRowMapper(), like, like);
+        return new ArrayList<>(users);
     }
 
     @Override

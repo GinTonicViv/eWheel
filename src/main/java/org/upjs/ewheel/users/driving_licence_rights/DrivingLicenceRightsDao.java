@@ -23,4 +23,6 @@ public interface DrivingLicenceRightsDao {
 
     DrivingLicenseRights reactivate(UUID id);
 
+    void removeForUser(UUID id);
+
 }

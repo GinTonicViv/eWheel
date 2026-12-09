@@ -15,6 +15,8 @@ public interface UsersDao {
 
     User findByEmail(String email);
 
+    void resetPassword(UUID user_id, String password);
+
     List<User> findByFullName(String firstName, String lastName);
 
     List<User> findByFirstName(String firstName);
@@ -23,7 +25,7 @@ public interface UsersDao {
 
     List<User> findByRole(Role role);
 
-    List<User> searchUser(String query);
+    List<UserData> searchUser(String query);
 
     List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort);
 

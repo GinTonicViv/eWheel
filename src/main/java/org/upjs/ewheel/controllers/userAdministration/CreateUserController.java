@@ -11,16 +11,23 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.controlsfx.control.CheckComboBox;
+import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.controllers.login.auth.Principal;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.User;
 import org.upjs.ewheel.users.UsersDao;
+import org.upjs.ewheel.users.activity.Activity;
+import org.upjs.ewheel.users.activity.ActivityDao;
+import org.upjs.ewheel.users.activity.ActivityStatus;
 import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 
 import java.net.URL;
 import java.sql.Date;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.UUID;
@@ -29,6 +36,7 @@ public class CreateUserController {
 
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
     private final DrivingLicenceRightsDao drivingLicenceRightsDao = DaoFactory.INSTANCE.getDrivingLicenseRightsDao();
+    private final ActivityDao activityDao = DaoFactory.INSTANCE.getActivityDao();
 
     @FXML
     private ResourceBundle resources;
@@ -104,8 +112,12 @@ public class CreateUserController {
             drivingLicenceRightsDao.create(new DrivingLicenseRights(UUID.randomUUID(), licenceCategory, generatedUUID));
         }
 
+        Activity logActivity = new Activity(UUID.randomUUID(), "Vytvorenie noveho usera:" + nameTextField.getText(), AuthUtils.getUUID(), ActivityStatus.CREATED.name(), Timestamp.valueOf(LocalDateTime.now()));
+        activityDao.create(logActivity);
+
         Stage stage = (Stage) addUserButton.getScene().getWindow();
         stage.close();
+
     }
 
     //zdroj: Stackoverflow

@@ -6,6 +6,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
+<?import org.controlsfx.control.CheckComboBox?>
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" stylesheets="@../css/dashboardMain.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.userAdministration.UserManageController">
     <children>
         <Label fx:id="userNameLabel" text="\$userFullName">
@@ -97,7 +98,7 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <ComboBox fx:id="drivingLicenceComboBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <CheckComboBox fx:id="drivingLicenceComboBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             </children>
         </GridPane>
         <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefWidth="200.0" VBox.vgrow="NEVER">

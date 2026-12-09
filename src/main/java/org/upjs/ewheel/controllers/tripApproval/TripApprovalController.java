@@ -43,7 +43,7 @@ public class TripApprovalController {
     private ObservableList<VehicleData> vehiclesData = FXCollections.observableArrayList();
 
     // paging
-    private Integer limit = 20;
+    private Integer limit = 10;
     private Integer offset = 0;
     private Integer page = 1;
     private int allRecords = 0;

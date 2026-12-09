@@ -177,8 +177,13 @@ public class MysqlTripsDao implements TripsDao {
 
     public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM Business_Trip AS bt " +
-                "JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE UPPER(bt.status) = 'PENDING'");
+                "JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE 1=1");
         List<Object> args = new ArrayList<>();
+        if (status != null) {
+            sql.append(" AND UPPER(bt.status) = ? ");
+            args.add(status.name());
+        }
+
         if (userId != null) {
             sql.append(" AND bt.user_id = ? ");
             args.add(UuidUtil.toBytes(userId));

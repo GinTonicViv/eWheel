@@ -11,7 +11,7 @@ public class DrivingLicenceRightsRowMapper implements RowMapper<DrivingLicenseRi
     public DrivingLicenseRights mapRow(ResultSet rs, int rowNum) throws SQLException {
         return new DrivingLicenseRights(
                 UuidUtil.toUuid(rs.getBytes("uuid")),
-                LicenceCategory.fromDatabase(rs.getString("licenceCategory")),
+                LicenceCategory.fromDatabase(rs.getString("category")),
                 UuidUtil.toUuid(rs.getBytes("user_id"))
         );
     }

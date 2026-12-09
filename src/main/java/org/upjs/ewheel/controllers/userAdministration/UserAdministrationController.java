@@ -29,7 +29,7 @@ public class UserAdministrationController {
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
     private ObservableList<UserData> usersData = FXCollections.observableArrayList();
 
-    private Integer limit = 20;
+    private Integer limit = 10;
     private Integer offset = 0;
     private Integer page = 1;
     private int allRecords = 0;

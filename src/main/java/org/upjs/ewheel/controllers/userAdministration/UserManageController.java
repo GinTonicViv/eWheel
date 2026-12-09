@@ -1,23 +1,34 @@
 package org.upjs.ewheel.controllers.userAdministration;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.SVGPath;
 import javafx.util.converter.LocalDateStringConverter;
+import org.controlsfx.control.CheckComboBox;
+import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.UserData;
+import org.upjs.ewheel.users.UsersDao;
+import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
+import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.w3c.dom.Text;
 
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class UserManageController {
     private final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
+    private final DrivingLicenceRightsDao drivingLicenceRightsDao = DaoFactory.INSTANCE.getDrivingLicenseRightsDao();
+
     @FXML
     private TextField emailTextField;
 
@@ -43,7 +54,7 @@ public class UserManageController {
     private ChoiceBox<Role> roleChoiceBox;
 
     @FXML
-    private ComboBox<LicenceCategory> drivingLicenceComboBox;
+    private CheckComboBox<LicenceCategory> drivingLicenceComboBox;
 
     @FXML
     private CheckBox isActiveCheckBox;
@@ -70,7 +81,7 @@ public class UserManageController {
     void initialize() {
         birthdateDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMAT, DATE_FORMAT));
 
-        drivingLicenceComboBox.setItems(FXCollections.observableArrayList(LicenceCategory.values()));
+        drivingLicenceComboBox.getItems().setAll(FXCollections.observableArrayList(LicenceCategory.values()));
         roleChoiceBox.setItems(FXCollections.observableArrayList(Role.values()));
 
         errorMessage.setVisible(false);
@@ -97,6 +108,13 @@ public class UserManageController {
         roleChoiceBox.setValue(userData.role());
         isActiveCheckBox.setSelected(userData.is_active());
         emailTextField.setText(userData.email());
+        drivingLicenceComboBox.getItems().setAll(LicenceCategory.values());
+        List<DrivingLicenseRights> drivingLicenseRights = drivingLicenceRightsDao.findUsersRights(userData.uuid());
+        List<LicenceCategory> licenceCategories = new ArrayList<>();
+        for (DrivingLicenseRights dlr : drivingLicenseRights) {
+            licenceCategories.add(dlr.licenceCategory());
+        }
+        licenceCategories.forEach(drivingLicenceComboBox.getCheckModel()::check);
     }
 }
 

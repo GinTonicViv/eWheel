@@ -30,7 +30,7 @@ public class VehicleAdministrationController {
     private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
     private ObservableList<VehicleData> vehiclesData = FXCollections.observableArrayList();
 
-    private Integer limit = 20;
+    private Integer limit = 10;
     private Integer offset = 0;
     private Integer page = 1;
     private int allRecords = 0;

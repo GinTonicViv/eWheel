@@ -111,16 +111,17 @@ public class UserAdministrationController {
         Role selectedRole = userChoiceBox.getValue();
         LicenceCategory selectedLicenceCategory = vehicleChoiceBox.getValue();
         Sorting selectedSort = sortChoiceBox.getValue();
+        String searchQuery = userSearchTextField.getText();
 
         // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
-        allRecords = usersDao.countAll(selectedRole, selectedLicenceCategory, selectedSort);
+        allRecords = usersDao.countAll(selectedRole, selectedLicenceCategory, selectedSort,  searchQuery);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
         // po zmene filtra nesmie strana presiahnut pocet stran
         page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
 
-        usersData.setAll(usersDao.findAll(limit, offset, selectedRole, selectedLicenceCategory, selectedSort));
+        usersData.setAll(usersDao.findAll(limit, offset, selectedRole, selectedLicenceCategory, selectedSort,  searchQuery));
 
         currentPage.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));
@@ -153,10 +154,8 @@ public class UserAdministrationController {
 
     @FXML
     void onSearch(MouseEvent event) {
-        if(userSearchTextField.getText().isEmpty()) {
+        if(!userSearchTextField.getText().isEmpty()) {
             loadPage();
-        }else{
-            usersData.setAll(usersDao.searchUser(userSearchTextField.getText()));
         }
     }
 

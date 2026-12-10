@@ -91,7 +91,7 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public List<UserData> searchUser(String query) {
+    public List<UserData> searchUser(Integer limit, Integer offset, String query) {
         String sql = "SELECT * FROM User WHERE name LIKE ? OR last_name LIKE ?";
         String like = "%" + query + "%";
         List<UserData> users = jdbc.query(sql, new UserDataRowMapper(), like, like);
@@ -99,7 +99,7 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort) {
+    public List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort, String query) {
         StringBuilder sql = new StringBuilder("SELECT * FROM User WHERE 1=1");
         List<Object> params = new ArrayList<>();
         if(role != null) {
@@ -110,6 +110,14 @@ public class MysqlUsersDao implements UsersDao {
             sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE licenceCategory = ?)");
             params.add(licenceCategory.name());
         }
+
+        if(query != null && !query.isEmpty()){
+            query = "%" + query + "%";
+            params.add(query);
+            params.add(query);
+            sql.append(" AND name LIKE ? OR last_name LIKE ? ");
+        }
+
         if (sort != null) {
             if (sort.equals(Sorting.DESC)) {
                 sql.append(" ORDER BY last_name DESC, name DESC");
@@ -167,7 +175,7 @@ public class MysqlUsersDao implements UsersDao {
     }
 
     @Override
-    public int countAll(Role role, LicenceCategory licenceCategory, Sorting sort) {
+    public int countAll(Role role, LicenceCategory licenceCategory, Sorting sort, String query) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM User WHERE 1=1");
         List<Object> params = new ArrayList<>();
 
@@ -179,6 +187,13 @@ public class MysqlUsersDao implements UsersDao {
         if(licenceCategory != null) {
             sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE licenceCategory = ?)");
             params.add(licenceCategory.name());
+        }
+
+        if(!query.isEmpty()){
+            query = "%" + query + "%";
+            params.add(query);
+            params.add(query);
+            sql.append(" AND name LIKE ? OR last_name LIKE ? ");
         }
 
         int countOfUsers = jdbc.queryForObject(sql.toString(), Integer.class, params.toArray());

@@ -86,7 +86,8 @@ public class TripBookController {
 
     @FXML
     void onSearch(MouseEvent event) {
-
+        page = 1;
+        loadPage();
     }
 
     @FXML
@@ -97,7 +98,7 @@ public class TripBookController {
         LocalDate selectedTo = DateToDatePicker.getValue();
         TripStatus selectedStatus = statusChoiceBox.getValue();
 
-        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo));
+        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo, tripBookSearchTextField.getText()));
         tripsListView.setItems(tripsData);
     }
 
@@ -124,7 +125,7 @@ public class TripBookController {
                 return null;
             }
         });
-        usersData.setAll(usersDao.findAll(null, null, null, null, null));
+        usersData.setAll(usersDao.findAll(null, null, null, null, null, null));
         userChoiceBox.setItems(usersData);
 
         //inicializacie select vozidla
@@ -139,7 +140,7 @@ public class TripBookController {
                 return null;
             }
         });
-        vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null));
+        vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null, null));
         vehicleChoiceBox.setItems(vehiclesData);
 
         statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
@@ -176,15 +177,16 @@ public class TripBookController {
         LocalDate selectedFrom = dateFromDatePicker.getValue();
         LocalDate selectedTo = DateToDatePicker.getValue();
         TripStatus selectedStatus = statusChoiceBox.getValue();
+        String query = tripBookSearchTextField.getText();
 
-        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo);
+        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo, query);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
         // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
         page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
 
-        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo));
+        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo, tripBookSearchTextField.getText()));
 
         currentPage.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));

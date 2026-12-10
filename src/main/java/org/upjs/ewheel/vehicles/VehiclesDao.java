@@ -20,11 +20,11 @@ public interface VehiclesDao {
 
     List<VehicleData> searchVehicle(String query);
 
-    List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, Sorting sort);
+    List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, Sorting sort, String query);
 
     void deactivate(UUID id);
 
     Vehicle reactivate(UUID id);
 
-    int countAll(VehicleCategory vehicleCategory, ContractType contractType, Sorting sort);
+    int countAll(VehicleCategory vehicleCategory, ContractType contractType, Sorting sort,  String query);
 }

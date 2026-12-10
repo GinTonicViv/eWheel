@@ -25,13 +25,13 @@ public interface UsersDao {
 
     List<User> findByRole(Role role);
 
-    List<UserData> searchUser(String query);
+    List<UserData> searchUser(Integer limit, Integer offset, String query);
 
-    List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort);
+    List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort, String query);
 
     void deactivate(UUID id);
 
     User reactivate(UUID id);
 
-    int countAll(Role role, LicenceCategory licenceCategory, Sorting sort);
+    int countAll(Role role, LicenceCategory licenceCategory, Sorting sort, String query);
 }

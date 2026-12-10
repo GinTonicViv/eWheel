@@ -29,7 +29,7 @@
                         <Insets />
                     </HBox.margin>
                 </TextField>
-                <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="35.0" prefWidth="35.0">
+                <StackPane fx:id="searchButton" maxHeight="-Infinity" maxWidth="-Infinity" onMouseClicked="#onSearch" prefHeight="35.0" prefWidth="35.0">
                     <children>
                         <SVGPath content="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6" styleClass="searchIcon" />
                     </children>

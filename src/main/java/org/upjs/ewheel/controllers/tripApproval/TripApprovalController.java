@@ -65,6 +65,9 @@ public class TripApprovalController {
     private Label pageCount;
 
     @FXML
+    private TextField approvalSearchTextField;
+
+    @FXML
     private ListView<TripData> tripsListView;
 
     @FXML
@@ -105,7 +108,7 @@ public class TripApprovalController {
                 return null;
             }
         });
-        usersData.setAll(usersDao.findAll(null, null, null, null, null));
+        usersData.setAll(usersDao.findAll(null, null, null, null, null, null));
         userChoiceBox.setItems(usersData);
 
         //inicializacie select vozidla
@@ -120,7 +123,7 @@ public class TripApprovalController {
                 return null;
             }
         });
-        vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null));
+        vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null, null));
         vehicleChoiceBox.setItems(vehiclesData);
 
         //prve nacitanie dat a stranokovania (az po naplneni choiceboxov)
@@ -133,19 +136,20 @@ public class TripApprovalController {
         UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
         LocalDate selectedFrom = dateFromDatePicker.getValue();
         LocalDate selectedTo = dateToDatePicker.getValue();
+        String query = approvalSearchTextField.getText();
 
         //TODO tripStatus choice box filter
 
         // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
         // (status = null, listTripRequests aj countAll filtruju na 'pending')
-        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo);
+        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo, query);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
         // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
         page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
 
-        tripsData.setAll(tripsDao.listTripRequests(limit, offset, selectedUser, selectedVehicle, selectedFrom, selectedTo));
+        tripsData.setAll(tripsDao.listTripRequests(limit, offset, selectedUser, selectedVehicle, selectedFrom, selectedTo, query));
 
         currPageNum.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));
@@ -178,7 +182,7 @@ public class TripApprovalController {
 
     @FXML
     void onSearch(MouseEvent event) {
-        // TODO: textove vyhladavanie (zamestnanec, model auta) - TripsDao zatial nepodporuje text filter
+        loadPage();
     }
 
     void openTripDetails(TripData tripData) {

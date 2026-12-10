@@ -19,7 +19,7 @@ public interface TripsDao {
 
     List<Trip> findByStatus(TripStatus tripStatus, Integer limit, Integer offset);
 
-    List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to);
+    List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to, String query);
 
     List<Trip> searchTrips(String query, Integer limit, Integer offset);
 
@@ -31,8 +31,8 @@ public interface TripsDao {
 
     public List<Trip> listCarTrips(Integer limit, UUID id);
 
-    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to);
+    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to, String query);
 
-    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to);
+    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to,  String query);
 
 }

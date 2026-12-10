@@ -53,8 +53,6 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
 
     }
 
-
-
     @Override
     public DrivingLicenseRights reactivate(UUID id) {
         return null;

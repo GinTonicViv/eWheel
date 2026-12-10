@@ -43,6 +43,9 @@ public class VehicleAdministrationController {
     private Button addVehicleButton;
 
     @FXML
+    private StackPane searchButton;
+
+    @FXML
     private URL location;
 
     @FXML
@@ -95,16 +98,23 @@ public class VehicleAdministrationController {
 
     @FXML
     void onNextPage(MouseEvent event) {
-
+        page++;
+        loadPage();
     }
 
     @FXML
     void onPreviousPage(MouseEvent event) {
-
+        page--;
+        loadPage();
     }
 
     @FXML
     void onUseFilters(ActionEvent actionEvent) {
+        loadPage();
+    }
+
+    @FXML
+    void onSearch(MouseEvent event) {
         loadPage();
     }
 
@@ -133,17 +143,18 @@ public class VehicleAdministrationController {
         VehicleCategory selectedVehicleCategory = categoryChoiceBox.getSelectionModel().getSelectedItem();
         ContractType selectedContractType = ownershipChoiceBox.getSelectionModel().getSelectedItem();
         Sorting selectedSort = sortChoiceBox.getSelectionModel().getSelectedItem();
+        String query = vehicleSearchTextField.getText();
 
         // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
         // (status = null, listTripRequests aj countAll filtruju na 'pending')
-        allRecords = vehiclesDao.countAll(selectedVehicleCategory, selectedContractType, selectedSort);
+        allRecords = vehiclesDao.countAll(selectedVehicleCategory, selectedContractType, selectedSort, query);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
         // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
         page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
 
-        vehiclesData.setAll(vehiclesDao.findAll(limit, offset, selectedVehicleCategory, selectedContractType, selectedSort));
+        vehiclesData.setAll(vehiclesDao.findAll(limit, offset, selectedVehicleCategory, selectedContractType, selectedSort, query));
 
         currentPage.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));

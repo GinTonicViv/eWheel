@@ -106,7 +106,7 @@ public class DashboardController {
                 return null;
             }
         });
-        vehicles.setAll(vehiclesDao.findAll(null, null, null, null, null));
+        vehicles.setAll(vehiclesDao.findAll(null, null, null, null, null, null));
         selectCar.setItems(vehicles);
         selectCar.getSelectionModel().selectedItemProperty().addListener((obs, old, v) -> showVehicle(v));
 

@@ -70,7 +70,7 @@ public class MysqlTripsDao implements TripsDao {
     }
 
     @Override
-    public List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
+    public List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to, String query) {
         StringBuilder sql = new StringBuilder(SELECT_TRIP_DATA).append("WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
@@ -98,6 +98,14 @@ public class MysqlTripsDao implements TripsDao {
             sql.append(" AND bt.start_date <= ? ");
             args.add(to);
         }
+        if (query != null && !query.isEmpty()) {
+            query = "%" + query + "%";
+            sql.append(" AND (CONCAT(u.name, ' ', u.last_name) LIKE ? OR v.name LIKE ? OR v.licence_plate LIKE ?) ");
+            args.add(query);
+            args.add(query);
+            args.add(query);
+        }
+
         sql.append(" ORDER BY start_date DESC LIMIT ?,?");
         args.add(offset);
         args.add(limit);
@@ -142,7 +150,7 @@ public class MysqlTripsDao implements TripsDao {
     }
 
     @Override
-    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to) {
+    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to, String query) {
         StringBuilder sql = new StringBuilder(SELECT_TRIP_DATA).append("WHERE 1=1");
         List<Object> args = new ArrayList<>();
         if (userID != null) {
@@ -164,6 +172,14 @@ public class MysqlTripsDao implements TripsDao {
             sql.append(" AND bt.start_date <= ? ");
             args.add(to);
         }
+        if (query != null && !query.isEmpty()) {
+            query = "%" + query + "%";
+            sql.append(" AND (CONCAT(u.name, ' ', u.last_name) LIKE ? OR v.name LIKE ? OR v.licence_plate LIKE ?) ");
+            args.add(query);
+            args.add(query);
+            args.add(query);
+        }
+
         sql.append(" ORDER BY start_date DESC LIMIT ?,?");
         args.add(offset);
         args.add(limit);
@@ -175,7 +191,7 @@ public class MysqlTripsDao implements TripsDao {
         return new ArrayList<>(trips);
     }
 
-    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to) {
+    public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to,  String query) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM Business_Trip AS bt " +
                 "JOIN User AS u ON u.uuid = bt.user_id JOIN Vehicle AS v ON v.uuid = bt.vehicle_id WHERE 1=1");
         List<Object> args = new ArrayList<>();
@@ -203,6 +219,15 @@ public class MysqlTripsDao implements TripsDao {
             sql.append(" AND bt.start_date <= ? ");
             args.add(to);
         }
+
+        if (query != null && !query.isEmpty()) {
+            query = "%" + query + "%";
+            sql.append(" AND (CONCAT(u.name, ' ', u.last_name) LIKE ? OR v.name LIKE ? OR v.licence_plate LIKE ?) ");
+            args.add(query);
+            args.add(query);
+            args.add(query);
+        }
+
         int pocet = jdbc.queryForObject(sql.toString(), Integer.class, args.toArray());
         return pocet != 0 ? pocet : 0;
     }

@@ -49,11 +49,14 @@ public class MysqlVehiclesDao implements VehiclesDao {
 
     @Override
     public List<VehicleData> searchVehicle(String query) {
-        return List.of();
+        String sql = "SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE v.name LIKE ? OR v.licence_plate LIKE ?";
+        query = "%" + query + "%";
+        List<VehicleData> vehicleData = jdbc.query(sql, new VehicleDataRowMapper(), query, query);
+        return new ArrayList<>(vehicleData);
     }
 
     @Override
-    public List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, Sorting sort) {
+    public List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, Sorting sort, String query) {
         StringBuilder sql = new StringBuilder("SELECT v.*, (SELECT COUNT(*) FROM Business_Trip AS bt  WHERE bt.vehicle_id = v.uuid) AS trips_count, vc.contract_type AS contract_type FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
@@ -65,6 +68,13 @@ public class MysqlVehiclesDao implements VehiclesDao {
         if (contractType != null) {
             args.add(contractType.name());
             sql.append(" AND vc.contract_type = ? ");
+        }
+
+        if (query != null && !query.isEmpty()) {
+            query = "%" + query + "%";
+            args.add(query);
+            args.add(query);
+            sql.append(" AND (v.name LIKE ? OR v.licence_plate LIKE ?) ");
         }
 
         if (sort != null) {
@@ -102,7 +112,7 @@ public class MysqlVehiclesDao implements VehiclesDao {
     }
 
     @Override
-    public int countAll(VehicleCategory vehicleCategory, ContractType contractType, Sorting sort) {
+    public int countAll(VehicleCategory vehicleCategory, ContractType contractType, Sorting sort,  String query) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(DISTINCT v.uuid) FROM Vehicle AS v LEFT JOIN Vehicle_Contract AS vc ON vc.Vehicle_id = v.uuid WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
@@ -114,6 +124,13 @@ public class MysqlVehiclesDao implements VehiclesDao {
         if (contractType != null) {
             args.add(contractType.name());
             sql.append(" AND vc.contract_type = ? ");
+        }
+
+        if (query != null && !query.isEmpty()) {
+            query = "%" + query + "%";
+            args.add(query);
+            args.add(query);
+            sql.append(" AND (v.name LIKE ? OR v.licence_plate LIKE ?) ");
         }
 
         if (sort != null) {

@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS `Activity_Logging`
     `uuid`       BINARY(16)   NOT NULL UNIQUE,
     `body`       VARCHAR(255) NOT NULL,
     `user_id`    BINARY(16)   NOT NULL,
-    `status`     VARCHAR(50)  NOT NULL,
+    `status`     ENUM('LOGIN', 'CREATED', 'APPROVED', 'DENIED', 'UPDATED')  NOT NULL,
     `created_at` TIMESTAMP    NOT NULL,
     PRIMARY KEY (`uuid`)
 );

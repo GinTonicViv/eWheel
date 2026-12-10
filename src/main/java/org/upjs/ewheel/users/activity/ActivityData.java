@@ -7,6 +7,7 @@ import java.util.UUID;
 
 public record ActivityData(
         UUID uuid,
+        UUID user_id,
         String user_full_name,
         Role user_role,
         LocalDateTime created_at,

@@ -166,6 +166,8 @@ public class VehicleManageController {
         licencePlateTextField.setText(vehicleData.licencePlate());
         vehicleCategoryTextField.setText(vehicleData.category().toString());
         currentKm.setText(vehicleData.kilometers().toPlainString());
+
+        // TODO pass vehiclesql dao in order to get latest info for these 4 fields
         lastSTK.setText(vehicleData.lastStk().format(DATE_FORMATER));
         //lastOilChnage.setText();
         nextOilChangeKm.setText(vehicleData.nextOilChangeKilometers().toPlainString());

@@ -1,6 +1,6 @@
 package org.upjs.ewheel.users.activity;
 
-import org.upjs.ewheel.users.User;
+import org.upjs.ewheel.vehicles.Sorting;
 
 import java.util.List;
 import java.util.UUID;
@@ -8,15 +8,18 @@ import java.util.UUID;
 public interface ActivityDao {
     Activity create(Activity activity);
 
-    Activity update(Activity activity);
-
     Activity findById(UUID id);
 
-    List<Activity> findByAction(String action);
+    List<ActivityData> findByStatus(List<ActivityStatus> actions, Sorting sorting);
 
-    List<Activity> findByUser(User user);
+    List<ActivityData> findByUser(List<UUID> users, Sorting sorting);
 
-    List<Activity> findByActivityStatus(ActivityStatus activityStatus);
+    List<ActivityData> findAll(Integer limit, Integer offset, List<UUID> users,
+                               List<ActivityStatus> actions, Sorting sorting);
 
-    List<Activity> findAll(Integer limit,  Integer offset, UUID user_id);
+    default int countAll() {
+        return countAll(List.of(), List.of());
+    }
+
+    int countAll(List<UUID> users, List<ActivityStatus> actions);
 }

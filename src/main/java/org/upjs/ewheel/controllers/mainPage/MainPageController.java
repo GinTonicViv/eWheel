@@ -22,8 +22,10 @@ import java.util.Objects;
 public class MainPageController {
 
     private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
+
     @FXML
     private StackPane contentPane;
+
     @FXML
     private StackPane dashboardButton;
 
@@ -38,6 +40,9 @@ public class MainPageController {
 
     @FXML
     private StackPane userAdministrationButton;
+
+    @FXML
+    private StackPane activitiesButton;
 
     @FXML
     private StackPane userIcon;
@@ -91,6 +96,11 @@ public class MainPageController {
         sceneNameTitle.setText("Správa používateľov");
     }
 
+    public void showActivities() {
+        setContent("activityReader.fxml");
+        sceneNameTitle.setText("Aktivity");
+    }
+
     // Handlery na vnútorných HBox-och; event konzumujeme, aby sa nespustil aj handler vonkajšieho StackPane
     @FXML
     void showDashboard(MouseEvent event) {
@@ -139,6 +149,11 @@ public class MainPageController {
     }
 
     @FXML
+    void onActivities(MouseEvent event) {
+        showActivities();
+    }
+
+    @FXML
     void initialize() {
         boolean isAdmin = AuthUtils.hasRole(Role.ADMIN);
 
@@ -147,6 +162,8 @@ public class MainPageController {
             tripsApprovalsButton.setVisible(false);
             vehicleAdministrationButton.setVisible(false);
             userAdministrationButton.setVisible(false);
+            activitiesButton.setVisible(false);
+            activitiesButton.setVisible(false);
         }
 
         fullNameLabel.setText(AuthUtils.getUsername());

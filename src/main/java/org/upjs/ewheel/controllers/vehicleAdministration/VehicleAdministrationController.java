@@ -82,6 +82,8 @@ public class VehicleAdministrationController {
             Stage dialog = new Stage();
             dialog.initOwner(addVehicleButton.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
             dialog.setTitle("Nové auto");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
@@ -160,9 +162,11 @@ public class VehicleAdministrationController {
             controller.setData(vehicleData);
 
             Stage dialog = new Stage();
-            dialog.initOwner(addVehicleButton.getScene().getWindow());
+            dialog.initOwner(vehicleListView.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
-            dialog.setTitle("Detialy Vozidla ");
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Detaily vozidla");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
             loadPage();

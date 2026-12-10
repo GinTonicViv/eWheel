@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import javafx.util.converter.LocalDateStringConverter;
@@ -191,11 +192,15 @@ public class TripApprovalController {
                 case PENDING ->   controller.setData(tripData, TripAction.EDIT);
             }
 
-            Stage stage = new Stage();
-            stage.setTitle("Detialy výjazdu");
-            stage.setResizable(false);
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
+            Stage dialog = new Stage();
+            dialog.initOwner(tripsListView.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Detaily výjazdu");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+            loadPage();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

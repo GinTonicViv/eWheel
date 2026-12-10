@@ -190,6 +190,8 @@ public class DashboardController {
             Stage dialog = new Stage();
             dialog.initOwner(addRequestButton.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
             dialog.setTitle("Nový výjazd");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();

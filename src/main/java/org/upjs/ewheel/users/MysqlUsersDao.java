@@ -142,7 +142,7 @@ public class MysqlUsersDao implements UsersDao {
         }
 
         String placeholders = String.join(", ", Collections.nCopies(userIds.size(), "?"));
-        String rightsSql = "SELECT * FROM driving_licence_rights WHERE user_id IN (" + placeholders + ") ORDER BY category";
+        String rightsSql = "SELECT * FROM driving_licence_rights WHERE user_id IN (" + placeholders + ") ORDER BY licenceCategory";
         List<DrivingLicenseRights> drivingLicenseRights = jdbc.query(rightsSql, new DrivingLicenceRightsRowMapper(), userIds.toArray());
 
         // prepisanie prazdneho listu z UserDataRowMapper
@@ -177,7 +177,7 @@ public class MysqlUsersDao implements UsersDao {
         }
 
         if(licenceCategory != null) {
-            sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE category = ?)");
+            sql.append(" AND uuid IN (SELECT user_id FROM driving_licence_rights WHERE licenceCategory = ?)");
             params.add(licenceCategory.name());
         }
 

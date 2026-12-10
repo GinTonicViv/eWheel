@@ -115,7 +115,7 @@ public class VehicleManageController {
         // save changes
         // MysqlContractDao
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/form/contractDetail.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/contractDetails.fxml"));
             Parent root = loader.load();
 
             ContractManageController controller = loader.getController();
@@ -123,14 +123,13 @@ public class VehicleManageController {
             controller.setData(contract);
 
             Stage dialog = new Stage();
-            dialog.setTitle("Detaily Kontraktu");
             dialog.initOwner(contractListView.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
-            dialog.setScene(new Scene(root));
-            dialog.setResizable(false);
             dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Detaily kontraktu");
+            dialog.setScene(new Scene(root));
             dialog.showAndWait();
-            //loadPage() of some sorts
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -141,7 +140,7 @@ public class VehicleManageController {
         // save changes
         // MysqlRepairDao
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/form/repairDetails.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/maintenanceDetails.fxml"));
             Parent root = loader.load();
 
             MaintenanceManageController controller = loader.getController();
@@ -149,14 +148,13 @@ public class VehicleManageController {
             controller.setData(repair);
 
             Stage dialog = new Stage();
-            dialog.setTitle("Detaily Servicu");
-            dialog.initOwner(contractListView.getScene().getWindow());
+            dialog.initOwner(maintenanceListView.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
-            dialog.setScene(new Scene(root));
-            dialog.setResizable(false);
             dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Detaily servisu");
+            dialog.setScene(new Scene(root));
             dialog.showAndWait();
-            //loadPage() of some sorts
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

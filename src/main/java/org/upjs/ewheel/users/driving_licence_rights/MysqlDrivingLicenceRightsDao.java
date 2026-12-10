@@ -17,7 +17,7 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
 
     @Override
     public void create(DrivingLicenseRights rights) {
-        String sql = "INSERT INTO driving_licence_rights (uuid, category, user_id) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO driving_licence_rights (uuid, licenceCategory, user_id) VALUES (?, ?, ?)";
         jdbc.update(sql, UuidUtil.toBytes(UUID.randomUUID()), rights.licenceCategory().name(), UuidUtil.toBytes(rights.user_id()));
     }
 

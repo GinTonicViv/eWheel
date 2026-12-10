@@ -11,6 +11,7 @@ import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
@@ -154,11 +155,15 @@ public class TripBookController {
             TripManageController controller = loader.getController();
             controller.setData(tripData, TripAction.READ);
 
-            Stage stage = new Stage();
-            stage.setTitle("Detaily výjazdu");
-            stage.setResizable(false);
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
+            Stage dialog = new Stage();
+            dialog.initOwner(tripsListView.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Detaily výjazdu");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+            loadPage();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

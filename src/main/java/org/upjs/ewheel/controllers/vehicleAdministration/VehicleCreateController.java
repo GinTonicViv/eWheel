@@ -58,7 +58,7 @@ public class VehicleCreateController {
     private TextField vehicleModelTextField;
 
     @FXML
-    void deactivateVehicle(ActionEvent event) {
+    void onDeactivateVehicle(ActionEvent event) {
 
     }
 
@@ -68,7 +68,7 @@ public class VehicleCreateController {
     }
 
     @FXML
-    void onAddNewMaintenance(MouseEvent event) {
+    void onAddNewRepair(MouseEvent event) {
 
     }
 

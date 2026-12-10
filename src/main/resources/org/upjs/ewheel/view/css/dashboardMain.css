@@ -114,7 +114,7 @@
 }
 
 /* Icon Shapes */
-.dashboardIcon, .usersIcon {
+.dashboardIcon, .usersIcon, .activityIcon {
     -fx-fill: transparent;
     -fx-stroke-width: 2;
 }

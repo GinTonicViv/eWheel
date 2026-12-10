@@ -167,6 +167,7 @@ public class UserAdministrationController {
             Stage dialog = new Stage();
             dialog.initOwner(addUserButton.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
             dialog.setResizable(false);
             dialog.setTitle("Nový používateľ");
             dialog.setScene(new Scene(root));
@@ -187,10 +188,11 @@ public class UserAdministrationController {
 
             controller.setData(userData);
             Stage dialog = new Stage();
-            dialog.setTitle("Detialy používateľa");
-            dialog.initOwner(addUserButton.getScene().getWindow());
+            dialog.initOwner(usersListView.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
             dialog.setResizable(false);
+            dialog.setTitle("Detaily používateľa");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
             loadPage();

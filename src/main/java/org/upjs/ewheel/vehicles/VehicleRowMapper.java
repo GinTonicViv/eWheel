@@ -5,6 +5,7 @@ import org.upjs.ewheel.UuidUtil;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 public class VehicleRowMapper implements RowMapper<Vehicle> {
     @Override
@@ -18,7 +19,7 @@ public class VehicleRowMapper implements RowMapper<Vehicle> {
                 rs.getBigDecimal("kilometers"),
                 rs.getDate("last_stk").toLocalDate(),
                 rs.getBigDecimal("next_oil_change_kilometers"),
-                rs.getDate("next_oil_change_date").toLocalDate()
+                rs.getObject("next_oil_change_date", LocalDate.class)
         );
     }
 }

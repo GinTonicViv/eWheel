@@ -15,4 +15,12 @@ public record Vehicle(
         BigDecimal nextOilChangeKilometers,
         LocalDate nextOilChangeDate
 ) {
+    public static BigDecimal parseOdometer(String input) {
+        BigDecimal value = new BigDecimal(input.strip().replace(',', '.'));
+        if (value.signum() < 0 || value.compareTo(new BigDecimal("999999.9")) > 0
+                || value.stripTrailingZeros().scale() > 1) {
+            throw new NumberFormatException("Invalid odometer value");
+        }
+        return value;
+    }
 }

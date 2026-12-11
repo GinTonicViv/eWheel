@@ -35,8 +35,8 @@ public class MysqlUsersDao implements UsersDao {
 
     @Override
     public User update(User user) {
-        String sql = "UPDATE user SET email = ?, name = ?, last_name = ?, role = ?, is_active = ?, birthdate = ? WHERE uuid = ?";
-        jdbc.update(sql, user.email(), user.name(), user.last_name(), user.role().name(), user.is_active(), user.birthdate(), UuidUtil.toBytes(user.uuid()));
+        String sql = "UPDATE user SET email = ?, name = ?, last_name = ?, role = ?, birthdate = ? WHERE uuid = ?";
+        jdbc.update(sql, user.email(), user.name(), user.last_name(), user.role().name(), user.birthdate(), UuidUtil.toBytes(user.uuid()));
         return null;
     }
 
@@ -166,7 +166,7 @@ public class MysqlUsersDao implements UsersDao {
 
     @Override
     public void deactivate(UUID id) {
-
+        jdbc.update("UPDATE User SET is_active = FALSE WHERE uuid = ? AND is_active = TRUE", UuidUtil.toBytes(id));
     }
 
     @Override

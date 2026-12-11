@@ -20,6 +20,8 @@
                         <VBox prefWidth="100.0">
                             <children>
                                 <Label fx:id="errorMessage" styleClass="errorMessage" text="Label" />
+                                <Label fx:id="oilChangeDue" styleClass="errorMessage" text="Je čas na výmenu oleja." visible="false" managed="false" />
+                                <Label fx:id="stkDue" styleClass="errorMessage" text="Je čas na technickú kontrolu (STK)." visible="false" managed="false" />
                                 <Label text="Model:*">
                                     <font>
                                         <Font size="16.0" />
@@ -58,11 +60,7 @@
                                                 <Font size="15.0" />
                                             </font>
                                         </TextField>
-                                        <TextField fx:id="vehicleCategoryTextField" promptText="M1" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                            <font>
-                                                <Font size="15.0" />
-                                            </font>
-                                        </TextField>
+                                        <ChoiceBox fx:id="vehicleCategoryChoiceBox" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                     </children>
                                 </GridPane>
                         <GridPane hgap="10.0">
@@ -148,7 +146,7 @@
                                             </font>
                                         </Label>
                                         <Pane maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-                                        <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onAddNewRepair" prefHeight="45.0" prefWidth="45.0" styleClass="square-button">
+                                        <StackPane fx:id="addMaintenanceAction" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onAddNewRepair" prefHeight="45.0" prefWidth="45.0" styleClass="square-button">
                                             <children>
                                                 <SVGPath fx:id="addMaintenanceButton" content="M352 128c0-17.7-14.3-32-32-32s-32 14.3-32 32v160H128c-17.7 0-32 14.3-32 32s14.3 32 32 32h160v160c0 17.7 14.3 32 32 32s32-14.3 32-32V352h160c17.7 0 32-14.3 32-32s-14.3-32-32-32H352z" styleClass="addIcon" />
                                             </children>
@@ -244,7 +242,7 @@
             <children>
                 <Label opacity="0.6" text="* Povinné polia" />
                 <Pane HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#onDeactivateVehicle" styleClass="cancelButton" text="Odstrániť vozidlo">
+            <Button fx:id="deactivateButton" mnemonicParsing="false" onAction="#onDeactivateVehicle" styleClass="cancelButton" text="Deaktivovať vozidlo">
                <padding>
                   <Insets bottom="3.0" left="20.0" right="20.0" top="3.0" />
                </padding>
@@ -252,15 +250,12 @@
                   <Font size="16.0" />
                </font>
             </Button>
-                <Button mnemonicParsing="false" onAction="#onAddVehicle" styleClass="okButton" text="Pridať vozidlo">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
+                <Button fx:id="saveButton" onAction="#onSaveVehicle" styleClass="okButton" text="Uložiť zmeny">
                     <padding>
                         <Insets bottom="3.0" left="20.0" right="20.0" top="3.0" />
                     </padding>
                     <font>
-                        <Font size="18.0" />
+                        <Font size="16.0" />
                     </font>
                 </Button>
             </children>

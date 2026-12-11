@@ -1,32 +1,32 @@
 package org.upjs.ewheel.controllers.dialog;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-
-import java.net.URL;
-import java.util.ResourceBundle;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 
 public class TripCreateCancelDialogController {
 
     @FXML
-    private ResourceBundle resources;
+    private BorderPane root;
 
-    @FXML
-    private URL location;
+    private boolean confirmed;
 
-    @FXML
-    void onCancelCreation(ActionEvent event) {
-
+    public boolean isConfirmed() {
+        return confirmed;
     }
 
     @FXML
-    void onContinueCreating(ActionEvent event) {
-
+    void onCancelCreation() {
+        confirmed = true;
+        close();
     }
 
     @FXML
-    void initialize() {
-
+    void onContinueCreating() {
+        close();
     }
 
+    private void close() {
+        ((Stage) root.getScene().getWindow()).close();
+    }
 }

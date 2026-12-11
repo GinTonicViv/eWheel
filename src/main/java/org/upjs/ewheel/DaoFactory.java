@@ -15,6 +15,10 @@ import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
 import org.upjs.ewheel.users.driving_licence_rights.MysqlDrivingLicenceRightsDao;
 import org.upjs.ewheel.vehicles.MysqlVehiclesDao;
 import org.upjs.ewheel.vehicles.VehiclesDao;
+import org.upjs.ewheel.vehicles.contracts.ContractDao;
+import org.upjs.ewheel.vehicles.contracts.MysqlContractsDao;
+import org.upjs.ewheel.vehicles.repairs.MysqlRepairDao;
+import org.upjs.ewheel.vehicles.repairs.RepairDao;
 
 public enum DaoFactory {
     INSTANCE;
@@ -24,6 +28,8 @@ public enum DaoFactory {
     private DrivingLicenceRightsDao drivingLicenseRightsDao;
     private AuthenticationManager authenticationManager;
     private ActivityDao activityDao;
+    private ContractDao contractDao;
+    private RepairDao repairDao;
 
     private JdbcTemplate jdbcOperations;
 
@@ -79,5 +85,21 @@ public enum DaoFactory {
         }
 
         return drivingLicenseRightsDao;
+    }
+
+    public ContractDao getContractDao() {
+        if (contractDao == null) {
+            contractDao = new MysqlContractsDao(getJdbcOperations());
+        }
+
+        return contractDao;
+    }
+
+    public RepairDao getRepairDao() {
+        if (repairDao == null) {
+            repairDao = new MysqlRepairDao(getJdbcOperations());
+        }
+
+        return repairDao;
     }
 }

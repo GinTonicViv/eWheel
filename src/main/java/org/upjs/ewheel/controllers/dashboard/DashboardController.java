@@ -16,6 +16,7 @@ import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import org.upjs.ewheel.controllers.tripBook.TripManageController;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.trips.Trip;
@@ -186,7 +187,9 @@ public class DashboardController {
     @FXML
     void addNewTrip(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
+            var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
+            Parent root = loader.load();
+            TripManageController controller = loader.getController();
             Stage dialog = new Stage();
             dialog.initOwner(addRequestButton.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
@@ -194,6 +197,7 @@ public class DashboardController {
             dialog.setResizable(false);
             dialog.setTitle("Nový výjazd");
             dialog.setScene(new Scene(root));
+            controller.confirmBeforeClosing(dialog);
             dialog.showAndWait();
             // po zavreti dialogu obnov data vybraneho vozidla
             showVehicle(selectCar.getValue());

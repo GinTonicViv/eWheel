@@ -167,6 +167,10 @@
     -fx-scale-y: 0.08;
 }
 
+.eye-open {
+    -fx-fill: -greenish-black;
+}
+
 .eye {
     -fx-fill: transparent;
     -fx-stroke: -greenish-black;

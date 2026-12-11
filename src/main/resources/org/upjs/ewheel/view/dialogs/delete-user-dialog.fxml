@@ -12,7 +12,7 @@
         <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="200.0" styleClass="menuBarLogin"
               BorderPane.alignment="CENTER">
             <children>
-                <Label styleClass="menuBarLogin" text="Odstránenie používateľa">
+                <Label styleClass="menuBarLogin" text="Deaktivácia používateľa">
                     <font>
                         <Font size="36.0"/>
                     </font>
@@ -26,7 +26,7 @@
     <center>
         <VBox alignment="CENTER" spacing="5.0" BorderPane.alignment="CENTER">
             <children>
-                <Label text="Naozaj si prajete odstrániť vybraného používateľa:" textAlignment="CENTER" wrapText="true">
+                <Label text="Naozaj si prajete deaktivovať vybraného používateľa?" textAlignment="CENTER" wrapText="true">
                     <font>
                         <Font size="20.0"/>
                     </font>

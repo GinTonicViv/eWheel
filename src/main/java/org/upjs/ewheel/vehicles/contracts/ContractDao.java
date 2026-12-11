@@ -5,9 +5,11 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ContractDao {
-    Contract create(Contract contract);
+    int create(Contract contract);
 
-    Contract update(Contract contract);
+    int update(UUID contractId, LocalDate end_date);
+
+    int update(ContractData contract);
 
     Contract findById(UUID id);
 
@@ -21,7 +23,7 @@ public interface ContractDao {
 
     List<Contract> searchContract(String query);
 
-    List<Contract> findAll();
+    List<ContractData> findAllById(UUID vehicle_id);
 
     void deactivate(UUID id);
 

@@ -113,16 +113,16 @@
                         <Insets />
                     </VBox.margin>
                 </HBox>
-            <HBox maxHeight="-Infinity" minHeight="-Infinity" prefWidth="1000.0">
+            <HBox fx:id="vehicleListHeader" maxHeight="-Infinity" minHeight="-Infinity" prefWidth="1000.0">
                <children>
                   <GridPane hgap="10.0" HBox.hgrow="ALWAYS">
                      <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="15.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="150.0" />
-                        <ColumnConstraints halignment="LEFT" hgrow="NEVER" minWidth="35.0" prefWidth="100.0" />
+                        <ColumnConstraints percentWidth="22.0" />
+                        <ColumnConstraints percentWidth="17.0" />
+                        <ColumnConstraints percentWidth="26.0" />
+                        <ColumnConstraints percentWidth="15.0" />
+                        <ColumnConstraints percentWidth="10.0" />
+                        <ColumnConstraints halignment="CENTER" percentWidth="10.0" />
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints valignment="CENTER" vgrow="NEVER" />
@@ -159,7 +159,7 @@
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Label fx:id="nextOilChangeNumberDateLabel" text="Najbližšia výmena oleja (km / dátum):" GridPane.columnIndex="2">
+                        <Label fx:id="nextOilChangeNumberDateLabel" text="Výmena oleja (km / dátum):" GridPane.columnIndex="2">
                            <font>
                               <Font size="16.0" />
                            </font>

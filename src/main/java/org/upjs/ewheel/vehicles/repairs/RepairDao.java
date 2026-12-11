@@ -23,6 +23,8 @@ public interface RepairDao {
 
     List<Repair> findAll();
 
+    List<RepairData> findAllById(UUID vehicleId);
+
     void deactivate(UUID id);
 
     Repair reactivate(UUID id);

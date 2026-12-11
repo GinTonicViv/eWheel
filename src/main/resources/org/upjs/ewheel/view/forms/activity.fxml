@@ -71,7 +71,7 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <TextArea fx:id="bodyMessage" prefHeight="150.0" prefWidth="200.0">
+      <TextArea wrapText="true" fx:id="bodyMessage" prefHeight="150.0" prefWidth="200.0">
          <font>
             <Font size="14.0" />
          </font>

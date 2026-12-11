@@ -1,38 +1,32 @@
 package org.upjs.ewheel.controllers.dialog;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-
-import java.net.URL;
-import java.util.ResourceBundle;
+import javafx.stage.Stage;
 
 public class DeactivateVehicleDialogController {
 
     @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
-
-    @FXML
     private Label vehicleModelLabel;
 
-    @FXML
-    void onCancelDeactivation(ActionEvent event) {
+    private boolean confirmed;
 
+    public void setVehicleModel(String vehicleModel) {
+        vehicleModelLabel.setText(vehicleModel);
+    }
+
+    public boolean isConfirmed() {
+        return confirmed;
     }
 
     @FXML
-    void onDectivateVehicle(ActionEvent event) {
-
+    void onCancelDeactivation() {
+        ((Stage) vehicleModelLabel.getScene().getWindow()).close();
     }
 
     @FXML
-    void initialize() {
-        assert vehicleModelLabel != null : "fx:id=\"vehicleModelLabel\" was not injected: check your FXML file 'delete-vehicle-dialog.fxml'.";
-
+    void onConfirmDeactivation() {
+        confirmed = true;
+        ((Stage) vehicleModelLabel.getScene().getWindow()).close();
     }
-
 }
-

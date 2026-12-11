@@ -71,7 +71,24 @@ public class TripBookController {
 
     @FXML
     void onAddNewTrip(ActionEvent event) {
+        try {
+            var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
+            Parent root = loader.load();
+            TripManageController controller = loader.getController();
 
+            Stage dialog = new Stage();
+            dialog.initOwner(tripsListView.getScene().getWindow());
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Nový výjazd");
+            dialog.setScene(new Scene(root));
+            controller.confirmBeforeClosing(dialog);
+            dialog.showAndWait();
+            loadPage();
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     @FXML

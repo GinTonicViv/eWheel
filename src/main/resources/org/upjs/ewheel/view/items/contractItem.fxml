@@ -17,7 +17,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
             </rowConstraints>
             <children>
-                <Label fx:id="contractNumberLbael" text="&amp;contractNumber">
+                <Label fx:id="contractNumberLabel" text="&amp;contractNumber">
                     <font>
                         <Font size="14.0"/>
                     </font>

@@ -7,8 +7,8 @@ CREATE TABLE IF NOT EXISTS `Vehicle`
     `is_active`                  BOOLEAN       NOT NULL,
     `kilometers`                 DECIMAL(7, 1) NOT NULL,
     `last_stk`                   DATE          NOT NULL,
-    `next_oil_change_kilometers` DECIMAL(7, 1) NOT NULL,
-    `next_oil_change_date`       DATE          NOT NULL,
+    `next_oil_change_kilometers` DECIMAL(7, 1) NULL,
+    `next_oil_change_date`       DATE NULL,
     `in_terrain`                 BOOLEAN       NOT NULL,
     PRIMARY KEY (`uuid`)
 );

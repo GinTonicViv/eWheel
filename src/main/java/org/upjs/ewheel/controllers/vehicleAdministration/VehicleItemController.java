@@ -5,7 +5,12 @@ import javafx.scene.control.Label;
 import org.upjs.ewheel.cells.CellDataController;
 import org.upjs.ewheel.vehicles.VehicleData;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class VehicleItemController implements CellDataController<VehicleData> {
+
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @FXML
     private Label inUseLabel;
@@ -32,9 +37,17 @@ public class VehicleItemController implements CellDataController<VehicleData> {
         vehicleData = data;
         vehicleModelLabel.setText(vehicleData.name());
         odometerLabel.setText(vehicleData.kilometers() + " km");
-        nextOilChangeNumberDateLabel.setText(vehicleData.nextOilChangeKilometers() + " km, " + vehicleData.nextOilChangeDate());
-        nextStkDateLabel.setText(String.valueOf(vehicleData.lastStk()));
-        isOnTripLabel.setText(vehicleData.in_terrain() ? "Vo výjazde" : "Voľné");
+        var schedule = vehicleData.oilChangeSchedule();
+        var dueOdometer = schedule.dueOdometer();
+        var dueDate = schedule.dueDate();
+        LocalDate today = LocalDate.now();
+        String due = schedule.isDue(today, vehicleData.kilometers()) ? " (potrebná výmena)" : "";
+        nextOilChangeNumberDateLabel.setText((dueOdometer == null ? "N/A" : dueOdometer.toPlainString() + " km")
+                + ", " + (dueDate == null ? "N/A" : dueDate) + due);
+        LocalDate nextStk = vehicleData.nextStkDate();
+        nextStkDateLabel.setText(nextStk == null ? "N/A" : nextStk.format(DATE_FORMAT));
+        nextStkDateLabel.setStyle(vehicleData.isStkDue(today) ? "-fx-text-fill: -dusty-red;" : "");
+        isOnTripLabel.setText(vehicleData.in_terrain() ? "Na výjazde" : "Voľné");
         inUseLabel.setText(vehicleData.active() ? "Aktívne" : "Neaktívne");
     }
 }

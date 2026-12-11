@@ -218,7 +218,7 @@
                 <Font size="18.0"/>
             </font>
         </Label>
-        <TextArea fx:id="tripReasonTextArea" minHeight="150.0" minWidth="590.0" prefHeight="200.0" VBox.vgrow="NEVER"/>
+        <TextArea wrapText="true" fx:id="tripReasonTextArea" minHeight="150.0" minWidth="590.0" prefHeight="200.0" VBox.vgrow="NEVER"/>
         <HBox alignment="CENTER_LEFT" minWidth="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
             <children>
                 <Label opacity="0.6" text="* Povinné polia"/>

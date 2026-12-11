@@ -3,6 +3,7 @@ package org.upjs.ewheel.controllers.activity;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import org.upjs.ewheel.FieldUtil;
 import org.upjs.ewheel.users.activity.ActivityData;
 
 import java.time.format.DateTimeFormatter;
@@ -36,7 +37,6 @@ public class ActivityDetailController {
         userRole.setText(activityData.user_role().toString());
         activityType.setText(activityData.activityStatus().toString());
         bodyMessage.setText(activityData.body());
-        bodyMessage.setDisable(true);
-        bodyMessage.setStyle("-fx-opacity: 0.9");
+        FieldUtil.setDisabled(true, 0.9, bodyMessage);
     }
 }

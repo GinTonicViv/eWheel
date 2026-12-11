@@ -44,7 +44,7 @@ SET @a5 = UNHEX(REPLACE('d33199e6-b23f-4e08-8591-70d89822de40', '-', ''));
 INSERT INTO `Vehicle`
 (`uuid`, `name`, `licence_plate`, `category`, `is_active`,
  `kilometers`, `last_stk`, `next_oil_change_kilometers`, `next_oil_change_date`, `in_terrain`)
-VALUES (@v1, 'Škoda Octavia', 'PO123AB', 'OSO', TRUE, 84250.5, '2025-09-15', 90000.0, '2026-12-01', FALSE),
+VALUES (@v1, 'Škoda Octavia', 'PO123AB', 'OSO', TRUE, 84250.5, '2025-09-15', 99250.5, '2027-12-02', FALSE),
        (@v2, 'VW Transporter', 'PO456CD', 'NAK', TRUE, 152300.0, '2026-02-10', 160000.0, '2027-01-15', FALSE),
        (@v3, 'Ford Focus', 'KE789EF', 'OSO', TRUE, 61400.2, '2026-05-20', 70000.0, '2027-03-10', FALSE),
        (@v4, 'Renault Master', 'PO321GH', 'DOD', FALSE, 198750.8, '2025-03-01', 200000.0, '2026-08-30', FALSE),

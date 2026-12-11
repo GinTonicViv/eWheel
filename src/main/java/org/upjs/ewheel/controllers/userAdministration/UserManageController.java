@@ -4,17 +4,24 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.scene.shape.SVGPath;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.converter.LocalDateStringConverter;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.controlsfx.control.CheckComboBox;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.FieldUtil;
+import org.upjs.ewheel.controllers.dialog.DeactivateUserDialogController;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.User;
 import org.upjs.ewheel.users.UserData;
@@ -27,31 +34,34 @@ import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.w3c.dom.Text;
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Date;
 import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class UserManageController {
-    private final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private static final DateTimeFormatter DATE_FORMAT =
+            DateTimeFormatter.ofPattern("dd.MM.uuuu").withResolverStyle(ResolverStyle.STRICT);
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
     private final DrivingLicenceRightsDao drivingLicenceRightsDao = DaoFactory.INSTANCE.getDrivingLicenseRightsDao();
     private final ActivityDao activityDao = DaoFactory.INSTANCE.getActivityDao();
     private UUID userId;
+    private boolean userActive;
 
     @FXML
     private TextField emailTextField;
 
     @FXML
     private Label errorMessage;
-
-    @FXML
-    private SVGPath eyeIcon;
 
     @FXML
     private Label userNameLabel;
@@ -69,6 +79,15 @@ public class UserManageController {
     private Button saveItem;
 
     @FXML
+    private Button deactivateUserButton;
+
+    @FXML
+    private Button generatePasswordButton;
+
+    @FXML
+    private StackPane passwordVisibilityButton;
+
+    @FXML
     private DatePicker birthdateDatePicker;
 
     @FXML
@@ -78,28 +97,84 @@ public class UserManageController {
     private CheckComboBox<LicenceCategory> drivingLicenceComboBox;
 
     @FXML
-    private CheckBox isActiveCheckBox;
-
-    @FXML
     private PasswordField generatedPasswordField;
     private TextField visiblePasswordField;
 
     @FXML
-    void onSaveUser(ActionEvent event) throws Exception {
-        if(userFirstNameTextField.getText().isEmpty() || userLastNameTextField.getText().isEmpty() || emailTextField.getText().isEmpty() || birthdateDatePicker.getValue() == null || roleChoiceBox.getValue() == null) {
-            errorMessage.setText("Prosím vyplňte všetky povinné polia!");
-            errorMessage.setVisible(true);
-            throw new Exception("niesu vyplnene polia");
+    void onDeactivateUser() {
+        Stage userWindow = (Stage) deactivateUserButton.getScene().getWindow();
+        try {
+            var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/dialogs/delete-user-dialog.fxml"));
+            Parent confirmationRoot = loader.load();
+            DeactivateUserDialogController controller = loader.getController();
+            controller.setUserFullName(userFirstNameTextField.getText() + " " + userLastNameTextField.getText());
+
+            Stage dialog = new Stage();
+            dialog.initOwner(userWindow);
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Deaktivácia používateľa");
+            dialog.setScene(new Scene(confirmationRoot));
+            dialog.showAndWait();
+            if (controller.isConfirmed()) {
+                usersDao.deactivate(userId);
+                userWindow.close();
+            }
+        } catch (IOException | DataAccessException e) {
+            showFieldError("Používateľa sa nepodarilo deaktivovať.", deactivateUserButton);
+        }
+    }
+
+    @FXML
+    void onSaveUser(ActionEvent event) {
+        errorMessage.setVisible(false);
+        try {
+            birthdateDatePicker.commitValue();
+        } catch (DateTimeParseException e) {
+            showFieldError("Zadajte platný dátum narodenia vo formáte DD.MM.RRRR.", birthdateDatePicker);
+            return;
         }
 
-        usersDao.update(new User(userId, emailTextField.getText(), userFirstNameTextField.getText(), userLastNameTextField.getText(), roleChoiceBox.getValue(), null, isActiveCheckBox.isSelected(), Date.valueOf(birthdateDatePicker.getValue())));
-
-        List<LicenceCategory> selected = drivingLicenceComboBox.getCheckModel().getCheckedItems();
-        if(selected.isEmpty()){
-            errorMessage.setVisible(true);
-            errorMessage.setText("Neboli vybraté vodičské oprávnenia!");
-            throw new Exception("driving rights nie su vybrate");
+        var firstMissing = List.<Control>of(userFirstNameTextField, userLastNameTextField, birthdateDatePicker,
+                roleChoiceBox, emailTextField).stream().filter(FieldUtil::isMissing).findFirst();
+        if (firstMissing.isPresent()) {
+            showFieldError("Vyplňte prosím všetky povinné polia.", firstMissing.get());
+            return;
         }
+
+        String firstName = userFirstNameTextField.getText().strip();
+        String lastName = userLastNameTextField.getText().strip();
+        String email = emailTextField.getText().strip();
+        if (firstName.length() > 50 || lastName.length() > 50) {
+            showFieldError("Meno aj priezvisko môžu mať najviac 50 znakov.",
+                    firstName.length() > 50 ? userFirstNameTextField : userLastNameTextField);
+            return;
+        }
+        if (email.length() > 100 || !email.matches("[^\\s@]+@[^\\s@]+")) {
+            showFieldError("Zadajte platnú e-mailovú adresu s najviac 100 znakmi.", emailTextField);
+            return;
+        }
+        if (birthdateDatePicker.getValue().isAfter(LocalDate.now())) {
+            showFieldError("Dátum narodenia nesmie byť v budúcnosti.", birthdateDatePicker);
+            return;
+        }
+
+        List<LicenceCategory> selected = List.copyOf(drivingLicenceComboBox.getCheckModel().getCheckedItems());
+        if (selected.isEmpty()) {
+            showFieldError("Vyberte aspoň jedno vodičské oprávnenie.", drivingLicenceComboBox);
+            return;
+        }
+
+        User existing = usersDao.findByEmail(email);
+        if (existing != null && !existing.uuid().equals(userId)) {
+            showFieldError("Účet s týmto e-mailom už existuje.", emailTextField);
+            return;
+        }
+
+        usersDao.update(new User(userId, email, firstName, lastName, roleChoiceBox.getValue(),
+                null, userActive, Date.valueOf(birthdateDatePicker.getValue())));
+
 
         //odstranime stare license categories
         drivingLicenceRightsDao.removeForUser(userId);
@@ -109,7 +184,7 @@ public class UserManageController {
             drivingLicenceRightsDao.create(new DrivingLicenseRights(UUID.randomUUID(), licenceCategory, userId));
         }
 
-        if(!generatedPasswordField.getText().equals("")) {
+        if (!FieldUtil.isMissing(generatedPasswordField)) {
             usersDao.resetPassword(userId,  generatedPasswordField.getText());
         }
 
@@ -118,6 +193,12 @@ public class UserManageController {
 
         Stage stage = (Stage) saveItem.getScene().getWindow();
         stage.close();
+    }
+
+    private void showFieldError(String message, Control field) {
+        errorMessage.setText(message);
+        errorMessage.setVisible(true);
+        field.requestFocus();
     }
 
     @FXML
@@ -129,6 +210,7 @@ public class UserManageController {
         generatedPasswordField.setText(password.toString());
     }
 
+    // changuje to visible value v fxml je to cez bind v fxml subore
     @FXML
     void onShowPassword(MouseEvent event) {
         boolean show = !visiblePasswordField.isVisible();
@@ -144,28 +226,24 @@ public class UserManageController {
         roleChoiceBox.setItems(FXCollections.observableArrayList(Role.values()));
 
         errorMessage.setVisible(false);
-        isActiveCheckBox.selectedProperty().addListener((observable,
-                                                            oldValue,
-                                                            newValue) -> {
-            if (isActiveCheckBox.isSelected()) {
-                isActiveCheckBox.setText("Áno");
-            } else {
-                isActiveCheckBox.setText("Nie");
-            }
-        });
 
         //vytvorenie textfieldu a nastavenie polohy
         visiblePasswordField = new TextField();
         visiblePasswordField.setFont(generatedPasswordField.getFont());
         visiblePasswordField.textProperty().bindBidirectional(generatedPasswordField.textProperty());
         visiblePasswordField.setVisible(false);
-        GridPane.setConstraints(visiblePasswordField, 1, 7);
+        GridPane.setConstraints(visiblePasswordField, 1, GridPane.getRowIndex(generatedPasswordField));
         formGridPane.getChildren().add(visiblePasswordField);
     }
 
     public void setData(UserData userData) {
         userNameLabel.setText("Používateľ: " + userData.name() + " " + userData.last_name());
         fillData(userData);
+        userActive = userData.is_active();
+        FieldUtil.setDisabled(!userActive, 0.9, userFirstNameTextField, userLastNameTextField, emailTextField,
+                birthdateDatePicker, roleChoiceBox, drivingLicenceComboBox,
+                generatedPasswordField, visiblePasswordField);
+        FieldUtil.setAvailable(userActive, saveItem, generatePasswordButton, passwordVisibilityButton, deactivateUserButton);
     }
 
     void fillData(UserData userData) {
@@ -174,7 +252,6 @@ public class UserManageController {
         userLastNameTextField.setText(userData.last_name());
         birthdateDatePicker.setValue(userData.birthdate());
         roleChoiceBox.setValue(userData.role());
-        isActiveCheckBox.setSelected(userData.is_active());
         emailTextField.setText(userData.email());
         drivingLicenceComboBox.getItems().setAll(LicenceCategory.values());
         List<DrivingLicenseRights> drivingLicenseRights = drivingLicenceRightsDao.findUsersRights(userData.uuid());

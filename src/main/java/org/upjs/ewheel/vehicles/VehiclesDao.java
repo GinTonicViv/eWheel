@@ -2,11 +2,14 @@ package org.upjs.ewheel.vehicles;
 
 import org.upjs.ewheel.vehicles.contracts.ContractType;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
 public interface VehiclesDao {
     Vehicle create(Vehicle vehicle);
+
+    Vehicle create(Vehicle vehicle, LocalDate lastOilChange);
 
     Vehicle update(Vehicle vehicle);
 

@@ -3,13 +3,12 @@ package org.upjs.ewheel.controllers.vehicleAdministration.maintenance;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import org.upjs.ewheel.cells.CellDataController;
-import org.upjs.ewheel.vehicles.repairs.Repair;
+import org.upjs.ewheel.vehicles.repairs.RepairData;
+import org.upjs.ewheel.vehicles.repairs.Title;
 
-import java.net.URL;
 import java.time.format.DateTimeFormatter;
-import java.util.ResourceBundle;
 
-public class MaintenanceItemController implements CellDataController<Repair> {
+public class MaintenanceItemController implements CellDataController<RepairData> {
 
     private final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
@@ -24,8 +23,10 @@ public class MaintenanceItemController implements CellDataController<Repair> {
     }
 
     @Override
-    public void setData(Repair repair) {
+    public void setData(RepairData repair) {
         maintenanceDateLabel.setText(repair.repair_date().format(DATE_FORMAT));
-        maintenanceTypeLabel.setText(repair.title().toString());
+        String otherTitle = repair.title_optional();
+        maintenanceTypeLabel.setText(repair.title() == Title.OTHER && otherTitle != null && !otherTitle.isBlank()
+                ? otherTitle : repair.title().toString());
     }
 }

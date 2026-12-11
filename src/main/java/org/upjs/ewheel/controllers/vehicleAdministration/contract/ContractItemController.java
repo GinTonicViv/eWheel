@@ -5,17 +5,18 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import org.upjs.ewheel.cells.CellDataController;
 import org.upjs.ewheel.vehicles.contracts.Contract;
+import org.upjs.ewheel.vehicles.contracts.ContractData;
 
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
-public class ContractItemController implements CellDataController<Contract> {
+public class ContractItemController implements CellDataController<ContractData> {
 
     private final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @FXML
-    private Label contractNumberLbael;
+    private Label contractNumberLabel;
 
     @FXML
     private Label contractStartDateLabel;
@@ -28,10 +29,10 @@ public class ContractItemController implements CellDataController<Contract> {
     }
 
     @Override
-    public void setData(Contract contract) {
-        contractNumberLbael.setText(contract.contract_number());
-        contractStartDateLabel.setText(contract.start_date().format(DATE_FORMAT));
-        contractTypeLabel.setText(contract.contract_type().toString());
+    public void setData(ContractData contractData) {
+        contractNumberLabel.setText(contractData.contract_number());
+        contractStartDateLabel.setText(contractData.start_date().format(DATE_FORMAT));
+        contractTypeLabel.setText(contractData.contractType().toString());
     }
 }
 

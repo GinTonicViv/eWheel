@@ -2,14 +2,21 @@ package org.upjs.ewheel.controllers.tripBook;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import org.upjs.ewheel.FieldCheckerUtil;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import org.upjs.ewheel.FieldUtil;
+import org.upjs.ewheel.controllers.dialog.TripCreateCancelDialogController;
 import org.upjs.ewheel.controllers.tripApproval.TripAction;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.addresses.Address;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -19,6 +26,9 @@ public class TripManageController {
 
     @FXML
     private Button saveButton;
+
+    @FXML
+    private Button cancelTripButton;
 
     @FXML
     private ChoiceBox<String> carModelChoiceBox;
@@ -80,8 +90,42 @@ public class TripManageController {
         errorMessage.setVisible(false);
     }
 
+    public void confirmBeforeClosing(Stage tripWindow) {
+        tripWindow.setOnCloseRequest(event -> {
+            event.consume();
+            onCancelTrip();
+        });
+    }
+
+    @FXML
+    void onCancelTrip() {
+        Stage tripWindow = (Stage) root.getScene().getWindow();
+        try {
+            var loader = new FXMLLoader(getClass().getResource(
+                    "/org/upjs/ewheel/view/dialogs/cancel-trip-creation-dialog.fxml"));
+            Parent confirmationRoot = loader.load();
+            TripCreateCancelDialogController controller = loader.getController();
+
+            Stage dialog = new Stage();
+            dialog.initOwner(tripWindow);
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setAlwaysOnTop(true);
+            dialog.setResizable(false);
+            dialog.setTitle("Zrušiť vytváranie výjazdu");
+            dialog.setScene(new Scene(confirmationRoot));
+            dialog.showAndWait();
+            if (controller.isConfirmed()) {
+                tripWindow.close();
+            }
+        } catch (IOException e) {
+            errorMessage.setText("Potvrdenie zrušenia sa nepodarilo otvoriť.");
+            errorMessage.setVisible(true);
+        }
+    }
+
     // Upon detial open trip status will determine what happens
     public void setData(TripData tripData, TripAction tripAction) {
+        FieldUtil.setAvailable(tripAction == TripAction.CREATE, cancelTripButton);
         switch (tripAction) {
             case READ -> {
                 sceneLabel.setText(switch (tripData.status()) {
@@ -136,61 +180,15 @@ public class TripManageController {
         tripReasonTextArea.setText(tripData.note());
     }
 
-    // group field deactivation
     void deactivateFields(double opacityVal) {
-        userChoiceBox.setDisable(true);
-        userChoiceBox.setStyle("-fx-opacity: " + opacityVal);
-
-        userSearchTextField.setDisable(true);
-        userSearchTextField.setStyle("-fx-opacity: "+ opacityVal);
-
-        // DATE FROM
-        datefFomDatePicker.setDisable(true);
-        datefFomDatePicker.setStyle("-fx-opacity: "+ opacityVal);
-        hoursFrom.setDisable(true);
-        hoursFrom.setStyle("-fx-opacity: "+ opacityVal);
-        minutesFrom.setDisable(true);
-        minutesFrom.setStyle("-fx-opacity: "+ opacityVal);
-
-        //DATE TO
-        dateToDatePicker.setDisable(true);
-        dateToDatePicker.setStyle("-fx-opacity: "+ opacityVal);
-        hoursTo.setDisable(true);
-        hoursTo.setStyle("-fx-opacity: "+ opacityVal);
-        minutesTo.setDisable(true);
-        minutesTo.setStyle("-fx-opacity: "+ opacityVal);
-
-        carModelChoiceBox.setDisable(true);
-        carModelChoiceBox.setStyle("-fx-opacity: "+ opacityVal);
-
-        // ADDRESS START
-        fromStreetTextField.setDisable(true);
-        fromNumberTextField.setDisable(true);
-        fromCityTextField.setDisable(true);
-        fromPocstalCodeTextField.setDisable(true);
-
-        fromStreetTextField.setStyle("-fx-opacity: "+ opacityVal);
-        fromNumberTextField.setStyle("-fx-opacity: "+ opacityVal);
-        fromCityTextField.setStyle("-fx-opacity: "+ opacityVal);
-        fromPocstalCodeTextField.setStyle("-fx-opacity: "+ opacityVal);
-
-        // ADDRESS DEST
-        toStreetTextField.setDisable(true);
-        toNumberTextField.setDisable(true);
-        toCityTextField.setDisable(true);
-        toPostalCodeTextField.setDisable(true);
-
-        toStreetTextField.setStyle("-fx-opacity: "+ opacityVal);
-        toNumberTextField.setStyle("-fx-opacity: "+ opacityVal);
-        toCityTextField.setStyle("-fx-opacity: "+ opacityVal);
-        toPostalCodeTextField.setStyle("-fx-opacity: "+ opacityVal);
-
-        tripReasonTextArea.setDisable(true);
-        tripReasonTextArea.setStyle("-fx-opacity: " + opacityVal);
+        FieldUtil.setDisabled(true, opacityVal, userChoiceBox, userSearchTextField,
+                datefFomDatePicker, hoursFrom, minutesFrom, dateToDatePicker, hoursTo, minutesTo,
+                carModelChoiceBox, fromStreetTextField, fromNumberTextField, fromCityTextField,
+                fromPocstalCodeTextField, toStreetTextField, toNumberTextField, toCityTextField,
+                toPostalCodeTextField, tripReasonTextArea);
     }
 
     void checkRequiredFields() {
-        FieldCheckerUtil fieldChecker = new FieldCheckerUtil();
         //required fields
         var firstMissing = List.<Control>of(
                 userChoiceBox,
@@ -210,7 +208,7 @@ public class TripManageController {
                 toCityTextField,
                 toPostalCodeTextField,
                 tripReasonTextArea
-        ).stream().filter(fieldChecker::isMissing).findFirst();
+        ).stream().filter(FieldUtil::isMissing).findFirst();
 
         //ak najdeme missing field dame nan focus
         if (firstMissing.isPresent()) {

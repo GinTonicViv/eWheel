@@ -75,6 +75,7 @@ public class TripBookController {
             var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
             Parent root = loader.load();
             TripManageController controller = loader.getController();
+            controller.setData(null, TripAction.CREATE);
 
             Stage dialog = new Stage();
             dialog.initOwner(tripsListView.getScene().getWindow());
@@ -93,12 +94,14 @@ public class TripBookController {
 
     @FXML
     void onNextPage(MouseEvent event) {
-
+        page++;
+        loadPage();
     }
 
     @FXML
     void onPreviousPage(MouseEvent event) {
-
+        page--;
+        loadPage();
     }
 
     @FXML
@@ -109,19 +112,12 @@ public class TripBookController {
 
     @FXML
     void applyFilters(ActionEvent event) {
-        UUID selectedVehicle = vehicleChoiceBox.getValue() == null ? null : vehicleChoiceBox.getValue().uuid();
-        UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
-        LocalDate selectedFrom = dateFromDatePicker.getValue();
-        LocalDate selectedTo = DateToDatePicker.getValue();
-        TripStatus selectedStatus = statusChoiceBox.getValue();
-
-        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo, tripBookSearchTextField.getText()));
-        tripsListView.setItems(tripsData);
+        page = 1;
+        loadPage();
     }
 
     @FXML
     void initialize() {
-        // TODO After item controller implementation chnage this to EWheelListCell
         tripsListView.setCellFactory(lv ->
                 new EWheelListCell<>(
                 "/org/upjs/ewheel/view/items/tripBookItem.fxml",
@@ -193,17 +189,16 @@ public class TripBookController {
         UUID selectedUser = userChoiceBox.getValue() == null ? null : userChoiceBox.getValue().uuid();
         LocalDate selectedFrom = dateFromDatePicker.getValue();
         LocalDate selectedTo = DateToDatePicker.getValue();
-        TripStatus selectedStatus = statusChoiceBox.getValue();
         String query = tripBookSearchTextField.getText();
 
-        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo, query);
+        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, TripStatus.APPROVED, selectedFrom, selectedTo, query);
         totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
         // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
         page = Math.min(Math.max(1, page), totalPages);
         offset = (page - 1) * limit;
 
-        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, selectedStatus, selectedFrom, selectedTo, tripBookSearchTextField.getText()));
+        tripsData.setAll(tripsDao.findAll(limit, offset, selectedUser, selectedVehicle, TripStatus.APPROVED, selectedFrom, selectedTo, query));
 
         currentPage.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));

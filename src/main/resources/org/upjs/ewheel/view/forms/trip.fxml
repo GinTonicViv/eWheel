@@ -28,6 +28,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="NEVER" />
+                <RowConstraints minHeight="10.0" valignment="CENTER" vgrow="NEVER" />
             </rowConstraints>
             <children>
                 <Label text="Dátum, čas od:*" GridPane.rowIndex="2">
@@ -94,7 +95,8 @@
                     </font>
                 </Label>
                 <ChoiceBox fx:id="userChoiceBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.rowIndex="1" />
-                <VBox prefWidth="100.0" spacing="5.0" GridPane.rowIndex="7">
+                <ChoiceBox fx:id="fromAddressChoiceBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.rowIndex="7" />
+                <VBox fx:id="fromCustomAddressBox" prefWidth="100.0" spacing="5.0" GridPane.rowIndex="8">
                     <children>
                         <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="5.0">
                             <children>
@@ -142,7 +144,8 @@
                         </HBox>
                     </children>
                 </VBox>
-                <VBox prefWidth="100.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                <ChoiceBox fx:id="toAddressChoiceBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <VBox fx:id="toCustomAddressBox" prefWidth="100.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
                     <children>
                         <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="5.0">
                             <children>
@@ -211,7 +214,8 @@
                 <Font size="18.0" />
             </font>
         </Label>
-        <TextArea wrapText="true" fx:id="tripReasonTextArea" minHeight="150.0" minWidth="590.0" prefHeight="200.0" VBox.vgrow="NEVER" />
+        <ChoiceBox fx:id="reasonChoiceBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" />
+        <TextArea promptText="Popíšte účel výjazdu" wrapText="true" fx:id="tripReasonTextArea" minHeight="100.0" minWidth="590.0" prefHeight="120.0" VBox.vgrow="NEVER" />
         <HBox alignment="CENTER_LEFT" minWidth="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
             <children>
                 <Label opacity="0.6" text="* Povinné polia" />

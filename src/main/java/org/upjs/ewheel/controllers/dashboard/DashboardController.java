@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 import org.upjs.ewheel.controllers.tripBook.TripManageController;
 import javafx.util.StringConverter;
 import org.upjs.ewheel.DaoFactory;
+import org.upjs.ewheel.controllers.tripApproval.TripAction;
 import org.upjs.ewheel.trips.Trip;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
@@ -190,6 +191,7 @@ public class DashboardController {
             var loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/trip.fxml"));
             Parent root = loader.load();
             TripManageController controller = loader.getController();
+            controller.setData(null, TripAction.CREATE);
             Stage dialog = new Stage();
             dialog.initOwner(addRequestButton.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);

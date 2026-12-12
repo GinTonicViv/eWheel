@@ -159,7 +159,6 @@ public class MainPageController {
 
         //pokial prihlaseny pouzivatel nie je admin nema prisup k admin casti
         if (!isAdmin) {
-            tripsApprovalsButton.setVisible(false);
             vehicleAdministrationButton.setVisible(false);
             userAdministrationButton.setVisible(false);
             activitiesButton.setVisible(false);

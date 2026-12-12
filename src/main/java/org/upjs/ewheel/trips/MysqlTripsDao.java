@@ -3,9 +3,11 @@ package org.upjs.ewheel.trips;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.UuidUtil;
 
+import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 public class MysqlTripsDao implements TripsDao {
@@ -33,12 +35,16 @@ public class MysqlTripsDao implements TripsDao {
 
     @Override
     public Trip create(Trip trip) {
-        return null;
+        String sql = "INSERT INTO `business_trip`(`uuid`, `reason`, `note`, `status`, `vehicle_id`, `user_id`, `start_date`, `end_date`, `start_address`, `destination_address`, `request_time`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        jdbc.update(sql, UuidUtil.toBytes(trip.uuid()), trip.reason().name(), trip.note(), trip.status().name(), UuidUtil.toBytes(trip.vehicle_id()), UuidUtil.toBytes(trip.user_id()), trip.start_date(), trip.end_date(), UuidUtil.toBytes(trip.start_address()), UuidUtil.toBytes(trip.destination_address()), new Timestamp(System.currentTimeMillis()));
+        return trip;
     }
 
     @Override
     public Trip update(Trip trip) {
-        return null;
+        String sql = "UPDATE `business_trip` SET reason = ?, note = ?, status = ?, vehicle_id = ?, user_id = ?, start_date = ?, end_date = ?, start_address = ?, destination_address = ? WHERE uuid = ?";
+        jdbc.update(sql, trip.reason().name(), trip.note(), trip.status().name(), UuidUtil.toBytes(trip.vehicle_id()), UuidUtil.toBytes(trip.user_id()), trip.start_date(), trip.end_date(), UuidUtil.toBytes(trip.start_address()), UuidUtil.toBytes(trip.destination_address()), UuidUtil.toBytes(trip.uuid()));
+        return trip;
     }
 
     @Override
@@ -150,7 +156,7 @@ public class MysqlTripsDao implements TripsDao {
     }
 
     @Override
-    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to, String query) {
+    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to, String query, TripStatus status) {
         StringBuilder sql = new StringBuilder(SELECT_TRIP_DATA).append("WHERE 1=1");
         List<Object> args = new ArrayList<>();
         if (userID != null) {
@@ -178,6 +184,11 @@ public class MysqlTripsDao implements TripsDao {
             args.add(query);
             args.add(query);
             args.add(query);
+        }
+
+        if (status != null) {
+            sql.append(" AND UPPER(bt.status) = ? ");
+            args.add(status.name());
         }
 
         sql.append(" ORDER BY start_date DESC LIMIT ?,?");
@@ -226,6 +237,11 @@ public class MysqlTripsDao implements TripsDao {
             args.add(query);
             args.add(query);
             args.add(query);
+        }
+
+        if(status != null) {
+            sql.append(" AND UPPER(bt.status) = ? ");
+            args.add(status.name());
         }
 
         int pocet = jdbc.queryForObject(sql.toString(), Integer.class, args.toArray());

@@ -6,6 +6,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
 import org.upjs.ewheel.trips.MysqlTripsDao;
+import org.upjs.ewheel.trips.addresses.AddressDao;
+import org.upjs.ewheel.trips.addresses.MysqlAddressDao;
 import org.upjs.ewheel.trips.TripsDao;
 import org.upjs.ewheel.users.MysqlUsersDao;
 import org.upjs.ewheel.users.UsersDao;
@@ -30,6 +32,7 @@ public enum DaoFactory {
     private ActivityDao activityDao;
     private ContractDao contractDao;
     private RepairDao repairDao;
+    private AddressDao addressDao;
 
     private JdbcTemplate jdbcOperations;
 
@@ -54,6 +57,14 @@ public enum DaoFactory {
         }
 
         return tripsDao;
+    }
+
+    public AddressDao getAddressDao() {
+        if (addressDao == null) {
+            addressDao = new MysqlAddressDao(getJdbcOperations());
+        }
+
+        return addressDao;
     }
 
     public VehiclesDao getVehiclesDao() {

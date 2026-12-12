@@ -31,7 +31,7 @@ public interface TripsDao {
 
     public List<Trip> listCarTrips(Integer limit, UUID id);
 
-    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to, String query);
+    public List<TripData> listTripRequests(Integer limit, Integer offset, UUID userID, UUID vehicleID, LocalDate from, LocalDate to, String query, TripStatus status);
 
     public int countAll(UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to,  String query);
 

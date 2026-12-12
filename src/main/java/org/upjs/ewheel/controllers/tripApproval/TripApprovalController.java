@@ -14,6 +14,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import javafx.util.converter.LocalDateStringConverter;
+import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
 import org.upjs.ewheel.controllers.tripBook.TripManageController;
@@ -50,6 +51,8 @@ public class TripApprovalController {
     private int allRecords = 0;
     private int totalPages = 1;
 
+    private boolean isAdmin = false;
+
     private final DateTimeFormatter DATE_FORMATER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     @FXML
@@ -80,6 +83,7 @@ public class TripApprovalController {
     private ChoiceBox<TripStatus> statusChoiceBox;
 
     public void initialize() {
+        isAdmin = AuthUtils.getRole().name().equals("ADMIN");
         // date formating
         dateFromDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMATER, DATE_FORMATER));
         dateToDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMATER, DATE_FORMATER));
@@ -96,20 +100,25 @@ public class TripApprovalController {
 
         tripsListView.setItems(tripsData);
 
-        //inicializacia select zamestnanci
-        userChoiceBox.setConverter(new StringConverter<UserData>() {
-            @Override
-            public String toString(UserData user) {
-                return user == null ? "" : user.name() + " " + user.last_name();
-            }
+        userChoiceBox.setVisible(false);
+        if(isAdmin) {
+            userChoiceBox.setVisible(true);
+            //inicializacia select zamestnanci
+            userChoiceBox.setConverter(new StringConverter<UserData>() {
+                @Override
+                public String toString(UserData user) {
+                    return user == null ? "" : user.name() + " " + user.last_name();
+                }
 
-            @Override
-            public UserData fromString(String string) {
-                return null;
-            }
-        });
-        usersData.setAll(usersDao.findAll(null, null, null, null, null, null));
-        userChoiceBox.setItems(usersData);
+                @Override
+                public UserData fromString(String string) {
+                    return null;
+                }
+            });
+            usersData.setAll(usersDao.findAll(null, null, null, null, null, null));
+            userChoiceBox.setItems(usersData);
+        }
+
 
         //inicializacie select vozidla
         vehicleChoiceBox.setConverter(new StringConverter<VehicleData>() {
@@ -137,19 +146,29 @@ public class TripApprovalController {
         LocalDate selectedFrom = dateFromDatePicker.getValue();
         LocalDate selectedTo = dateToDatePicker.getValue();
         String query = approvalSearchTextField.getText();
-
-        //TODO tripStatus choice box filter
+        TripStatus status = statusChoiceBox.getValue();
 
         // celkovy pocet zaznamov s rovnakymi filtrami ako pri datach
         // (status = null, listTripRequests aj countAll filtruju na 'pending')
-        allRecords = tripsDao.countAll(selectedUser, selectedVehicle, null, selectedFrom, selectedTo, query);
-        totalPages = Math.max(1, (allRecords + limit - 1) / limit);
+        if(isAdmin) {
+            allRecords = tripsDao.countAll(selectedUser, selectedVehicle, status, selectedFrom, selectedTo, query);
+            totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
-        // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
-        page = Math.min(Math.max(1, page), totalPages);
-        offset = (page - 1) * limit;
+            // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
+            page = Math.min(Math.max(1, page), totalPages);
+            offset = (page - 1) * limit;
 
-        tripsData.setAll(tripsDao.listTripRequests(limit, offset, selectedUser, selectedVehicle, selectedFrom, selectedTo, query));
+            tripsData.setAll(tripsDao.listTripRequests(limit, offset, selectedUser, selectedVehicle, selectedFrom, selectedTo, query, status));
+        }else{
+            allRecords = tripsDao.countAll(AuthUtils.getUUID(), selectedVehicle, status, selectedFrom, selectedTo, query);
+            totalPages = Math.max(1, (allRecords + limit - 1) / limit);
+
+            // po zmene filtra / vybavení žiadosti nesmie strana presiahnut pocet stran
+            page = Math.min(Math.max(1, page), totalPages);
+            offset = (page - 1) * limit;
+
+            tripsData.setAll(tripsDao.listTripRequests(limit, offset, AuthUtils.getUUID(), selectedVehicle, selectedFrom, selectedTo, query, status));
+        }
 
         currPageNum.setText(String.valueOf(page));
         pageCount.setText(String.valueOf(totalPages));
@@ -212,6 +231,9 @@ public class TripApprovalController {
 
     // background task
     private void saveTripStatus(UUID uuid, TripStatus tripStatus) {
+        if (!isAdmin) {
+            return;
+        }
         System.out.println("Saving trip (" + uuid.toString() + ") status: " + tripStatus);
 
         Task<Void> saveTask = new Task<>() {

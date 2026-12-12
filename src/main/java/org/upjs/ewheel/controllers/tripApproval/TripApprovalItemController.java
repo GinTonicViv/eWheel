@@ -6,9 +6,11 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.cells.CellDataController;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
+import org.upjs.ewheel.users.Role;
 
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
@@ -45,9 +47,13 @@ public class TripApprovalItemController implements CellDataController<TripData> 
 
     @FXML
     void initialize() {
+        // stav ziadosti meni iba administrator, zamestnanec ho vidi len na citanie
+        boolean canChangeStatus = AuthUtils.hasRole(Role.ADMIN);
+        stateChoiceBox.setDisable(!canChangeStatus);
+        stateChoiceBox.setOpacity(canChangeStatus ? 1.0 : 0.8);
         stateChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
         stateChoiceBox.valueProperty().addListener((ov, oldValue, newValue) -> {
-            if (loadingData || newValue == null || newValue == oldValue) {
+            if (stateChoiceBox.isDisabled() || loadingData || newValue == null || newValue == oldValue) {
                 return;
             }
             updateApprovalIcon(newValue);

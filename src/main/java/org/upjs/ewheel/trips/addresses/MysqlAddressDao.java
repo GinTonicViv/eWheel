@@ -16,12 +16,16 @@ public class MysqlAddressDao implements AddressDao {
 
     @Override
     public Address create(Address address) {
-        return null;
+        String sql = "INSERT INTO Address (uuid, street, Number, City, zip) VALUES (?, ?, ?, ?, ?)";
+        jdbc.update(sql, UuidUtil.toBytes(address.uuid()), address.street(), address.number(), address.city(), address.zip());
+        return address;
     }
 
     @Override
     public Address update(Address address) {
-        return null;
+        String sql = "UPDATE Address SET street = ?, Number = ?, City = ?, zip = ? WHERE uuid = ?";
+        jdbc.update(sql, address.street(), address.number(), address.city(), address.zip(), UuidUtil.toBytes(address.uuid()));
+        return address;
     }
 
     @Override
@@ -47,7 +51,7 @@ public class MysqlAddressDao implements AddressDao {
 
     @Override
     public List<Address> findAll() {
-        String sql = "SELECT * FROM Business_Trip";
+        String sql = "SELECT * FROM Address ORDER BY City, street, Number";
         List<Address> addresses = jdbc.query(sql, new AddressRowMapper());
         return addresses;
     }

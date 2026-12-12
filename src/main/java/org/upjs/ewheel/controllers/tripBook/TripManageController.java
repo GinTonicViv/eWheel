@@ -305,7 +305,7 @@ public class TripManageController {
         }
     }
 
-    // Upon detial open trip status will determine what happens
+    // nastavenie dat o com ma byt modal
     public void setData(TripData tripData, TripAction tripAction) {
         FieldUtil.setAvailable(tripAction == TripAction.CREATE, cancelTripButton);
         switch (tripAction) {
@@ -346,7 +346,7 @@ public class TripManageController {
         }
     }
 
-    // helper method for filling out form
+    // pomocna metoda na vyplnenie iputov
     void fillData(TripData tripData) {
         if(tripData != null) {
             editedTrip = new Trip(tripData.uuid(), tripData.reason(), tripData.note(), tripData.status(), tripData.vehicleId(), tripData.userId(), tripData.startDate(), tripData.endDate(), tripData.startAddress().uuid(), tripData.destinationAddress().uuid());

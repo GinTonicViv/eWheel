@@ -122,21 +122,11 @@
                                         <Font size="18.0" />
                                     </font>
                                 </Label>
-                                <Label text="Status:" GridPane.columnIndex="4">
-                                    <font>
-                                        <Font size="18.0" />
-                                    </font>
-                                </Label>
                                 <DatePicker fx:id="DateToDatePicker" maxWidth="1.7976931348623157E308" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
                                     <cursor>
                                         <Cursor fx:constant="HAND" />
                                     </cursor>
                                 </DatePicker>
-                                <ChoiceBox fx:id="statusChoiceBox" maxWidth="1.7976931348623157E308" GridPane.columnIndex="4" GridPane.rowIndex="1">
-                                    <cursor>
-                                        <Cursor fx:constant="HAND" />
-                                    </cursor>
-                                </ChoiceBox>
                                 <Button fx:id="filterButton" mnemonicParsing="false" onAction="#applyFilters" styleClass="cancelButton" text="Použiť filtre" GridPane.columnIndex="5" GridPane.rowIndex="1">
                                     <padding>
                                         <Insets bottom="3.0" left="20.0" right="20.0" top="3.0" />

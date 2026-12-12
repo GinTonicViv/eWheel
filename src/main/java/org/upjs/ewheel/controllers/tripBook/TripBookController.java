@@ -59,8 +59,6 @@ public class TripBookController {
     @FXML
     private Label pageCount;
     @FXML
-    private ChoiceBox<TripStatus> statusChoiceBox;
-    @FXML
     private TextField tripBookSearchTextField;
     @FXML
     private ListView<TripData> tripsListView;
@@ -155,8 +153,6 @@ public class TripBookController {
         });
         vehiclesData.setAll(vehiclesDao.findAll(null, null, null, null, null, null));
         vehicleChoiceBox.setItems(vehiclesData);
-
-        statusChoiceBox.setItems(FXCollections.observableArrayList(TripStatus.values()));
 
         loadPage();
     }

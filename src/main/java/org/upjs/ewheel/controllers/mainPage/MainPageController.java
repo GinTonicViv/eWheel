@@ -4,15 +4,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.upjs.ewheel.AuthUtils;
-import org.upjs.ewheel.DaoFactory;
-import org.upjs.ewheel.trips.TripsDao;
 import org.upjs.ewheel.users.Role;
 
 import java.io.IOException;
@@ -21,19 +18,8 @@ import java.util.Objects;
 
 public class MainPageController {
 
-    private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
-
     @FXML
     private StackPane contentPane;
-
-    @FXML
-    private StackPane dashboardButton;
-
-    @FXML
-    private StackPane tripsApprovalsButton;
-
-    @FXML
-    private StackPane tripsBookButton;
 
     @FXML
     private StackPane vehicleAdministrationButton;
@@ -45,31 +31,10 @@ public class MainPageController {
     private StackPane activitiesButton;
 
     @FXML
-    private StackPane userIcon;
-
-    @FXML
-    private HBox dashboardNavButton;
-
-    @FXML
     private Label fullNameLabel;
 
     @FXML
     private Label sceneNameTitle;
-
-    @FXML
-    private HBox menuBar;
-
-    @FXML
-    private HBox tripAprovalNavButton;
-
-    @FXML
-    private HBox tripsBookNavButton;
-
-    @FXML
-    private ImageView userAvatarImage;
-
-    @FXML
-    private HBox vehicleAdministrationNavButton;
 
     public void showDashboard() {
         setContent("dashboard.fxml");

@@ -78,9 +78,6 @@ public class CreateUserController {
     private TextField visiblePasswordField;
 
     @FXML
-    private Label sceneLabel;
-
-    @FXML
     void addNewUser(ActionEvent event) {
         errorMessage.setVisible(false);
         try {
@@ -101,12 +98,12 @@ public class CreateUserController {
         String firstName = nameTextField.getText().strip();
         String lastName = lastNameTextField.getText().strip();
         String email = emailTextField.getText().strip();
-        if (firstName.length() > 50 || lastName.length() > 50) {
+        if (!FieldUtil.isUserNameLengthValid(firstName) || !FieldUtil.isUserNameLengthValid(lastName)) {
             showFieldError("Meno aj priezvisko môžu mať najviac 50 znakov.",
-                    firstName.length() > 50 ? nameTextField : lastNameTextField);
+                    !FieldUtil.isUserNameLengthValid(firstName) ? nameTextField : lastNameTextField);
             return;
         }
-        if (email.length() > 100 || !email.matches("[^\\s@]+@[^\\s@]+")) {
+        if (!FieldUtil.isEmailValid(email)) {
             showFieldError("Zadajte platnú e-mailovú adresu s najviac 100 znakmi.", emailTextField);
             return;
         }

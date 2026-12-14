@@ -26,9 +26,7 @@ import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.LocalDate;
-import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class TripBookController {
@@ -44,12 +42,6 @@ public class TripBookController {
     private Integer page = 1;
     private int allRecords = 0;
     private int totalPages = 1;
-    @FXML
-    private ResourceBundle resources;
-    @FXML
-    private URL location;
-    @FXML
-    private Button filterButton;
     @FXML
     private DatePicker DateToDatePicker;
     @FXML

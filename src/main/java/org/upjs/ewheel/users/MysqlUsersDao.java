@@ -49,7 +49,7 @@ public class MysqlUsersDao implements UsersDao {
     @Override
     public User findById(UUID id) {
         String sql = "SELECT * FROM User WHERE uuid = ?";
-        List<User> users = jdbc.query(sql, new UserRowMapper(), id);
+        List<User> users = jdbc.query(sql, new UserRowMapper(), UuidUtil.toBytes(id));
 
         if (users.isEmpty()) {
             return null;
@@ -68,26 +68,6 @@ public class MysqlUsersDao implements UsersDao {
             throw new RuntimeException("More than one user found with email: " + email);
         }
         return users.isEmpty() ? null : users.get(0);
-    }
-
-    @Override
-    public List<User> findByFullName(String firstName, String lastName) {
-        return List.of();
-    }
-
-    @Override
-    public List<User> findByFirstName(String firstName) {
-        return List.of();
-    }
-
-    @Override
-    public List<User> findByLastName(String lastName) {
-        return List.of();
-    }
-
-    @Override
-    public List<User> findByRole(Role role) {
-        return List.of();
     }
 
     @Override
@@ -167,11 +147,6 @@ public class MysqlUsersDao implements UsersDao {
     @Override
     public void deactivate(UUID id) {
         jdbc.update("UPDATE User SET is_active = FALSE WHERE uuid = ? AND is_active = TRUE", UuidUtil.toBytes(id));
-    }
-
-    @Override
-    public User reactivate(UUID id) {
-        return null;
     }
 
     @Override

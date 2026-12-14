@@ -14,7 +14,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -43,9 +42,6 @@ public class ActivityReaderController {
     private List<ActivityStatus> appliedStatuses = List.of();
 
     private HashMap<UUID, String> userNamesById;
-
-    @FXML
-    private VBox root;
 
     @FXML
     private CheckComboBox<Map.Entry<UUID, String>> userSelection;

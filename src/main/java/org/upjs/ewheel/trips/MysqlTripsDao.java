@@ -7,7 +7,6 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 
 public class MysqlTripsDao implements TripsDao {
@@ -56,26 +55,6 @@ public class MysqlTripsDao implements TripsDao {
     }
 
     @Override
-    public Trip findById(UUID id) {
-        return null;
-    }
-
-    @Override
-    public List<Trip> findByUser(UUID userId, Integer limit, Integer offset) {
-        return List.of();
-    }
-
-    @Override
-    public List<Trip> findByDate(LocalDate from, LocalDate to, Integer limit, Integer offset) {
-        return List.of();
-    }
-
-    @Override
-    public List<Trip> findByStatus(TripStatus tripStatus, Integer limit, Integer offset) {
-        return List.of();
-    }
-
-    @Override
     public List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to, String query) {
         StringBuilder sql = new StringBuilder(SELECT_TRIP_DATA).append("WHERE 1=1");
         List<Object> args = new ArrayList<>();
@@ -121,21 +100,6 @@ public class MysqlTripsDao implements TripsDao {
             return List.of();
         }
         return new ArrayList<>(trips);
-    }
-
-    @Override
-    public List<Trip> searchTrips(String query, Integer limit, Integer offset) {
-        return List.of();
-    }
-
-    @Override
-    public void deactivate(UUID id) {
-
-    }
-
-    @Override
-    public Trip reactivate(UUID id) {
-        return null;
     }
 
     @Override

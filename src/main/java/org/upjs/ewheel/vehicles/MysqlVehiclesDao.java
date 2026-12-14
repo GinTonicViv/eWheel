@@ -1,13 +1,8 @@
 package org.upjs.ewheel.vehicles;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.DataSourceTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
 import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.vehicles.contracts.ContractType;
-import org.upjs.ewheel.vehicles.repairs.MysqlRepairDao;
-import org.upjs.ewheel.vehicles.repairs.Repair;
-import org.upjs.ewheel.vehicles.repairs.Title;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -79,16 +74,6 @@ public class MysqlVehiclesDao implements VehiclesDao {
     }
 
     @Override
-    public VehicleData findByLicencePlate(String licencePlate) {
-        return null;
-    }
-
-    @Override
-    public List<VehicleData> findByName(String name) {
-        return List.of();
-    }
-
-    @Override
     public List<VehicleData> findByCategory(VehicleCategory vehicleCategory) {
         String sql = SELECT_VEHICLE_DATA + "WHERE v.category = ?";
         List<VehicleData> vehicles = jdbc.query(sql, new VehicleDataRowMapper(), vehicleCategory.name());
@@ -155,11 +140,6 @@ public class MysqlVehiclesDao implements VehiclesDao {
     @Override
     public void deactivate(UUID id) {
         jdbc.update("UPDATE Vehicle SET is_active = FALSE WHERE uuid = ? AND is_active = TRUE", UuidUtil.toBytes(id));
-    }
-
-    @Override
-    public Vehicle reactivate(UUID id) {
-        return null;
     }
 
     @Override

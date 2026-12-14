@@ -146,12 +146,12 @@ public class UserManageController {
         String firstName = userFirstNameTextField.getText().strip();
         String lastName = userLastNameTextField.getText().strip();
         String email = emailTextField.getText().strip();
-        if (firstName.length() > 50 || lastName.length() > 50) {
+        if (!FieldUtil.isUserNameLengthValid(firstName) || !FieldUtil.isUserNameLengthValid(lastName)) {
             showFieldError("Meno aj priezvisko môžu mať najviac 50 znakov.",
-                    firstName.length() > 50 ? userFirstNameTextField : userLastNameTextField);
+                    !FieldUtil.isUserNameLengthValid(firstName) ? userFirstNameTextField : userLastNameTextField);
             return;
         }
-        if (email.length() > 100 || !email.matches("[^\\s@]+@[^\\s@]+")) {
+        if (!FieldUtil.isEmailValid(email)) {
             showFieldError("Zadajte platnú e-mailovú adresu s najviac 100 znakmi.", emailTextField);
             return;
         }

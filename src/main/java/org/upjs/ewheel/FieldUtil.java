@@ -11,6 +11,30 @@ public final class FieldUtil {
     private FieldUtil() {
     }
 
+    public static boolean isUserNameLengthValid(String name) {
+        return name.length() <= 50;
+    }
+
+    public static boolean isEmailValid(String email) {
+        return email.length() <= 100 && email.matches("[^\\s@]+@[^\\s@]+");
+    }
+
+    public static boolean isVehicleModelLengthValid(String model) {
+        return model.length() <= 50;
+    }
+
+    public static boolean isLicencePlateLengthValid(String plate) {
+        return plate.length() <= 7;
+    }
+
+    public static boolean isMaintenanceTitleLengthValid(String title) {
+        return title.length() <= 50;
+    }
+
+    public static boolean isMaintenanceDescriptionLengthValid(String description) {
+        return description.length() <= 500;
+    }
+
     public static boolean isMissing(Control field) {
         if (field instanceof TextInputControl text) {
             return text.getText() == null || text.getText().isBlank();

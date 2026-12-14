@@ -15,10 +15,6 @@ public interface VehiclesDao {
 
     Vehicle findById(UUID id);
 
-    VehicleData findByLicencePlate(String licencePlate);
-
-    List<VehicleData> findByName(String name);
-
     List<VehicleData> findByCategory(VehicleCategory vehicleCategory);
 
     List<VehicleData> searchVehicle(String query);
@@ -26,8 +22,6 @@ public interface VehiclesDao {
     List<VehicleData> findAll(Integer limit, Integer offset, VehicleCategory vehicleCategory, ContractType contractType, Sorting sort, String query);
 
     void deactivate(UUID id);
-
-    Vehicle reactivate(UUID id);
 
     int countAll(VehicleCategory vehicleCategory, ContractType contractType, Sorting sort,  String query);
 }

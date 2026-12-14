@@ -76,7 +76,8 @@ public class CreateMaintenanceController {
 
             String otherTitle = otherMaintenanceTextField.getText().strip();
             String description = descriptionTextArea.getText().strip();
-            if (otherTitle.length() > 50 || description.length() > 500) {
+            if (!FieldUtil.isMaintenanceTitleLengthValid(otherTitle)
+                    || !FieldUtil.isMaintenanceDescriptionLengthValid(description)) {
                 showError("Iný názov môže mať najviac 50 znakov a popis najviac 500 znakov.");
                 return;
             }

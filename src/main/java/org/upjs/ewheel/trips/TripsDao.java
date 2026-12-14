@@ -11,21 +11,7 @@ public interface TripsDao {
 
     int updateStatus(UUID uuid, TripStatus tripStatus);
 
-    Trip findById(UUID id);
-
-    List<Trip> findByUser(UUID userId, Integer limit, Integer offset);
-
-    List<Trip> findByDate(LocalDate from, LocalDate to, Integer limit, Integer offset);
-
-    List<Trip> findByStatus(TripStatus tripStatus, Integer limit, Integer offset);
-
     List<TripData> findAll(Integer limit, Integer offset, UUID userId, UUID vehicleId, TripStatus status, LocalDate from, LocalDate to, String query);
-
-    List<Trip> searchTrips(String query, Integer limit, Integer offset);
-
-    void deactivate(UUID id);
-
-    Trip reactivate(UUID id);
 
     List<TripData> listTripsOfVehicleAnalytics(UUID vehicleId, Integer limit);
 

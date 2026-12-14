@@ -86,7 +86,8 @@ public class MaintenanceManageController {
 
             String otherTitle = otherMaintenanceTextField.getText().strip();
             String description = descriptionTextArea.getText().strip();
-            if (otherTitle.length() > 50 || description.length() > 500) {
+            if (!FieldUtil.isMaintenanceTitleLengthValid(otherTitle)
+                    || !FieldUtil.isMaintenanceDescriptionLengthValid(description)) {
                 showError("Iný názov môže mať najviac 50 znakov a popis najviac 500 znakov.");
                 return;
             }
@@ -98,7 +99,7 @@ public class MaintenanceManageController {
             var title = maintenanceChoiceBox.getValue();
             var repair = new Repair(repairId, vehicleId, title,
                     otherTitle.isEmpty() ? null : otherTitle, description, maintenanceDatePicker.getValue());
-            if (repairDao.update(repair) == null) {
+            if (repairDao.update(repair) != 1) {
                 showError("Servisný záznam sa nepodarilo uložiť.");
                 return;
             }

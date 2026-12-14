@@ -12,7 +12,6 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -82,9 +81,6 @@ public class DashboardController {
 
     @FXML
     private Text numberTripsLabel;
-
-    @FXML
-    private SVGPath searchButton;
 
     @FXML
     private ChoiceBox<VehicleData> selectCar;

@@ -11,21 +11,6 @@ public interface ContractDao {
 
     int update(ContractData contract);
 
-    Contract findById(UUID id);
-
-    Contract findByContractNumber(Long contractNumber);
-
-    List<Contract> findByProvider(String provider);
-
-    List<Contract> findByCategoryType(ContractType contractType);
-
-    List<Contract> findByDate(LocalDate localDate);
-
-    List<Contract> searchContract(String query);
-
     List<ContractData> findAllById(UUID vehicle_id);
 
-    void deactivate(UUID id);
-
-    Contract reactivate(UUID id);
 }

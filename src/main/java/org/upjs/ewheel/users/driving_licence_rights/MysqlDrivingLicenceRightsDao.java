@@ -2,7 +2,6 @@ package org.upjs.ewheel.users.driving_licence_rights;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.upjs.ewheel.UuidUtil;
-import org.upjs.ewheel.users.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,40 +21,10 @@ public class MysqlDrivingLicenceRightsDao implements DrivingLicenceRightsDao {
     }
 
     @Override
-    public void update(DrivingLicenseRights rights) {
-        return;
-    }
-
-    @Override
-    public LicenceCategory findById(UUID id) {
-        return null;
-    }
-
-    @Override
     public List<DrivingLicenseRights> findUsersRights(UUID id) {
         String sql = "SELECT * FROM driving_licence_rights WHERE user_id = ?";
         List<DrivingLicenseRights> drivingLicenseRights = jdbc.query(sql, new DrivingLicenceRightsRowMapper(), UuidUtil.toBytes(id));
         return new ArrayList<>(drivingLicenseRights);
-    }
-
-    @Override
-    public List<User> findUsersByCategory(String category) {
-        return List.of();
-    }
-
-    @Override
-    public List<DrivingLicenseRights> findAll(Integer pagination) {
-        return List.of();
-    }
-
-    @Override
-    public void deactivate(UUID id) {
-
-    }
-
-    @Override
-    public DrivingLicenseRights reactivate(UUID id) {
-        return null;
     }
 
     @Override

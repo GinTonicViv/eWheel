@@ -17,21 +17,11 @@ public interface UsersDao {
 
     void resetPassword(UUID user_id, String password);
 
-    List<User> findByFullName(String firstName, String lastName);
-
-    List<User> findByFirstName(String firstName);
-
-    List<User> findByLastName(String lastName);
-
-    List<User> findByRole(Role role);
-
     List<UserData> searchUser(Integer limit, Integer offset, String query);
 
     List<UserData> findAll(Integer limit, Integer offset, Role role, LicenceCategory licenceCategory, Sorting sort, String query);
 
     void deactivate(UUID id);
-
-    User reactivate(UUID id);
 
     int countAll(Role role, LicenceCategory licenceCategory, Sorting sort, String query);
 }

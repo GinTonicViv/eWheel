@@ -5,11 +5,8 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.upjs.ewheel.UuidUtil;
 import org.upjs.ewheel.vehicles.OilChangeSchedule;
-import org.upjs.ewheel.vehicles.Vehicle;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.Objects;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -23,16 +20,28 @@ public class MysqlRepairDao implements RepairDao {
     }
     @Override
     public Repair create(Repair repair) {
-        return save(repair, false);
+        return save(repair);
     }
 
     @Override
-    public Repair update(Repair repair) {
-        return save(repair, true);
+    public int update(Repair repair) {
+        String query = """
+                UPDATE vehicle_service
+                SET title = ?, title_optional = ?, info = ?, date = ?
+                WHERE uuid = ? AND vehicle_id = ?
+                """;
+
+        return jdbc.update(query,
+                repair.title().name().toLowerCase(Locale.ROOT),
+                repair.title_optional(),
+                repair.repair_info(),
+                repair.repair_date(),
+                UuidUtil.toBytes(repair.uuid()),
+                UuidUtil.toBytes(repair.vehicle_uuid()));
     }
 
     // save zmeni zaznam vo vehicle iba vtedy ak pridame repair pre oil_change alebo STK
-    private Repair save(Repair repair, boolean update) {
+    private Repair save(Repair repair) {
         Title repair_title = repair.title();
 
         if (repair_title != Title.OIL_CHANGE && repair_title != Title.TECHNICAL_INSPECTION_STK) {
@@ -80,38 +89,13 @@ public class MysqlRepairDao implements RepairDao {
 
     private int insertRepair(Repair repair) {
         String query = "INSERT INTO vehicle_service VALUES (?,?,?,?,?,?)";
-        return jdbc.update(query, UuidUtil.toBytes(repair.uuid()), UuidUtil.toBytes(repair.vehicle_uuid()), repair.title().name().toLowerCase(Locale.ROOT), repair.title_optional(),
-                repair.repair_info(), repair.repair_date());
-    }
-
-    @Override
-    public Repair findById(UUID id) {
-        return null;
-    }
-
-    @Override
-    public List<Repair> findByDate(LocalDate localDate) {
-        return List.of();
-    }
-
-    @Override
-    public List<Repair> findByVehicle(Vehicle vehicle) {
-        return List.of();
-    }
-
-    @Override
-    public List<Repair> findByTitle(Title title) {
-        return List.of();
-    }
-
-    @Override
-    public List<Repair> searchRepair(String query) {
-        return List.of();
-    }
-
-    @Override
-    public List<Repair> findAll() {
-        return List.of();
+        return jdbc.update(query,
+                UuidUtil.toBytes(repair.uuid()),
+                UuidUtil.toBytes(repair.vehicle_uuid()),
+                repair.title().name().toLowerCase(Locale.ROOT),
+                repair.title_optional(),
+                repair.repair_info(),
+                repair.repair_date());
     }
 
     @Override
@@ -125,13 +109,4 @@ public class MysqlRepairDao implements RepairDao {
         return jdbc.query(sql, new RepairDataRowMapper(), UuidUtil.toBytes(vehicleId));
     }
 
-    @Override
-    public void deactivate(UUID id) {
-
-    }
-
-    @Override
-    public Repair reactivate(UUID id) {
-        return null;
-    }
 }

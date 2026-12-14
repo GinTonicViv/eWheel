@@ -81,7 +81,7 @@ public class VehicleCreateController {
 
             String name = vehicleModelTextField.getText().strip();
             String plate = licencePlateTextField.getText().strip();
-            if (name.length() > 50 || plate.length() > 7) {
+            if (!FieldUtil.isVehicleModelLengthValid(name) || !FieldUtil.isLicencePlateLengthValid(plate)) {
                 showError("Model môže mať najviac 50 znakov a EČV najviac 7 znakov.");
                 return;
             }

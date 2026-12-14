@@ -9,7 +9,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -39,19 +38,7 @@ public class UserAdministrationController {
     private Label currentPage;
 
     @FXML
-    private TextField drivingLicencesTextField;
-
-    @FXML
-    private Button filterButton;
-
-    @FXML
-    private StackPane nextPageStackPaneBUtton;
-
-    @FXML
     private Label pageCount;
-
-    @FXML
-    private StackPane previousPageStackPaneButton;
 
     @FXML
     private ChoiceBox<Sorting> sortChoiceBox;

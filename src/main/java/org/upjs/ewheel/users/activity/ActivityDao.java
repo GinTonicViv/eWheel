@@ -8,8 +8,6 @@ import java.util.UUID;
 public interface ActivityDao {
     Activity create(Activity activity);
 
-    Activity findById(UUID id);
-
     List<ActivityData> findByStatus(List<ActivityStatus> actions, Sorting sorting);
 
     List<ActivityData> findByUser(List<UUID> users, Sorting sorting);

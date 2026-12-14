@@ -52,36 +52,6 @@ public class MysqlContractsDao implements ContractDao {
                 contract.end_kilometers(), UuidUtil.toBytes(contract.uuid()));
     }
 
-    @Override
-    public Contract findById(UUID id) {
-        return null;
-    }
-
-    @Override
-    public Contract findByContractNumber(Long contractNumber) {
-        return null;
-    }
-
-    @Override
-    public List<Contract> findByProvider(String provider) {
-        return List.of();
-    }
-
-    @Override
-    public List<Contract> findByCategoryType(ContractType contractType) {
-        return List.of();
-    }
-
-    @Override
-    public List<Contract> findByDate(LocalDate localDate) {
-        return List.of();
-    }
-
-    @Override
-    public List<Contract> searchContract(String query) {
-        return List.of();
-    }
-
     //Automatically sorts by end_date descending if empty then start_date desc
     @Override
     public List<ContractData> findAllById(UUID vehicle_id) {
@@ -90,13 +60,4 @@ public class MysqlContractsDao implements ContractDao {
         return jdbc.query(query, new ContractDataRowMapper(), UuidUtil.toBytes(vehicle_id));
     }
 
-    @Override
-    public void deactivate(UUID id) {
-
-    }
-
-    @Override
-    public Contract reactivate(UUID id) {
-        return null;
-    }
 }

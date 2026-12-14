@@ -9,7 +9,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.upjs.ewheel.DaoFactory;
@@ -22,8 +21,6 @@ import org.upjs.ewheel.vehicles.contracts.ContractType;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 
 public class VehicleAdministrationController {
 
@@ -37,31 +34,16 @@ public class VehicleAdministrationController {
     private int totalPages = 1;
 
     @FXML
-    private ResourceBundle resources;
-
-    @FXML
     private Button addVehicleButton;
 
     @FXML
-    private StackPane searchButton;
-
-    @FXML
-    private URL location;
-
-    @FXML
     private Label currentPage;
-
-    @FXML
-    private StackPane nextPageStackPaneBUtton;
 
     @FXML
     private ChoiceBox<ContractType> ownershipChoiceBox;
 
     @FXML
     private Label pageCount;
-
-    @FXML
-    private StackPane previousPageStackPaneButton;
 
     @FXML
     private ChoiceBox<Sorting> sortChoiceBox;
@@ -74,9 +56,6 @@ public class VehicleAdministrationController {
 
     @FXML
     private TextField vehicleSearchTextField;
-
-    @FXML
-    private Button filterButton;
 
     @FXML
     void addNewVehicle(ActionEvent event) {

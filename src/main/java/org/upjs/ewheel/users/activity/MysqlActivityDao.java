@@ -39,11 +39,6 @@ public class MysqlActivityDao implements ActivityDao {
     }
 
     @Override
-    public Activity findById(UUID id) {
-        return null;
-    }
-
-    @Override
     public List<ActivityData> findByStatus(List<ActivityStatus> actions, Sorting sorting) {
         return findAll(null, null, null, actions, sorting);
     }

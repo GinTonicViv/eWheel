@@ -5,13 +5,10 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -76,9 +73,6 @@ public class VehicleAdministrationController {
     private ListView<VehicleData> vehicleListView;
 
     @FXML
-    private HBox vehicleListHeader;
-
-    @FXML
     private TextField vehicleSearchTextField;
 
     @FXML
@@ -127,27 +121,8 @@ public class VehicleAdministrationController {
     @FXML
     void initialize() {
         //inicializacia listview vozidiel
-        vehicleListView.setCellFactory(lv ->
-                new EWheelListCell<VehicleData>(
-                        "/org/upjs/ewheel/view/items/vehicleItem.fxml",
-                        this::openVehicleDetails) {
-                    @Override
-                    protected void layoutChildren() {
-                        if (getGraphic() instanceof Region row) {
-                            row.setPrefWidth(Math.max(0, getWidth() - snappedLeftInset() - snappedRightInset()));
-                        }
-                        super.layoutChildren();
-                        if (getGraphic() instanceof Region row && row.getWidth() > 0) {
-                            double left = vehicleListView.getInsets().getLeft() + row.getLayoutX();
-                            double right = Math.max(0, vehicleListView.getWidth() - left - row.getWidth());
-                            var padding = new Insets(0, right, 0, left);
-                            if (!padding.equals(vehicleListHeader.getPadding())) {
-                                vehicleListHeader.setPadding(padding);
-                            }
-                        }
-                    }
-                }
-        );
+        vehicleListView.setCellFactory(list -> new EWheelListCell<>(
+                "/org/upjs/ewheel/view/items/vehicleItem.fxml", this::openVehicleDetails));
 
         vehicleListView.setItems(vehiclesData);
 
@@ -183,9 +158,6 @@ public class VehicleAdministrationController {
     }
 
     void openVehicleDetails(VehicleData vehicleData) {
-        //TODO
-        // open vehicle.fxml
-        // after opening retrieve Contracts and Repairs
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/upjs/ewheel/view/forms/vehicleDetails.fxml"));
             Parent root = loader.load();

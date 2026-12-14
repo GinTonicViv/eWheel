@@ -43,6 +43,7 @@ public class MysqlVehiclesDao implements VehiclesDao {
         return rows == 1 ? vehicle : null;
     }
 
+    // pri create sa vyuzije tato metoda
     @Override
     public Vehicle create(Vehicle vehicle, LocalDate lastOilChange) {
         // ak last oil change je prazdne
@@ -50,29 +51,12 @@ public class MysqlVehiclesDao implements VehiclesDao {
             return create(vehicle);
         }
 
-        // ak bol field s last oil change vyplnene
-        // transakcia: dao vypocita novy due date a kilometre a vlozi do db s tymito vyratanymi hodnotami
-        // ak sa transakciua nepodari ulozit (prejde limit na celkove kilometre decimal (7,1) alebo nejaky iny error nastane
-        // meaning nepodarilo sa ulozit do tabulky repairs)
-        // basically transaction in nutshell ked neprejde cela tak failne cela
-        var transaction = new TransactionTemplate(new DataSourceTransactionManager(jdbc.getDataSource()));
+        // scheduler nastavi terminy
+        var schedule = OilChangeSchedule.fromService(lastOilChange, vehicle.kilometers());
 
-        return transaction.execute(status -> {
-            var schedule = OilChangeSchedule.fromService(lastOilChange, vehicle.kilometers());
-
-            Vehicle saved = create(new Vehicle(vehicle.uuid(), vehicle.name(), vehicle.licencePlate(),
-                    vehicle.category(), vehicle.active(), vehicle.kilometers(), vehicle.lastStk(),
-                    schedule.dueOdometer(), schedule.dueDate()));
-
-            // a taktiez vlozi entry do repair tabulky s vyemnou oleja s enternutym datumom
-            if (saved == null || new MysqlRepairDao(jdbc).create(new Repair(
-                    UUID.randomUUID(), vehicle.uuid(), Title.OIL_CHANGE, null,
-                    "Posledná výmena oleja pri evidencii vozidla.", lastOilChange)) == null) {
-                status.setRollbackOnly();
-                return null;
-            }
-            return saved;
-        });
+        return create(new Vehicle(vehicle.uuid(), vehicle.name(), vehicle.licencePlate(),
+                vehicle.category(), vehicle.active(), vehicle.kilometers(), vehicle.lastStk(),
+                schedule.dueOdometer(), schedule.dueDate()));
     }
 
     @Override

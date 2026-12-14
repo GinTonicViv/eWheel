@@ -113,7 +113,10 @@
                         <Insets />
                     </VBox.margin>
                 </HBox>
-            <HBox fx:id="vehicleListHeader" maxHeight="-Infinity" minHeight="-Infinity" prefWidth="1000.0">
+            <HBox maxHeight="-Infinity" minHeight="-Infinity">
+               <padding>
+                  <Insets left="8.0" right="8.0" />
+               </padding>
                <children>
                   <GridPane hgap="10.0" HBox.hgrow="ALWAYS">
                      <columnConstraints>

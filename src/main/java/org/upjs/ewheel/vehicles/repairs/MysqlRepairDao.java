@@ -31,62 +31,57 @@ public class MysqlRepairDao implements RepairDao {
         return save(repair, true);
     }
 
+    // save zmeni zaznam vo vehicle iba vtedy ak pridame repair pre oil_change alebo STK
     private Repair save(Repair repair, boolean update) {
-        var transaction = new TransactionTemplate(new DataSourceTransactionManager(jdbc.getDataSource()));
-        return transaction.execute(status -> {
-            byte[] vehicleId = UuidUtil.toBytes(repair.vehicle_uuid());
-            BigDecimal kilometers = jdbc.queryForObject(
-                    "SELECT kilometers FROM Vehicle WHERE uuid = ? FOR UPDATE", BigDecimal.class, vehicleId);
-            RepairData previous = latestOilChange(vehicleId);
-            byte[] repairId = UuidUtil.toBytes(repair.uuid());
-            String title = repair.title().name().toLowerCase(Locale.ROOT);
-            int rows;
-            if (update) {
-                rows = jdbc.update("""
-                        UPDATE Vehicle_Service
-                        SET title = ?, title_optional = ?, info = ?, date = ?
-                        WHERE uuid = ? AND vehicle_id = ?
-                        """, title, repair.title_optional(), repair.repair_info(), repair.repair_date(),
-                        repairId, vehicleId);
-            } else {
-                rows = jdbc.update("""
-                        INSERT INTO Vehicle_Service (uuid, vehicle_id, title, title_optional, info, date)
-                        VALUES (?, ?, ?, ?, ?, ?)
-                        """, repairId, vehicleId, title, repair.title_optional(),
-                        repair.repair_info(), repair.repair_date());
-            }
-            if (rows != 1) {
+        Title repair_title = repair.title();
+
+        if (repair_title != Title.OIL_CHANGE && repair_title != Title.TECHNICAL_INSPECTION_STK) {
+            return insertRepair(repair) == 1 ? repair : null;
+        }
+
+        var transaction = new TransactionTemplate(new DataSourceTransactionManager(
+                jdbc.getDataSource()
+        ));
+
+        return transaction.execute( status -> {
+            byte[] vehicle_id = UuidUtil.toBytes(repair.vehicle_uuid());
+            BigDecimal current_vehicle_odometer = jdbc.queryForObject(
+                    "SELECT kilometers FROM vehicle WHERE uuid = ? FOR UPDATE",
+                    BigDecimal.class, vehicle_id);
+
+            //ak sa insert nepodaril rollbackneme celu transakciu
+            if (insertRepair(repair) != 1) {
+                status.setRollbackOnly();
                 return null;
             }
 
-            RepairData latest = latestOilChange(vehicleId);
-            UUID previousId = previous == null ? null : previous.uuid();
-            UUID latestId = latest == null ? null : latest.uuid();
-            boolean newOilChangeOnLatestDate = !update && repair.title() == Title.OIL_CHANGE
-                    && latest != null && repair.repair_date().equals(latest.repair_date());
-            if (!Objects.equals(previousId, latestId) || newOilChangeOnLatestDate) {
-                var schedule = latest == null ? new OilChangeSchedule(null, null)
-                        : OilChangeSchedule.fromService(latest.repair_date(), kilometers);
-                jdbc.update("""
-                        UPDATE Vehicle SET next_oil_change_date = ?, next_oil_change_kilometers = ?
-                        WHERE uuid = ?
-                        """, schedule.dueDate(), schedule.dueOdometer(), vehicleId);
-            } else if (latest != null && !latest.repair_date().equals(previous.repair_date())) {
-                jdbc.update("UPDATE Vehicle SET next_oil_change_date = ? WHERE uuid = ?",
-                        latest.repair_date().plusYears(2), vehicleId);
+            switch (repair_title) {
+                case OIL_CHANGE -> {
+                    var schedule = OilChangeSchedule.fromService(repair.repair_date(), current_vehicle_odometer);
+                    jdbc.update("""
+                                    UPDATE vehicle
+                                    SET next_oil_change_date = ?, next_oil_change_kilometers = ?
+                                    WHERE uuid = ?
+                                    """, schedule.dueDate(), schedule.dueOdometer(), vehicle_id);
+                }
+
+                case TECHNICAL_INSPECTION_STK -> {
+                    jdbc.update("""
+                                    UPDATE vehicle
+                                    SET last_stk = ?
+                                    WHERE uuid = ?
+                                    """, repair.repair_date(), vehicle_id);
+                }
             }
+
             return repair;
         });
     }
 
-    private RepairData latestOilChange(byte[] vehicleId) {
-        var results = jdbc.query("""
-                SELECT uuid, title, title_optional, info, date
-                FROM Vehicle_Service
-                WHERE vehicle_id = ? AND title = 'oil_change'
-                ORDER BY date DESC, uuid LIMIT 1
-                """, new RepairDataRowMapper(), vehicleId);
-        return results.isEmpty() ? null : results.get(0);
+    private int insertRepair(Repair repair) {
+        String query = "INSERT INTO vehicle_service VALUES (?,?,?,?,?,?)";
+        return jdbc.update(query, UuidUtil.toBytes(repair.uuid()), UuidUtil.toBytes(repair.vehicle_uuid()), repair.title().name().toLowerCase(Locale.ROOT), repair.title_optional(),
+                repair.repair_info(), repair.repair_date());
     }
 
     @Override

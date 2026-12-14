@@ -330,6 +330,11 @@ public class VehicleManageController {
                 .findFirst()
                 .map(RepairData::repair_date);
         lastOilChnage.setText(lastOilChange.map(date -> date.format(DATE_FORMATER)).orElse("N/A"));
+        var last_stk_date = repairsData.stream()
+                .filter(repair -> repair.title() == Title.TECHNICAL_INSPECTION_STK)
+                .findFirst()
+                .map(RepairData::repair_date);
+        lastSTK.setText(last_stk_date.map(date -> date.format(DATE_FORMATER)).orElse("N/A"));
         Vehicle vehicle = vehiclesDao.findById(vehicleId);
         var schedule = vehicle == null ? new OilChangeSchedule(null, null)
                 : new OilChangeSchedule(vehicle.nextOilChangeDate(), vehicle.nextOilChangeKilometers());

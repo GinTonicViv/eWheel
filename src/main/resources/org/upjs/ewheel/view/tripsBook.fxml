@@ -127,7 +127,7 @@
                                         <Cursor fx:constant="HAND" />
                                     </cursor>
                                 </DatePicker>
-                                <Button fx:id="filterButton" mnemonicParsing="false" onAction="#applyFilters" styleClass="cancelButton" text="Použiť filtre" GridPane.columnIndex="5" GridPane.rowIndex="1">
+                                <Button mnemonicParsing="false" onAction="#applyFilters" styleClass="cancelButton" text="Použiť filtre" GridPane.columnIndex="5" GridPane.rowIndex="1">
                                     <padding>
                                         <Insets bottom="3.0" left="20.0" right="20.0" top="3.0" />
                                     </padding>
@@ -170,13 +170,13 @@
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <ImageView fx:id="approvalIcon" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" />
+                  <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" />
                   <Label text="Konečná adresa:" GridPane.columnIndex="4">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Label fx:id="l" text="Dôvod výjazdu:" GridPane.columnIndex="3">
+                  <Label text="Dôvod výjazdu:" GridPane.columnIndex="3">
                      <font>
                         <Font size="16.0" />
                      </font>

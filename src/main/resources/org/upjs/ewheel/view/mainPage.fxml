@@ -67,9 +67,9 @@
                         <Font name="System Italic" size="24.0" />
                     </font>
                 </Label>
-                <StackPane fx:id="userIcon" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="68.0" minWidth="68.0" prefHeight="68.0" prefWidth="68.0" styleClass="avatarIcon">
+                <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="68.0" minWidth="68.0" prefHeight="68.0" prefWidth="68.0" styleClass="avatarIcon">
                     <children>
-                        <ImageView fx:id="userAvatarImage" fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" styleClass="avatarIcon" visible="false" />
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" styleClass="avatarIcon" visible="false" />
                         <SVGPath content="M7.5.877a6.623 6.623 0 1 1 0 13.246A6.623 6.623 0 0 1 7.5.877m0 9.098a4.02 4.02 0 0 0-3.48 2.004a5.65 5.65 0 0 0 3.48 1.193a5.65 5.65 0 0 0 3.479-1.194A4.02 4.02 0 0 0 7.5 9.975m0-8.149a5.674 5.674 0 0 0-4.192 9.494A4.97 4.97 0 0 1 7.5 9.025c1.761 0 3.308.916 4.192 2.294A5.674 5.674 0 0 0 7.5 1.826m0 2.33a2.35 2.35 0 1 1 0 4.698a2.35 2.35 0 0 1 0-4.699m0 .949a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8" styleClass="avatarIcon" />
                     </children>
                     <padding>
@@ -85,9 +85,9 @@
             <children>
                 <VBox id="sideBar" maxHeight="1.7976931348623157E308" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" styleClass="sideBar" stylesheets="@../view/css/dashboardMain.css">
                     <children>
-                        <StackPane fx:id="dashboardButton" alignment="CENTER_RIGHT" layoutX="10.0" layoutY="10.0" onMouseClicked="#onDashBoard" styleClass="sideButton">
+                        <StackPane alignment="CENTER_RIGHT" layoutX="10.0" layoutY="10.0" onMouseClicked="#onDashBoard" styleClass="sideButton">
                             <children>
-                                <HBox fx:id="dashboardNavButton" alignment="CENTER" onMouseClicked="#showDashboard" spacing="10.0">
+                                <HBox alignment="CENTER" onMouseClicked="#showDashboard" spacing="10.0">
                                     <children>
                                         <StackPane prefHeight="40.0" prefWidth="40.0">
                                             <children>
@@ -112,9 +112,9 @@
                                 <Insets left="5.0" right="5.0" />
                             </VBox.margin>
                         </StackPane>
-                        <StackPane fx:id="tripsBookButton" alignment="CENTER_RIGHT" layoutX="15.0" layoutY="50.0" onMouseClicked="#onTripsBook" styleClass="sideButton">
+                        <StackPane alignment="CENTER_RIGHT" layoutX="15.0" layoutY="50.0" onMouseClicked="#onTripsBook" styleClass="sideButton">
                             <children>
-                                <HBox fx:id="tripsBookNavButton" alignment="CENTER" onMouseClicked="#showTripsBook" spacing="10.0">
+                                <HBox alignment="CENTER" onMouseClicked="#showTripsBook" spacing="10.0">
                                     <children>
                                         <StackPane prefHeight="40.0" prefWidth="40.0">
                                             <children>
@@ -139,9 +139,9 @@
                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                             </VBox.margin>
                         </StackPane>
-                        <StackPane fx:id="tripsApprovalsButton" alignment="CENTER_RIGHT" onMouseClicked="#onTripApprovals" styleClass="sideButton">
+                        <StackPane alignment="CENTER_RIGHT" onMouseClicked="#onTripApprovals" styleClass="sideButton">
                             <children>
-                                <HBox fx:id="tripAprovalNavButton" alignment="CENTER" onMouseClicked="#showTripApproval" spacing="10.0">
+                                <HBox alignment="CENTER" onMouseClicked="#showTripApproval" spacing="10.0">
                                     <children>
                                         <StackPane prefHeight="40.0" prefWidth="40.0">
                                             <children>
@@ -168,7 +168,7 @@
                         </StackPane>
                         <StackPane fx:id="vehicleAdministrationButton" alignment="CENTER_RIGHT" layoutX="10.0" layoutY="80.0" onMouseClicked="#onVehicleAdministration" styleClass="sideButton">
                             <children>
-                                <HBox fx:id="vehicleAdministrationNavButton" alignment="CENTER" onMouseClicked="#showVehicleAdministration" spacing="10.0">
+                                <HBox alignment="CENTER" onMouseClicked="#showVehicleAdministration" spacing="10.0">
                                     <children>
                                         <StackPane prefHeight="40.0" prefWidth="40.0">
                                             <children>

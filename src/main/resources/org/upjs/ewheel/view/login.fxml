@@ -78,7 +78,7 @@
                 </HBox>
                 <HBox alignment="CENTER" prefWidth="200.0">
                     <children>
-                        <Button fx:id="loginButotn" defaultButton="true" mnemonicParsing="false" onAction="#loginAction" styleClass="okButton" text="Prihlásiť">
+                        <Button defaultButton="true" mnemonicParsing="false" onAction="#loginAction" styleClass="okButton" text="Prihlásiť">
                             <font>
                                 <Font size="18.0" />
                             </font>

@@ -9,7 +9,7 @@
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" stylesheets="@../css/dashboardMain.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.userAdministration.CreateUserController">
     <children>
-        <Label fx:id="sceneLabel" text="Nový používateľ">
+        <Label text="Nový používateľ">
             <font>
                 <Font size="20.0" />
             </font>

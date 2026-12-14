@@ -21,7 +21,7 @@
 
 <VBox maxWidth="-Infinity" minHeight="450.0" minWidth="500.0" prefWidth="570.0" stylesheets="@../css/dashboardMain.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.vehicleAdministration.VehicleCreateController">
     <children>
-        <Label fx:id="sceneLabel" text="Nové vozidlo">
+        <Label text="Nové vozidlo">
             <font>
                 <Font size="18.0" />
             </font>
@@ -129,7 +129,7 @@
                                         <Pane maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
                                         <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="45.0" prefWidth="45.0" styleClass="square-button">
                                             <children>
-                                                <SVGPath fx:id="addMaintenanceButton" content="M352 128c0-17.7-14.3-32-32-32s-32 14.3-32 32v160H128c-17.7 0-32 14.3-32 32s14.3 32 32 32h160v160c0 17.7 14.3 32 32 32s32-14.3 32-32V352h160c17.7 0 32-14.3 32-32s-14.3-32-32-32H352z" styleClass="addIcon" />
+                                                <SVGPath content="M352 128c0-17.7-14.3-32-32-32s-32 14.3-32 32v160H128c-17.7 0-32 14.3-32 32s14.3 32 32 32h160v160c0 17.7 14.3 32 32 32s32-14.3 32-32V352h160c17.7 0 32-14.3 32-32s-14.3-32-32-32H352z" styleClass="addIcon" />
                                             </children>
                                         </StackPane>
                                     </children>
@@ -155,7 +155,7 @@
                                         </Label>
                                     </children>
                                 </GridPane>
-                                <ListView fx:id="maintenanceListView" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+                                <ListView prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
                             </children>
                             <padding>
                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -175,7 +175,7 @@
                                             </font>
                                         </Label>
                                         <Pane maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-                                        <StackPane fx:id="addNewContractButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="45.0" prefWidth="45.0" styleClass="square-button">
+                                        <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="45.0" prefWidth="45.0" styleClass="square-button">
                                             <children>
                                                 <SVGPath content="M352 128c0-17.7-14.3-32-32-32s-32 14.3-32 32v160H128c-17.7 0-32 14.3-32 32s14.3 32 32 32h160v160c0 17.7 14.3 32 32 32s32-14.3 32-32V352h160c17.7 0 32-14.3 32-32s-14.3-32-32-32H352z" styleClass="addIcon" />
                                             </children>
@@ -209,7 +209,7 @@
                                         </Label>
                                     </children>
                                 </GridPane>
-                                <ListView fx:id="contractListView" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+                                <ListView prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
                             </children>
                             <padding>
                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />

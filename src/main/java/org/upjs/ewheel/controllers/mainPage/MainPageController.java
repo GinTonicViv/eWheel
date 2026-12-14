@@ -5,10 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.users.Role;
 

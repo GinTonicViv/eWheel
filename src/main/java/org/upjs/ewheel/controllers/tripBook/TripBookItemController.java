@@ -8,9 +8,7 @@ import org.upjs.ewheel.cells.CellDataController;
 import org.upjs.ewheel.trips.TripData;
 import org.upjs.ewheel.trips.TripStatus;
 
-import java.net.URL;
 import java.time.format.DateTimeFormatter;
-import java.util.ResourceBundle;
 
 public class TripBookItemController implements CellDataController<TripData> {
 

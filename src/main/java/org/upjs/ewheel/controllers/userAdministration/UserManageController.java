@@ -1,7 +1,6 @@
 package org.upjs.ewheel.controllers.userAdministration;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,7 +16,6 @@ import javafx.util.converter.LocalDateStringConverter;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.controlsfx.control.CheckComboBox;
 import org.springframework.dao.DataAccessException;
-import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.FieldUtil;
@@ -32,10 +30,8 @@ import org.upjs.ewheel.users.activity.ActivityStatus;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
-import org.w3c.dom.Text;
 
 import java.io.IOException;
-import java.net.URL;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -45,7 +41,6 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class UserManageController {

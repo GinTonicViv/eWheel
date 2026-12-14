@@ -20,8 +20,6 @@ import javafx.util.StringConverter;
 import org.controlsfx.control.CheckComboBox;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.cells.EWheelListCell;
-import org.upjs.ewheel.users.UserData;
-import org.upjs.ewheel.users.activity.Activity;
 import org.upjs.ewheel.users.activity.ActivityDao;
 import org.upjs.ewheel.users.activity.ActivityData;
 import org.upjs.ewheel.users.activity.ActivityStatus;

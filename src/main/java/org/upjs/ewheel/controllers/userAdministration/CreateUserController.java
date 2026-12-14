@@ -14,7 +14,6 @@ import org.controlsfx.control.CheckComboBox;
 import org.upjs.ewheel.AuthUtils;
 import org.upjs.ewheel.DaoFactory;
 import org.upjs.ewheel.FieldUtil;
-import org.upjs.ewheel.controllers.login.auth.Principal;
 import org.upjs.ewheel.users.Role;
 import org.upjs.ewheel.users.User;
 import org.upjs.ewheel.users.UsersDao;
@@ -25,7 +24,6 @@ import org.upjs.ewheel.users.driving_licence_rights.LicenceCategory;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenceRightsDao;
 import org.upjs.ewheel.users.driving_licence_rights.DrivingLicenseRights;
 
-import java.net.URL;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -34,7 +32,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.List;
-import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class CreateUserController {

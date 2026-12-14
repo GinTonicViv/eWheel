@@ -15,7 +15,6 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
-import javafx.scene.shape.SVGPath;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.springframework.dao.DataAccessException;
@@ -32,7 +31,6 @@ import org.upjs.ewheel.vehicles.Vehicle;
 import org.upjs.ewheel.vehicles.VehicleCategory;
 import org.upjs.ewheel.vehicles.VehicleData;
 import org.upjs.ewheel.vehicles.VehiclesDao;
-import org.upjs.ewheel.vehicles.contracts.Contract;
 import org.upjs.ewheel.vehicles.contracts.ContractDao;
 import org.upjs.ewheel.vehicles.contracts.ContractData;
 import org.upjs.ewheel.vehicles.repairs.RepairDao;
@@ -40,11 +38,9 @@ import org.upjs.ewheel.vehicles.repairs.RepairData;
 import org.upjs.ewheel.vehicles.repairs.Title;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class VehicleManageController {

@@ -1,15 +1,11 @@
 package org.upjs.ewheel.controllers.vehicleAdministration.contract;
 
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import org.upjs.ewheel.cells.CellDataController;
-import org.upjs.ewheel.vehicles.contracts.Contract;
 import org.upjs.ewheel.vehicles.contracts.ContractData;
 
-import java.net.URL;
 import java.time.format.DateTimeFormatter;
-import java.util.ResourceBundle;
 
 public class ContractItemController implements CellDataController<ContractData> {
 

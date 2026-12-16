@@ -58,7 +58,10 @@
             </Button>
          </children>
       </GridPane>
-      <GridPane fx:id="activityListHeader" hgap="10.0">
+      <GridPane hgap="10.0">
+         <padding>
+            <Insets left="9.0" right="9.0" />
+         </padding>
         <columnConstraints>
           <ColumnConstraints percentWidth="25.0" />
           <ColumnConstraints percentWidth="30.0" />

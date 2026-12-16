@@ -46,9 +46,11 @@ import java.util.UUID;
 public class UserManageController {
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("dd.MM.uuuu").withResolverStyle(ResolverStyle.STRICT);
+
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
     private final DrivingLicenceRightsDao drivingLicenceRightsDao = DaoFactory.INSTANCE.getDrivingLicenseRightsDao();
     private final ActivityDao activityDao = DaoFactory.INSTANCE.getActivityDao();
+
     private UUID userId;
     private boolean userActive;
 
@@ -196,6 +198,8 @@ public class UserManageController {
         field.requestFocus();
     }
 
+    //zdroj: Stackoverflow
+    //https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/RandomStringUtils.html
     @FXML
     void generatePassword(ActionEvent event) {
         StringBuilder password = new StringBuilder();

@@ -73,6 +73,7 @@ public class VehicleCreateController {
             var firstMissing = List.<Control>of(vehicleModelTextField, licencePlateTextField,
                     vehicleCategoryChoiceBox, currentKm, latestSTKDate)
                     .stream().filter(FieldUtil::isMissing).findFirst();
+
             if (firstMissing.isPresent()) {
                 showError("Vyplňte všetky povinné polia.");
                 firstMissing.get().requestFocus();

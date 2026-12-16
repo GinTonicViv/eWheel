@@ -4,15 +4,12 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -54,9 +51,6 @@ public class ActivityReaderController {
     private ListView<ActivityData> activityListView;
 
     @FXML
-    private GridPane activityListHeader;
-
-    @FXML
     private StackPane previousPageStackPaneButton;
 
     @FXML
@@ -70,36 +64,18 @@ public class ActivityReaderController {
 
     @FXML
     private void initialize() {
-        activityListView.setCellFactory(lv ->
-                new EWheelListCell<ActivityData>(
-                        "/org/upjs/ewheel/view/items/activityItem.fxml",
-                        this::openDetials
-                ) {
-                    @Override
-                    protected void layoutChildren() {
-                        if (getGraphic() instanceof Region row) {
-                            row.setPrefWidth(Math.max(0, getWidth() - snappedLeftInset() - snappedRightInset()));
-                        }
-                        super.layoutChildren();
-                        if (getGraphic() instanceof Region row && row.getWidth() > 0) {
-                            double left = activityListView.getInsets().getLeft() + row.getLayoutX();
-                            double right = Math.max(0, activityListView.getWidth() - left - row.getWidth());
-                            var padding = new Insets(0, right, 0, left);
-                            if (!padding.equals(activityListHeader.getPadding())) {
-                                activityListHeader.setPadding(padding);
-                            }
-                        }
-                    }
-                });
+        activityListView.setCellFactory(list -> new EWheelListCell<>(
+                "/org/upjs/ewheel/view/items/activityItem.fxml", this::openDetials));
 
         sortChoiceBox.setItems(FXCollections.observableArrayList(Sorting.values()));
         activitySelection.getItems().setAll(FXCollections.observableArrayList(ActivityStatus.values()));
 
-        //
+
         List<ActivityData> activities = activityDao.findAll(null, null, null, null, null);
         userNamesById = new HashMap<>();
         activities.forEach(activity -> userNamesById.put(activity.user_id(), activity.user_full_name()));
 
+        // aby sa v choiceboxe objavili iba mena
         userSelection.setConverter(new StringConverter<Map.Entry<UUID, String>>() {
             @Override
             public String toString(Map.Entry<UUID, String> user) {

@@ -88,6 +88,7 @@ public class TripApprovalController {
         dateFromDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMATER, DATE_FORMATER));
         dateToDatePicker.setConverter(new LocalDateStringConverter(DATE_FORMATER, DATE_FORMATER));
 
+        // linknutie callbacku k itemu v liste
         tripsListView.setCellFactory(lv ->
                 new EWheelListCell<>(
                         "/org/upjs/ewheel/view/items/tripApprovalItem.fxml",
@@ -159,7 +160,7 @@ public class TripApprovalController {
             offset = (page - 1) * limit;
 
             tripsData.setAll(tripsDao.listTripRequests(limit, offset, selectedUser, selectedVehicle, selectedFrom, selectedTo, query, status));
-        }else{
+        } else {
             allRecords = tripsDao.countAll(AuthUtils.getUUID(), selectedVehicle, status, selectedFrom, selectedTo, query);
             totalPages = Math.max(1, (allRecords + limit - 1) / limit);
 
@@ -229,7 +230,7 @@ public class TripApprovalController {
         }
     }
 
-    // background task
+    // background task - vybavenie callbacku z itemu
     private void saveTripStatus(UUID uuid, TripStatus tripStatus) {
         if (!isAdmin) {
             return;

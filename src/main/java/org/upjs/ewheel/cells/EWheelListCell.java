@@ -67,6 +67,7 @@ public class EWheelListCell<T> extends ListCell<T> {
 
         try {
             FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource(fxmlPath)));
+            loader.getNamespace().put("listCell", this);
             root = loader.load();
             controller = loader.getController();
         } catch (IOException e) {
@@ -90,6 +91,7 @@ public class EWheelListCell<T> extends ListCell<T> {
 
         try {
             FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource(fxmlPath)));
+            loader.getNamespace().put("listCell", this);
             root = loader.load();
             controller = loader.getController();
 

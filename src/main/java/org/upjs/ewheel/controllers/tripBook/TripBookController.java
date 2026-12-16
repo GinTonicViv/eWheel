@@ -32,9 +32,11 @@ public class TripBookController {
     private final TripsDao tripsDao = DaoFactory.INSTANCE.getTripsDao();
     private final UsersDao usersDao = DaoFactory.INSTANCE.getUsersDao();
     private final VehiclesDao vehiclesDao = DaoFactory.INSTANCE.getVehiclesDao();
+
     private ObservableList<TripData> tripsData = FXCollections.observableArrayList();
     private ObservableList<UserData> usersData = FXCollections.observableArrayList();
     private ObservableList<VehicleData> vehiclesData = FXCollections.observableArrayList();
+
     private Integer limit = 10;
     private Integer offset = 0;
     private Integer page = 1;

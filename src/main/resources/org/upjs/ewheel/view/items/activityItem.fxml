@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER_LEFT" maxHeight="-Infinity" minWidth="0.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.activity.ActivityItemController">
+<VBox alignment="CENTER_LEFT" maxHeight="-Infinity" minWidth="0.0" prefWidth="${listCell.width - listCell.insets.left - listCell.insets.right}" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.upjs.ewheel.controllers.activity.ActivityItemController">
     <GridPane hgap="10.0" maxWidth="1.7976931348623157E308" minHeight="20.0">
         <columnConstraints>
             <ColumnConstraints percentWidth="25.0" />

@@ -136,14 +136,14 @@ public class CreateUserController {
 
     }
 
-    //zdroj: Stackoverflow
-    //https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/RandomStringUtils.html
-    private void showFieldError(String message, Control field) {
+        private void showFieldError(String message, Control field) {
         errorMessage.setText(message);
         errorMessage.setVisible(true);
         field.requestFocus();
     }
 
+    //zdroj: Stackoverflow
+    //https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/RandomStringUtils.html
     @FXML
     void generatePassword(ActionEvent event) {
         StringBuilder password = new StringBuilder();
